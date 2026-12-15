@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.phanear.my.id/sitemap.xml
