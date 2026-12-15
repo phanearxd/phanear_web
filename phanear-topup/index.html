@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0E1117">
+  <meta name="description" content="PHANEAR TopUp — Layanan distribusi voucher game, pulsa, dan token prabayar dengan alur transaksi transparan.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; form-action 'self';">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/topup.css">
+  <title>PHANEAR TopUp — Digital Goods &amp; Game Vouchers</title>
+</head>
+<body>
+  <div class="eco-bar">
+    <div class="container eco-bar-inner">
+      <span>Produk Digital Ekosistem <strong>PHANEAR</strong> · Status: <em>Tahap Integrasi Aggregator &amp; Uji Alur</em></span>
+      <a href="https://www.phanear.my.id/" rel="noopener noreferrer">Portal Korporat ↗</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top">PHANEAR <span>TOPUP</span><i>.</i></a>
+      <span class="pill-status">SANDBOX / PRE-LAUNCH</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <span class="kicker">DIGITAL PRODUCTS · GAME VOUCHERS &amp; PREPAID</span>
+        <h1>Pengisian produk digital dengan alur ringkas dan transparan.</h1>
+        <p class="lead">Antarmuka pemesanan untuk voucher gim populer, paket data seluler, dan token prabayar. Saat ini berada pada tahap persiapan integrasi penyedia H2H sebelum pembukaan transaksi publik penuh.</p>
+      </div>
+    </section>
+
+    <section class="store-section">
+      <div class="container store-grid">
+        <div class="steps-col">
+          <div class="step-card">
+            <div class="step-head"><span class="badge">1</span><h2>Pilih Kategori Layanan</h2></div>
+            <div class="service-grid" id="service-grid">
+              <button class="service-btn active" type="button" data-service="Mobile Legends (Diamonds)" data-placeholder="Masukkan User ID & Zone ID (Contoh: 12345678 (2021))">
+                <strong>Mobile Legends</strong>
+                <span>Voucher Diamonds</span>
+              </button>
+              <button class="service-btn" type="button" data-service="Magic Chess: Go Go (Diamonds)" data-placeholder="Masukkan User ID & Server MCGG">
+                <strong>Magic Chess: Go Go</strong>
+                <span>Voucher Diamonds</span>
+              </button>
+              <button class="service-btn" type="button" data-service="Pulsa & Paket Data All Operator" data-placeholder="Masukkan Nomor HP (Contoh: 0812xxxxxxxx)">
+                <strong>Pulsa &amp; Data</strong>
+                <span>Semua Operator</span>
+              </button>
+              <button class="service-btn" type="button" data-service="Token Listrik PLN Prabayar" data-placeholder="Masukkan ID Pelanggan / Nomor Meter">
+                <strong>Token PLN</strong>
+                <span>Prabayar 24 Jam</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-head"><span class="badge">2</span><h2>Data Akun / Nomor Tujuan</h2></div>
+            <div class="field">
+              <label for="target-id">ID Tujuan *</label>
+              <input id="target-id" type="text" placeholder="Masukkan User ID & Zone ID (Contoh: 12345678 (2021))">
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-head"><span class="badge">3</span><h2>Pilih Nominal Paket</h2></div>
+            <div class="denom-grid" id="denom-grid">
+              <button class="denom-btn active" type="button" data-denom="Paket Hemat — Nominal Kecil">
+                <strong>Paket Starter</strong>
+                <span>Nominal Dasar</span>
+              </button>
+              <button class="denom-btn" type="button" data-denom="Paket Reguler — Nominal Menengah">
+                <strong>Paket Reguler</strong>
+                <span>Nominal Menengah</span>
+              </button>
+              <button class="denom-btn" type="button" data-denom="Weekly Pass / Langganan">
+                <strong>Weekly / Pass</strong>
+                <span>Paket Berkala</span>
+              </button>
+              <button class="denom-btn" type="button" data-denom="Paket Besar — Nominal Tinggi">
+                <strong>Paket Pro</strong>
+                <span>Nominal Tinggi</span>
+              </button>
+            </div>
+            <p class="hint">Daftar harga ritel final akan ditampilkan otomatis setelah sinkronisasi API aggregator selesai.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-head"><span class="badge">4</span><h2>Rencana Kanal Pembayaran</h2></div>
+            <div class="pay-grid" id="pay-grid">
+              <button class="pay-btn active" type="button" data-pay="QRIS (All E-Wallet & Mobile Banking)">QRIS</button>
+              <button class="pay-btn" type="button" data-pay="Virtual Account Bank">Virtual Account</button>
+              <button class="pay-btn" type="button" data-pay="E-Wallet (DANA / OVO / GoPay)">E-Wallet</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="summary-col">
+          <div class="summary-card">
+            <h3>Ringkasan Konfigurasi</h3>
+            <dl class="summary-list">
+              <div><dt>Layanan</dt><dd id="sum-service">Mobile Legends (Diamonds)</dd></div>
+              <div><dt>ID Tujuan</dt><dd id="sum-target">Belum diisi</dd></div>
+              <div><dt>Paket</dt><dd id="sum-denom">Paket Starter — Nominal Dasar</dd></div>
+              <div><dt>Pembayaran</dt><dd id="sum-pay">QRIS (All E-Wallet &amp; Mobile Banking)</dd></div>
+            </dl>
+            <div class="sandbox-alert">
+              <strong>Mode Pratinjau Sistem:</strong> Pembayaran otomatis belum diaktifkan. Tombol di bawah menyalin format pemesanan uji coba atau penawaran kemitraan H2H.
+            </div>
+            <button class="btn-gold" type="button" id="copy-order-btn">Salin Format Pesanan Uji Coba</button>
+            <a class="btn-ghost" href="mailto:squerd8@gmail.com?subject=%5BPHANEAR%20TopUp%5D%20Penawaran%20API%20%2F%20Aggregator%20H2H">Ajukan Kemitraan Aggregator H2H ↗</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>PHANEAR TopUp</strong> — Unit distribusi produk digital dalam ekosistem PHANEAR. Tidak ada transaksi publik diproses sebelum sistem pembayaran resmi terhubung.</p>
+      <a href="https://www.phanear.my.id/pages/portfolio.html" rel="noopener noreferrer">Portofolio PHANEAR ↗</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/topup.js" defer></script>
+</body>
+</html>

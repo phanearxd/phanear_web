@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111318">
+  <meta name="description" content="Submit a structured strategic partnership, supplier, or project collaboration proposal to PHANEAR.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; form-action 'self';">
+  <link rel="canonical" href="https://www.phanear.my.id/pages/partnership.html">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <title>Partnership Desk — PHANEAR</title>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html">PHAN<span>EAR</span><i>.</i></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="portfolio.html" data-i18n="navPortfolio">Portfolio</a>
+        <a href="investor.html" data-i18n="navInvestor">Investor &amp; Strategy</a>
+        <a href="partnership.html" aria-current="page" data-i18n="navPartnership">Partnership</a>
+        <a href="documents.html" data-i18n="navDocuments">Documents</a>
+        <a href="governance.html" data-i18n="navGovernance">Governance</a>
+        <button class="language-toggle" type="button" data-language-toggle aria-label="Switch language">ID</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="document-hero">
+      <div class="container">
+        <div class="section-kicker light-kicker"><span>04 / COLLABORATION DESK</span><span data-i18n="partKicker">STRATEGIC PARTNERSHIP</span></div>
+        <h1 class="display-heading" data-i18n-html="partHeading">Structured collaboration<br><em>built on clear terms.</em></h1>
+        <p data-i18n="partLead">Prepare a formal partnership inquiry for supply chains, distribution, media sponsorship, or project-level co-investment.</p>
+      </div>
+    </section>
+
+    <section class="document-body">
+      <div class="container partnership-grid">
+        <div class="form-panel">
+          <h2 data-i18n="formTitle">Partnership Proposal Builder</h2>
+          <p class="form-sub" data-i18n="formSub">Complete the fields below to format a structured inquiry ready to send via your email client or copy directly.</p>
+
+          <form id="partnership-form" novalidate>
+            <div class="field-group">
+              <label for="partner-name" data-i18n="lblName">Full Name / Contact Person *</label>
+              <input id="partner-name" name="name" type="text" required placeholder="e.g., Budi Santoso">
+            </div>
+
+            <div class="field-group">
+              <label for="partner-org" data-i18n="lblOrg">Company / Organization (Optional)</label>
+              <input id="partner-org" name="org" type="text" placeholder="e.g., PT Nusantara Niaga / Independent">
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label for="partner-unit" data-i18n="lblUnit">Target Initiative *</label>
+                <select id="partner-unit" name="unit" required>
+                  <option value="PHANEAR Ecosystem (General)">PHANEAR Ecosystem (General)</option>
+                  <option value="PHANEAR Clothing">PHANEAR Clothing (Apparel)</option>
+                  <option value="Charnesia">Charnesia (Trade &amp; Charcoal Briquettes)</option>
+                  <option value="Kompas PHANEAR">Kompas PHANEAR (Digital Media)</option>
+                  <option value="PHANEAR TopUp">PHANEAR TopUp (Digital Products)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="partner-type" data-i18n="lblType">Collaboration Model *</label>
+                <select id="partner-type" name="type" required>
+                  <option value="Supplier / Production Vendor">Supplier / Production Vendor</option>
+                  <option value="Distribution / B2B Buyer">Distribution / B2B Buyer</option>
+                  <option value="Project-Based Co-Investment">Project-Based Co-Investment</option>
+                  <option value="Media / Editorial Sponsorship">Media / Editorial Sponsorship</option>
+                  <option value="Technical / API Integration">Technical / API Integration</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="partner-summary" data-i18n="lblSummary">Proposal Scope &amp; Value Proposition *</label>
+              <textarea id="partner-summary" name="summary" rows="5" required placeholder="Describe your capacity, proposed terms, or collaboration objectives..."></textarea>
+            </div>
+
+            <div class="form-buttons">
+              <button class="button button-dark" type="submit"><span data-i18n="btnSendMail">Open in Email Client</span><span>↗</span></button>
+              <button class="button button-outline" type="button" id="copy-proposal-btn"><span data-i18n="btnCopyDraft">Copy Formatted Proposal</span><span>＋</span></button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="side-info">
+          <div class="info-box">
+            <span class="mini-label" data-i18n="sideStepLabel">ENGAGEMENT WORKFLOW</span>
+            <ol class="clean-ol">
+              <li data-i18n="step1">Initial Brief: Submit your role, target unit, and scope via this form or email.</li>
+              <li data-i18n="step2">Verification: Mutual review of operational capacity, sample quality, or budget scope.</li>
+              <li data-i18n="step3">Written Agreement: Formalize rights, obligations, and deliverables in a written contract prior to execution.</li>
+            </ol>
+          </div>
+          <div class="info-box">
+            <span class="mini-label" data-i18n="sideContactLabel">DIRECT CONTACT</span>
+            <p><strong>Email:</strong> squerd8@gmail.com</p>
+            <p data-i18n="sidePrivacyNote">No personal data is stored on this static website; your input is processed locally in your browser.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p data-i18n="legalShort">PHANEAR is an independent business brand operating in Indonesia. Its initiatives are not represented as a registered holding company or separate legal entities unless formally established and documented.</p>
+        <div class="footer-links">
+          <a href="../index.html" data-i18n="homeLink">Home</a>
+          <a href="portfolio.html" data-i18n="navPortfolio">Portfolio</a>
+          <a href="investor.html" data-i18n="navInvestor">Investor &amp; Strategy</a>
+          <a href="governance.html" data-i18n="governanceLink">Governance</a>
+          <a href="privacy.html" data-i18n="privacyLink">Privacy</a>
+          <a href="terms.html" data-i18n="termsLink">Terms</a>
+        </div>
+      </div>
+      <div class="copyright"><span>© <span class="year">2026</span> PHANEAR</span><span>One brand. Multiple ventures.</span></div>
+    </div>
+  </footer>
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>
