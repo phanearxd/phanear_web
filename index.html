@@ -1,4 +1,14 @@
-<!-- ... existing code ... -->
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="PHANEAR — Ekosistem bisnis, inovasi digital, dan riset keamanan sistem oleh Hanif Maulana Ibrohim. Law meets AppSec."
+    />
+    <title>PHANEAR // HANIF — Law & AppSec Ecosystem</title>
+
     <style>
       /* ==========================================================================
          1. DESIGN TOKENS & MONOCHROME STUDIO PALETTE (DARK / LIGHT)
@@ -60,6 +70,11 @@
         -webkit-font-smoothing: antialiased;
       }
 
+      body.intro-active {
+        overflow: hidden;
+        touch-action: none;
+      }
+
       a {
         color: inherit;
         text-decoration: none;
@@ -71,6 +86,23 @@
         background: none;
         color: inherit;
         cursor: pointer;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent-solid);
+        outline-offset: 2px;
+      }
+
+      /* Smooth section reveal */
+      .reveal-on-scroll {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .reveal-on-scroll.is-visible {
+        opacity: 1;
+        transform: translateY(0);
       }
 
       /* ==========================================================================
@@ -112,7 +144,7 @@
         align-items: center;
         justify-content: center;
         overflow: hidden;
-        transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+        transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease;
       }
 
       #intro-overlay.is-hidden {
@@ -435,7 +467,6 @@
         margin-top: 4px;
       }
 
-      /* Full-Body Character Slot & Docked Cloud CS Admin Widget */
       .hero-avatar-slot {
         min-height: 390px;
         display: flex;
@@ -496,6 +527,17 @@
         filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.72));
       }
 
+      @media (max-width: 640px) {
+        .portrait-dock.is-cs-docked .portrait-figure-btn {
+          width: 96px;
+          height: 116px;
+        }
+        .portrait-dock.is-cs-docked {
+          right: 12px;
+          bottom: 12px;
+        }
+      }
+
       .portrait-visual-layer {
         position: relative;
         width: 100%;
@@ -514,7 +556,6 @@
         background: transparent;
       }
 
-      /* CS Admin Floating Pill & Live Chat Drawer */
       .cs-admin-controls {
         display: none;
         align-items: center;
@@ -568,7 +609,7 @@
 
       .cs-quick-card {
         display: none;
-        width: min(315px, calc(100vw - 32px));
+        width: min(315px, calc(100vw - 24px));
         padding: 14px;
         border-radius: 20px;
         background: var(--bg-elevated);
@@ -737,6 +778,7 @@
         width: max-content;
         gap: 16px;
         margin-bottom: 16px;
+        will-change: transform;
       }
 
       .marquee-row.left {
@@ -1330,7 +1372,7 @@
       }
 
       .faq-item.is-open .faq-answer {
-        max-height: 200px;
+        max-height: 220px;
         margin-top: 12px;
       }
 
@@ -1410,7 +1452,7 @@
 
       .site-footer {
         border-top: 1px solid var(--border-color);
-        padding: 36px 0 84px;
+        padding: 36px 0 96px;
         background-color: var(--bg-secondary);
       }
 
@@ -1508,16 +1550,24 @@
         border: 1px solid var(--border-color);
         font-size: 0.9rem;
       }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .marquee-row.left,
+        .marquee-row.right,
+        .pulse-dot { animation: none; }
+        .reveal-on-scroll {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+      }
     </style>
   </head>
   <body>
-
-    <!-- Continuous 3D-Style Liquid-Chrome Canvas Background -->
     <canvas id="ambient-chrome-canvas"></canvas>
 
-    <!-- ==========================================================================
-         1. CINEMATIC CHROME LIGHTNING INTRO PRELOADER (0% - 100%)
-         ========================================================================== -->
+    <!-- 1. INTRO PRELOADER -->
     <div id="intro-overlay" role="dialog" aria-label="Intro Animasi Portfolio">
       <canvas id="intro-canvas"></canvas>
       <div class="intro-content">
@@ -1532,14 +1582,12 @@
             <div id="intro-bar" class="intro-bar-fill"></div>
           </div>
         </div>
-        <button id="skip-intro-btn" type="button" class="skip-intro-btn">Skip Intro &rarr;</button>
+        <button id="skip-intro-btn" type="button" class="skip-intro-btn">Skip Intro →</button>
       </div>
     </div>
 
     <div class="page-content-layer">
-      <!-- ==========================================================================
-           2. FLOATING PILL NAVBAR
-           ========================================================================== -->
+      <!-- 2. NAVBAR -->
       <header class="navbar-shell">
         <nav class="nav-pill" aria-label="Navigasi Utama">
           <a href="#top" class="nav-brand">PHN</a>
@@ -1550,31 +1598,29 @@
           <a href="#faq" class="nav-link">FAQ</a>
           <a href="#contact" class="nav-link">Contact</a>
           <span class="nav-divider"></span>
-          <button id="replay-intro-btn" type="button" class="nav-action" title="Putar Ulang Intro">Intro &#8635;</button>
+          <button id="replay-intro-btn" type="button" class="nav-action" title="Putar Ulang Intro">Intro ↻</button>
           <button id="theme-toggle-btn" type="button" class="nav-action" title="Ganti Tema Dark/Light">Light</button>
         </nav>
       </header>
 
       <main id="top">
-        <!-- ==========================================================================
-             3. HERO EDITORIAL SECTION & DANCING / CLOUD-SITTING CHARACTER
-             ========================================================================== -->
+        <!-- 3. HERO -->
         <section class="hero-section">
           <div class="container">
             <div class="hero-grid">
               <div>
                 <div class="eyebrow-pill">
                   <span class="pulse-dot"></span>
-                  <span>ECOSYSTEM &bull; LAW &amp; APPSEC &bull; EST. 2024</span>
+                  <span>ECOSYSTEM • LAW & APPSEC • EST. 2024</span>
                 </div>
                 <h2 class="hero-heading">BUILT DIFFERENT. BUILT TO LAST.</h2>
                 <p class="hero-sub">
-                  PHANEAR adalah ekosistem bisnis, inovasi digital, dan riset keamanan sistem yang dibangun oleh <strong>Hanif Maulana Ibrohim</strong> (Mahasiswa S1 Ilmu Hukum Universitas Terbuka &amp; Application Security Researcher)—memadukan ketelitian hukum, rekayasa keamanan aplikasi, dan unit usaha nyata.
+                  PHANEAR adalah ekosistem bisnis, inovasi digital, dan riset keamanan sistem yang dibangun oleh <strong>Hanif Maulana Ibrohim</strong> (Mahasiswa S1 Ilmu Hukum Universitas Terbuka & Application Security Researcher)—memadukan ketelitian hukum, rekayasa keamanan aplikasi, dan unit usaha nyata.
                 </p>
                 <div class="hero-cta-row">
                   <a href="#projects" class="btn-primary">
                     <span>JELAJAHI EKOSISTEM</span>
-                    <span>&nearr;</span>
+                    <span>↗</span>
                   </a>
                   <a href="#contact" class="btn-secondary">LET'S TALK</a>
                 </div>
@@ -1589,20 +1635,18 @@
                     <div class="metric-label">Core Disciplines</div>
                   </div>
                   <div>
-                    <div class="metric-val">&infin;</div>
+                    <div class="metric-val">∞</div>
                     <div class="metric-label">Long-Term Vision</div>
                   </div>
                 </div>
               </div>
 
-              <!-- Full-Body Dancing Character -> Sits on Cloud at CS Admin Position on Scroll -->
               <div id="hero-avatar-slot" class="hero-avatar-slot">
                 <div id="portrait-dock" class="portrait-dock">
-                  <!-- CS Admin Live Chat Drawer (Opens when docked & toggled) -->
                   <div id="cs-quick-card" class="cs-quick-card" role="region" aria-label="CS Admin Live Chat">
                     <div class="cs-quick-head">
                       <span>CS ADMIN // HANIF ONLINE</span>
-                      <button id="cs-quick-close" type="button" aria-label="Tutup Chat">&times;</button>
+                      <button id="cs-quick-close" type="button" aria-label="Tutup Chat">×</button>
                     </div>
                     <div id="cs-chat-log" class="cs-chat-log">
                       <div class="cs-bubble admin">
@@ -1620,29 +1664,26 @@
                       <button type="submit" class="cs-send-btn">Kirim</button>
                     </form>
                     <a href="mailto:squerd8@gmail.com?subject=Konsultasi%20Proyek%20PHANEAR" class="cs-mailto-link">
-                      Teruskan langsung ke squerd8@gmail.com &nearr;
+                      Teruskan langsung ke squerd8@gmail.com ↗
                     </a>
                   </div>
 
-                  <!-- Floating CS Admin Status Pill + Chat Admin Button (Visible when scrolled down) -->
                   <div class="cs-admin-controls">
                     <button id="cs-admin-badge" type="button" class="cs-admin-badge" title="Klik untuk membuka CS Admin Chat">
                       <span class="cs-online-dot"></span>
-                      <span>CS Admin &bull; Awan Online</span>
+                      <span>CS Admin • Awan Online</span>
                     </button>
                     <button id="cs-chat-toggle" type="button" class="cs-chat-toggle">Chat Admin</button>
                   </div>
 
-                  <!-- Interactive Full-Body Character Button (Head to Toe + Eye Tracking + Dance / Cloud Sit) -->
                   <button id="avatar-trigger" type="button" class="portrait-figure-btn" aria-label="Karakter PHANEAR: Menari mengikuti kursor dan duduk di awan saat di-scroll">
                     <div class="portrait-visual-layer">
                       <canvas id="default-portrait-canvas"></canvas>
                     </div>
                   </button>
 
-                  <!-- Discreet Character Dance & Pose Controls -->
                   <div class="portrait-controls">
-                    <button id="wobble-test-btn" type="button" class="portrait-pill-btn">Menari &bull; <span id="avatar-status">Groove Dance</span></button>
+                    <button id="wobble-test-btn" type="button" class="portrait-pill-btn">Menari • <span id="avatar-status">Groove Dance</span></button>
                     <button id="toggle-pose-btn" type="button" class="portrait-pill-btn">Mode: <span id="pose-mode-label">Auto Scroll</span></button>
                   </div>
                 </div>
@@ -1651,107 +1692,41 @@
           </div>
         </section>
 
-        <!-- ==========================================================================
-             4. DUAL-ROW INFINITE MARQUEE SHOWCASE
-             ========================================================================== -->
-        <section class="marquee-section" aria-label="Galeri Showcase Berjalan">
+        <!-- 4. MARQUEE -->
+        <section class="marquee-section reveal-on-scroll" aria-label="Galeri Showcase Berjalan">
           <div class="marquee-row left">
-            <div class="marquee-card">
-              <span class="marquee-card-tag">01 // MOTTO</span>
-              <div class="marquee-card-title">Built Different. Built to Last.</div>
-            </div>
-            <div class="marquee-card inverted">
-              <span class="marquee-card-tag">02 // ARCHITECTURE</span>
-              <div class="marquee-card-title">One Brand. Multiple Ventures.</div>
-            </div>
-            <div class="marquee-card">
-              <span class="marquee-card-tag">03 // DISCIPLINE</span>
-              <div class="marquee-card-title">Where Law Meets AppSec</div>
-            </div>
-            <div class="marquee-card">
-              <span class="marquee-card-tag">04 // ORIGIN STORY</span>
-              <div class="marquee-card-title">Memulai Dari Nol, Berakhir Di Puncak</div>
-            </div>
-            <div class="marquee-card inverted">
-              <span class="marquee-card-tag">05 // LEGACY</span>
-              <div class="marquee-card-title">We're not chasing trends.</div>
-            </div>
-            <!-- Duplicate set for seamless infinite loop -->
-            <div class="marquee-card">
-              <span class="marquee-card-tag">01 // MOTTO</span>
-              <div class="marquee-card-title">Built Different. Built to Last.</div>
-            </div>
-            <div class="marquee-card inverted">
-              <span class="marquee-card-tag">02 // ARCHITECTURE</span>
-              <div class="marquee-card-title">One Brand. Multiple Ventures.</div>
-            </div>
-            <div class="marquee-card">
-              <span class="marquee-card-tag">03 // DISCIPLINE</span>
-              <div class="marquee-card-title">Where Law Meets AppSec</div>
-            </div>
-            <div class="marquee-card">
-              <span class="marquee-card-tag">04 // ORIGIN STORY</span>
-              <div class="marquee-card-title">Memulai Dari Nol, Berakhir Di Puncak</div>
-            </div>
-            <div class="marquee-card inverted">
-              <span class="marquee-card-tag">05 // LEGACY</span>
-              <div class="marquee-card-title">We're not chasing trends.</div>
-            </div>
+            <div class="marquee-card"><span class="marquee-card-tag">01 // MOTTO</span><div class="marquee-card-title">Built Different. Built to Last.</div></div>
+            <div class="marquee-card inverted"><span class="marquee-card-tag">02 // ARCHITECTURE</span><div class="marquee-card-title">One Brand. Multiple Ventures.</div></div>
+            <div class="marquee-card"><span class="marquee-card-tag">03 // DISCIPLINE</span><div class="marquee-card-title">Where Law Meets AppSec</div></div>
+            <div class="marquee-card"><span class="marquee-card-tag">04 // ORIGIN STORY</span><div class="marquee-card-title">Memulai Dari Nol, Berakhir Di Puncak</div></div>
+            <div class="marquee-card inverted"><span class="marquee-card-tag">05 // LEGACY</span><div class="marquee-card-title">We're not chasing trends.</div></div>
+            <div class="marquee-card"><span class="marquee-card-tag">01 // MOTTO</span><div class="marquee-card-title">Built Different. Built to Last.</div></div>
+            <div class="marquee-card inverted"><span class="marquee-card-tag">02 // ARCHITECTURE</span><div class="marquee-card-title">One Brand. Multiple Ventures.</div></div>
+            <div class="marquee-card"><span class="marquee-card-tag">03 // DISCIPLINE</span><div class="marquee-card-title">Where Law Meets AppSec</div></div>
+            <div class="marquee-card"><span class="marquee-card-tag">04 // ORIGIN STORY</span><div class="marquee-card-title">Memulai Dari Nol, Berakhir Di Puncak</div></div>
+            <div class="marquee-card inverted"><span class="marquee-card-tag">05 // LEGACY</span><div class="marquee-card-title">We're not chasing trends.</div></div>
           </div>
 
           <div class="marquee-row right">
-            <div class="marquee-card inverted">
-              <span class="marquee-card-tag">06 // APPAREL</span>
-              <div class="marquee-card-title">PHANEAR Clothing</div>
-            </div>
-            <div class="marquee-card">
-              <span class="marquee-card-tag">07 // EXPORT &amp; ENERGY</span>
-              <div class="marquee-card-title">Charnesia Briquette</div>
-            </div>
-            <div class="marquee-card">
-              <span class="marquee-card-tag">08 // DIGITAL MEDIA</span>
-              <div class="marquee-card-title">Kompas PHANEAR</div>
-            </div>
-            <div class="marquee-card inverted">
-              <span class="marquee-card-tag">09 // DIGITAL GOODS</span>
-              <div class="marquee-card-title">PHANEAR TopUp</div>
-            </div>
-            <div class="marquee-card">
-              <span class="marquee-card-tag">10 // PHILOSOPHY</span>
-              <div class="marquee-card-title">Building Ideas. Securing Systems.</div>
-            </div>
-            <!-- Duplicate set for seamless infinite loop -->
-            <div class="marquee-card inverted">
-              <span class="marquee-card-tag">06 // APPAREL</span>
-              <div class="marquee-card-title">PHANEAR Clothing</div>
-            </div>
-            <div class="marquee-card">
-              <span class="marquee-card-tag">07 // EXPORT &amp; ENERGY</span>
-              <div class="marquee-card-title">Charnesia Briquette</div>
-            </div>
-            <div class="marquee-card">
-              <span class="marquee-card-tag">08 // DIGITAL MEDIA</span>
-              <div class="marquee-card-title">Kompas PHANEAR</div>
-            </div>
-            <div class="marquee-card inverted">
-              <span class="marquee-card-tag">09 // DIGITAL GOODS</span>
-              <div class="marquee-card-title">PHANEAR TopUp</div>
-            </div>
-            <div class="marquee-card">
-              <span class="marquee-card-tag">10 // PHILOSOPHY</span>
-              <div class="marquee-card-title">Building Ideas. Securing Systems.</div>
-            </div>
+            <div class="marquee-card inverted"><span class="marquee-card-tag">06 // APPAREL</span><div class="marquee-card-title">PHANEAR Clothing</div></div>
+            <div class="marquee-card"><span class="marquee-card-tag">07 // EXPORT & ENERGY</span><div class="marquee-card-title">Charnesia Briquette</div></div>
+            <div class="marquee-card"><span class="marquee-card-tag">08 // DIGITAL MEDIA</span><div class="marquee-card-title">Kompas PHANEAR</div></div>
+            <div class="marquee-card inverted"><span class="marquee-card-tag">09 // DIGITAL GOODS</span><div class="marquee-card-title">PHANEAR TopUp</div></div>
+            <div class="marquee-card"><span class="marquee-card-tag">10 // PHILOSOPHY</span><div class="marquee-card-title">Building Ideas. Securing Systems.</div></div>
+            <div class="marquee-card inverted"><span class="marquee-card-tag">06 // APPAREL</span><div class="marquee-card-title">PHANEAR Clothing</div></div>
+            <div class="marquee-card"><span class="marquee-card-tag">07 // EXPORT & ENERGY</span><div class="marquee-card-title">Charnesia Briquette</div></div>
+            <div class="marquee-card"><span class="marquee-card-tag">08 // DIGITAL MEDIA</span><div class="marquee-card-title">Kompas PHANEAR</div></div>
+            <div class="marquee-card inverted"><span class="marquee-card-tag">09 // DIGITAL GOODS</span><div class="marquee-card-title">PHANEAR TopUp</div></div>
+            <div class="marquee-card"><span class="marquee-card-tag">10 // PHILOSOPHY</span><div class="marquee-card-title">Building Ideas. Securing Systems.</div></div>
           </div>
         </section>
 
-        <!-- ==========================================================================
-             5. ABOUT & DUAL-FOCUS TIMELINE (LAW + CYBERSECURITY / WEB)
-             ========================================================================== -->
-        <section id="about" class="section-block">
+        <!-- 5. ABOUT -->
+        <section id="about" class="section-block reveal-on-scroll">
           <div class="container">
             <div class="section-header">
               <div>
-                <p class="section-kicker">TENTANG KAMI &amp; FOUNDER // BREBES, JAWA TENGAH</p>
+                <p class="section-kicker">TENTANG KAMI & FOUNDER // BREBES, JAWA TENGAH</p>
                 <h2 class="section-title">MORE THAN JUST A WEBSITE</h2>
               </div>
               <p class="section-kicker">WHERE LAW MEETS APPSEC</p>
@@ -1764,29 +1739,28 @@
                   Memulai Dari Nol, Berakhir Di Puncak — Membangun Aset Jangka Panjang.
                 </h3>
                 <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 12px;">
-                  PHANEAR lahir dari keyakinan bahwa ide kecil dapat berkembang menjadi aset jangka panjang ketika dibangun dengan struktur yang jelas dan eksekusi yang konsisten. Berangkat dari kedisiplinan kerja lapangan hingga mempelajari pengembangan web, infrastruktur server Linux, dan studi S1 Ilmu Hukum di Universitas Terbuka, PHANEAR menjadi pusat kendali unit bisnis digital maupun fisik.
+                  PHANEAR lahir dari keyakinan bahwa ide kecil dapat berkembang menjadi aset jangka panjang ketika dibangun dengan struktur yang jelas dan eksekusi yang konsisten.
                 </p>
                 <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 14px;">
                   Filosofi kerja kami sederhana: <em>“Bukan hanya menjual teknologi, tetapi membantu pelanggan menyelesaikan masalah.”</em>
                 </p>
 
-                <!-- Interactive Skill Filter Pills -->
                 <div class="skill-filter-bar" role="tablist" aria-label="Filter Keahlian">
                   <button type="button" class="filter-pill is-active" data-skill-filter="all">Semua Pilar</button>
-                  <button type="button" class="filter-pill" data-skill-filter="sec">AppSec &amp; SAST</button>
-                  <button type="button" class="filter-pill" data-skill-filter="law">Cyber Law &amp; Tata Kelola</button>
+                  <button type="button" class="filter-pill" data-skill-filter="sec">AppSec & SAST</button>
+                  <button type="button" class="filter-pill" data-skill-filter="law">Cyber Law & Tata Kelola</button>
                   <button type="button" class="filter-pill" data-skill-filter="web">Why PHANEAR</button>
                 </div>
 
                 <div class="skills-cloud" id="skills-cloud">
                   <span class="skill-badge" data-skill-cat="sec">SAST Code Review (Source-to-Sink)</span>
-                  <span class="skill-badge" data-skill-cat="sec">HTTP Security Headers &amp; OWASP Top 10</span>
+                  <span class="skill-badge" data-skill-cat="sec">HTTP Security Headers & OWASP Top 10</span>
                   <span class="skill-badge" data-skill-cat="sec">Responsible Disclosure (VDP Standard)</span>
-                  <span class="skill-badge" data-skill-cat="law">UU ITE &amp; UU PDP Compliance</span>
-                  <span class="skill-badge" data-skill-cat="law">Legal Compliance &amp; Contract Logic</span>
+                  <span class="skill-badge" data-skill-cat="law">UU ITE & UU PDP Compliance</span>
+                  <span class="skill-badge" data-skill-cat="law">Legal Compliance & Contract Logic</span>
                   <span class="skill-badge" data-skill-cat="law">S1 Ilmu Hukum — Universitas Terbuka</span>
-                  <span class="skill-badge" data-skill-cat="web">Jangka Panjang &amp; Struktur Terukur</span>
-                  <span class="skill-badge" data-skill-cat="web">Presisi, Kolaborasi &amp; Adaptif</span>
+                  <span class="skill-badge" data-skill-cat="web">Jangka Panjang & Struktur Terukur</span>
+                  <span class="skill-badge" data-skill-cat="web">Presisi, Kolaborasi & Adaptif</span>
                 </div>
               </div>
 
@@ -1794,33 +1768,31 @@
                 <p class="section-kicker" style="margin-bottom: 18px;">KOMPETENSI INTI // WHERE LAW MEETS APPSEC</p>
                 <div class="timeline-list">
                   <div class="timeline-item">
-                    <div class="timeline-year">01 // APPLICATION SECURITY &amp; SAST</div>
-                    <div class="timeline-role">Pengujian Keamanan Kode &amp; Konfigurasi Web</div>
-                    <p class="timeline-desc">Pengujian keamanan kode sumber secara statis (source-to-sink tracking), peninjauan konfigurasi HTTP security headers, serta pemetaan risiko kerentanan aplikasi web modern (OWASP Top 10).</p>
+                    <div class="timeline-year">01 // APPLICATION SECURITY & SAST</div>
+                    <div class="timeline-role">Pengujian Keamanan Kode & Konfigurasi Web</div>
+                    <p class="timeline-desc">Pengujian keamanan kode sumber secara statis (source-to-sink tracking), HTTP security headers, serta pemetaan risiko OWASP Top 10.</p>
                   </div>
                   <div class="timeline-item">
-                    <div class="timeline-year">02 // CYBER LAW &amp; GOVERNANCE</div>
+                    <div class="timeline-year">02 // CYBER LAW & GOVERNANCE</div>
                     <div class="timeline-role">S1 Ilmu Hukum — Universitas Terbuka</div>
-                    <p class="timeline-desc">Analisis regulasi transaksi elektronik (UU ITE), pelindungan data pribadi (UU PDP), penyusunan ruang lingkup kontrak layanan, serta kepatuhan operasional bisnis digital.</p>
+                    <p class="timeline-desc">Analisis regulasi transaksi elektronik (UU ITE), pelindungan data pribadi (UU PDP), kontrak layanan, dan tata kelola operasional.</p>
                   </div>
                   <div class="timeline-item">
                     <div class="timeline-year">03 // RESPONSIBLE DISCLOSURE (VDP)</div>
-                    <div class="timeline-role">Pelaporan Kerentanan Terstruktur &amp; Etis</div>
-                    <p class="timeline-desc">Penyusunan laporan temuan kerentanan dengan bukti konsep terukur, penilaian dampak berbasis risiko, serta rekomendasi mitigasi yang jelas bagi pengelola sistem.</p>
+                    <div class="timeline-role">Pelaporan Kerentanan Terstruktur & Etis</div>
+                    <p class="timeline-desc">Laporan temuan kerentanan dengan bukti konsep terukur, penilaian dampak, serta rekomendasi mitigasi jelas.</p>
                   </div>
                 </div>
                 <div class="export-strip" style="margin-top:18px;margin-bottom:0;">
-                  <strong>PHANEAR Web Security Baseline (www.phanear.my.id):</strong> CSP: ENFORCED &bull; REFERRER: STRICT &bull; TABNABBING: MITIGATED &bull; VDP: OPEN
+                  <strong>PHANEAR Web Security Baseline (www.phanear.my.id):</strong> CSP: ENFORCED • REFERRER: STRICT • TABNABBING: MITIGATED • VDP: OPEN
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ==========================================================================
-             6. PHANEAR LABS (INTERACTIVE COMMAND TERMINAL)
-             ========================================================================== -->
-        <section id="labs" class="section-block">
+        <!-- 6. LABS TERMINAL -->
+        <section id="labs" class="section-block reveal-on-scroll">
           <div class="container">
             <div class="section-header">
               <div>
@@ -1838,7 +1810,7 @@
                   <span class="t-dot"></span>
                   <span style="font-family:var(--font-mono);font-size:11px;margin-left:8px;color:#a1a1aa;">hanif@phanear.my.id:~#</span>
                 </div>
-                <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.12em;color:#71717a;">ECOSYSTEM &amp; APPSEC SHELL</span>
+                <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.12em;color:#71717a;">ECOSYSTEM & APPSEC SHELL</span>
               </div>
 
               <div class="terminal-cmd-chips" aria-label="Pintasan Perintah Terminal">
@@ -1851,11 +1823,11 @@
               </div>
 
               <div id="terminal-output" class="terminal-output" role="log" aria-live="polite">
-                <div class="t-line"><span class="t-prompt">[SYSTEM]</span> PHANEAR Interactive Shell siap. Ketik <strong>help</strong> atau klik chip perintah di atas untuk menelusuri profil Hanif, 4 unit ekosistem, dan standar Law &times; AppSec.</div>
+                <div class="t-line"><span class="t-prompt">[SYSTEM]</span> PHANEAR Interactive Shell siap. Ketik <strong>help</strong> atau klik chip perintah di atas.</div>
               </div>
 
               <form id="terminal-form" class="terminal-input-bar">
-                <span class="t-prompt" style="font-family:var(--font-mono);font-size:13px;">&gt;</span>
+                <span class="t-prompt" style="font-family:var(--font-mono);font-size:13px;">></span>
                 <input id="terminal-input" type="text" class="terminal-input" placeholder="Ketik perintah (help, whoami, ecosystem, law-appsec, baseline, clear)..." autocomplete="off" />
                 <button type="submit" class="cmd-chip">RUN</button>
               </form>
@@ -1863,82 +1835,60 @@
           </div>
         </section>
 
-        <!-- ==========================================================================
-             7. NUMBERED SERVICES SECTION (01 - 04)
-             ========================================================================== -->
-        <section id="services" class="section-block">
+        <!-- 7. SERVICES -->
+        <section id="services" class="section-block reveal-on-scroll">
           <div class="container">
             <div class="services-box">
               <div class="section-header">
                 <div>
-                  <p class="section-kicker">SOLUSI DIGITAL &amp; UMKM // 01—04</p>
+                  <p class="section-kicker">SOLUSI DIGITAL & UMKM // 01—04</p>
                   <h2 class="section-title">LAYANAN UTAMA</h2>
                 </div>
-                <p class="section-kicker">TERUKUR, TRANSPARAN &amp; SESUAI KEBUTUHAN</p>
+                <p class="section-kicker">TERUKUR, TRANSPARAN & SESUAI KEBUTUHAN</p>
               </div>
 
               <div id="services-list">
                 <div class="service-item">
                   <div class="service-row">
-                    <div class="service-left">
-                      <span class="service-num">01</span>
-                      <h3 class="service-name">Landing Page &amp; Website Company Profile UMKM</h3>
-                    </div>
+                    <div class="service-left"><span class="service-num">01</span><h3 class="service-name">Landing Page & Website Company Profile UMKM</h3></div>
                     <span class="service-plus">+</span>
                   </div>
                   <div class="service-detail">
-                    <p>
-                      Halaman profil usaha, keunggulan produk, lokasi, serta kontak terpusat agar calon pelanggan dapat mengenal brand dan menghubungi Anda dengan cepat.
-                    </p>
-                    <button type="button" class="select-service-btn" data-select-service="01 — Landing Page & Company Profile UMKM">Ajukan Diskusi Layanan &rarr;</button>
+                    <p>Halaman profil usaha, keunggulan produk, lokasi, serta kontak terpusat agar calon pelanggan dapat mengenal brand dan menghubungi Anda dengan cepat.</p>
+                    <button type="button" class="select-service-btn" data-select-service="01 — Landing Page & Company Profile UMKM">Ajukan Diskusi Layanan →</button>
                   </div>
                 </div>
 
                 <div class="service-item is-open">
                   <div class="service-row">
-                    <div class="service-left">
-                      <span class="service-num">02</span>
-                      <h3 class="service-name">Katalog Digital &amp; Sistem Pemesanan Sederhana</h3>
-                    </div>
+                    <div class="service-left"><span class="service-num">02</span><h3 class="service-name">Katalog Digital & Sistem Pemesanan Sederhana</h3></div>
                     <span class="service-plus">+</span>
                   </div>
                   <div class="service-detail">
-                    <p>
-                      Penataan kategori produk, foto, deskripsi, dan alur tanya/pesan yang terstruktur agar calon pembeli mudah melihat daftar produk tanpa pemilik usaha harus menjawab pertanyaan yang sama berulang kali.
-                    </p>
-                    <button type="button" class="select-service-btn" data-select-service="02 — Katalog Digital & Pemesanan">Ajukan Diskusi Layanan &rarr;</button>
+                    <p>Penataan kategori produk, foto, deskripsi, dan alur tanya/pesan yang terstruktur agar calon pembeli mudah melihat daftar produk.</p>
+                    <button type="button" class="select-service-btn" data-select-service="02 — Katalog Digital & Pemesanan">Ajukan Diskusi Layanan →</button>
                   </div>
                 </div>
 
                 <div class="service-item">
                   <div class="service-row">
-                    <div class="service-left">
-                      <span class="service-num">03</span>
-                      <h3 class="service-name">Website Maintenance, Domain, DNS &amp; Deployment</h3>
-                    </div>
+                    <div class="service-left"><span class="service-num">03</span><h3 class="service-name">Website Maintenance, Domain, DNS & Deployment</h3></div>
                     <span class="service-plus">+</span>
                   </div>
                   <div class="service-detail">
-                    <p>
-                      Pengelolaan DNS, sertifikat HTTPS, pencadangan rutin, pembaruan konten/fitur berkala, serta pemantauan ketersediaan situs agar tetap stabil.
-                    </p>
-                    <button type="button" class="select-service-btn" data-select-service="03 — Maintenance, Domain, DNS & Deployment">Ajukan Diskusi Layanan &rarr;</button>
+                    <p>Pengelolaan DNS, sertifikat HTTPS, pencadangan rutin, pembaruan konten/fitur berkala, serta pemantauan ketersediaan situs.</p>
+                    <button type="button" class="select-service-btn" data-select-service="03 — Maintenance, Domain, DNS & Deployment">Ajukan Diskusi Layanan →</button>
                   </div>
                 </div>
 
                 <div class="service-item">
                   <div class="service-row">
-                    <div class="service-left">
-                      <span class="service-num">04</span>
-                      <h3 class="service-name">Digital Audit UMKM &amp; AppSec Baseline Review</h3>
-                    </div>
+                    <div class="service-left"><span class="service-num">04</span><h3 class="service-name">Digital Audit UMKM & AppSec Baseline Review</h3></div>
                     <span class="service-plus">+</span>
                   </div>
                   <div class="service-detail">
-                    <p>
-                      Evaluasi pengalaman pengguna mobile, kejelasan informasi kontak/katalog, serta peninjauan dasar keamanan web dan kepatuhan informasi digital.
-                    </p>
-                    <button type="button" class="select-service-btn" data-select-service="04 — Digital Audit UMKM & AppSec Review">Ajukan Diskusi Layanan &rarr;</button>
+                    <p>Evaluasi pengalaman pengguna mobile, kejelasan informasi kontak/katalog, serta peninjauan dasar keamanan web dan kepatuhan informasi digital.</p>
+                    <button type="button" class="select-service-btn" data-select-service="04 — Digital Audit UMKM & AppSec Review">Ajukan Diskusi Layanan →</button>
                   </div>
                 </div>
               </div>
@@ -1946,10 +1896,8 @@
           </div>
         </section>
 
-        <!-- ==========================================================================
-             8. FILTERABLE ECOSYSTEM & INTERACTIVE 3D PRODUCT CARDS (01 - 04)
-             ========================================================================== -->
-        <section id="projects" class="section-block">
+        <!-- 8. PROJECTS -->
+        <section id="projects" class="section-block reveal-on-scroll">
           <div class="container">
             <div class="section-header">
               <div>
@@ -1959,35 +1907,22 @@
               <div class="skill-filter-bar" style="margin:0;" role="tablist" aria-label="Filter Unit Ekosistem">
                 <button type="button" class="filter-pill is-active" data-proj-filter="all">Semua Unit (04)</button>
                 <button type="button" class="filter-pill" data-proj-filter="Apparel">Apparel</button>
-                <button type="button" class="filter-pill" data-proj-filter="Export & Energy">Export &amp; Energy</button>
+                <button type="button" class="filter-pill" data-proj-filter="Export & Energy">Export & Energy</button>
                 <button type="button" class="filter-pill" data-proj-filter="Digital Media">Digital Media</button>
                 <button type="button" class="filter-pill" data-proj-filter="Digital Goods">Digital Goods</button>
               </div>
             </div>
 
             <div class="projects-stack">
-              <!-- Unit 01: PHANEAR Clothing -->
               <article class="project-card" data-project="0" data-proj-cat="Apparel">
                 <div>
-                  <div class="project-meta">
-                    <span>01 / APPAREL</span>
-                    <span>&bull;</span>
-                    <span>clothing.phanear.my.id</span>
-                  </div>
+                  <div class="project-meta"><span>01 / APPAREL</span><span>•</span><span>clothing.phanear.my.id</span></div>
                   <h3 class="project-title">PHANEAR Clothing</h3>
-                  <p class="project-desc">
-                    Fashion bukan sekadar pakaian, melainkan identitas visual dengan potongan modern bergaya Gen Z, palet monokrom hitam dan abu-abu, material pilihan, serta karakter kuat.
-                  </p>
-                  <div class="export-strip">
-                    <strong>Kemasan &amp; Jangkauan:</strong> Custom Matte Apparel Pouch, Woven Neck Label &amp; Hangtag berseri. Pengiriman domestik &amp; ekspor ritel ke <strong>Malaysia, Singapura, Jepang, Korea Selatan, dan Thailand</strong>.
-                  </div>
-                  <div class="tag-row">
-                    <span class="tech-tag">Apparel</span>
-                    <span class="tech-tag">Modern Monochrome</span>
-                    <span class="tech-tag">Visual Identity</span>
-                  </div>
+                  <p class="project-desc">Fashion bukan sekadar pakaian, melainkan identitas visual dengan potongan modern bergaya Gen Z, palet monokrom hitam dan abu-abu, material pilihan, serta karakter kuat.</p>
+                  <div class="export-strip"><strong>Kemasan & Jangkauan:</strong> Custom Matte Apparel Pouch, Woven Neck Label & Hangtag berseri. Pengiriman domestik & ekspor ritel ke <strong>Malaysia, Singapura, Jepang, Korea Selatan, dan Thailand</strong>.</div>
+                  <div class="tag-row"><span class="tech-tag">Apparel</span><span class="tech-tag">Modern Monochrome</span><span class="tech-tag">Visual Identity</span></div>
                   <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                    <a href="https://clothing.phanear.my.id" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:10px 18px;font-size:11px;" onclick="event.stopPropagation();">Kunjungi Subdomain &nearr;</a>
+                    <a href="https://clothing.phanear.my.id" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:10px 18px;font-size:11px;" onclick="event.stopPropagation();">Kunjungi Subdomain ↗</a>
                     <button type="button" class="btn-secondary" style="padding:10px 18px;font-size:11px;">Detail Unit 3D</button>
                   </div>
                 </div>
@@ -1997,28 +1932,15 @@
                 </div>
               </article>
 
-              <!-- Unit 02: Charnesia -->
               <article class="project-card" data-project="1" data-proj-cat="Export & Energy">
                 <div>
-                  <div class="project-meta">
-                    <span>02 / EXPORT &amp; ENERGY</span>
-                    <span>&bull;</span>
-                    <span>charnesia.phanear.my.id</span>
-                  </div>
+                  <div class="project-meta"><span>02 / EXPORT & ENERGY</span><span>•</span><span>charnesia.phanear.my.id</span></div>
                   <h3 class="project-title">Charnesia</h3>
-                  <p class="project-desc">
-                    Menghubungkan potensi sumber daya lokal dengan permintaan pasar global melalui komoditas arang briket dan energi berkelanjutan yang terstandarisasi.
-                  </p>
-                  <div class="export-strip">
-                    <strong>Kemasan &amp; Ekspor Asia-Timur Tengah:</strong> <strong>Master Carton Box 10 kg</strong> (double-wall kraft + inner moisture-barrier liner), <strong>Inner Box 1 kg / 500 g</strong>, dan kubus briket tempurung kelapa 25&times;25&times;25 mm (kalori tinggi, abu rendah, tanpa asap berlebih). Siap suplai ekspor ke <strong>Jepang, Korea Selatan, Arab Saudi, Uni Emirat Arab (UEA), Turki, Qatar, Oman, Malaysia, Singapura, dan Vietnam</strong>.
-                  </div>
-                  <div class="tag-row">
-                    <span class="tech-tag">Briquette &amp; Biomass</span>
-                    <span class="tech-tag">Export Readiness</span>
-                    <span class="tech-tag">Sustainable Energy</span>
-                  </div>
+                  <p class="project-desc">Menghubungkan potensi sumber daya lokal dengan permintaan pasar global melalui komoditas arang briket dan energi berkelanjutan yang terstandarisasi.</p>
+                  <div class="export-strip"><strong>Kemasan & Ekspor Asia-Timur Tengah:</strong> <strong>Master Carton Box 10 kg</strong>, <strong>Inner Box 1 kg / 500 g</strong>, dan kubus briket tempurung kelapa 25×25×25 mm. Siap suplai ke <strong>Jepang, Korea Selatan, Arab Saudi, UEA, Turki, Qatar, Oman, Malaysia, Singapura, dan Vietnam</strong>.</div>
+                  <div class="tag-row"><span class="tech-tag">Briquette & Biomass</span><span class="tech-tag">Export Readiness</span><span class="tech-tag">Sustainable Energy</span></div>
                   <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                    <a href="https://charnesia.phanear.my.id" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:10px 18px;font-size:11px;" onclick="event.stopPropagation();">Kunjungi Subdomain &nearr;</a>
+                    <a href="https://charnesia.phanear.my.id" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:10px 18px;font-size:11px;" onclick="event.stopPropagation();">Kunjungi Subdomain ↗</a>
                     <button type="button" class="btn-secondary" style="padding:10px 18px;font-size:11px;">Detail Unit 3D</button>
                   </div>
                 </div>
@@ -2028,28 +1950,15 @@
                 </div>
               </article>
 
-              <!-- Unit 03: Kompas PHANEAR -->
               <article class="project-card" data-project="2" data-proj-cat="Digital Media">
                 <div>
-                  <div class="project-meta">
-                    <span>03 / DIGITAL MEDIA</span>
-                    <span>&bull;</span>
-                    <span>kompas.phanear.my.id</span>
-                  </div>
+                  <div class="project-meta"><span>03 / DIGITAL MEDIA</span><span>•</span><span>kompas.phanear.my.id</span></div>
                   <h3 class="project-title">Kompas PHANEAR</h3>
-                  <p class="project-desc">
-                    Media digital yang menyajikan informasi terkurasi, analisis isu terkini, edukasi teknologi dan pengembangan UMKM, serta perspektif jernih bagi pembaca modern.
-                  </p>
-                  <div class="export-strip">
-                    <strong>Rubrik &amp; Newsroom Aktif:</strong> <em>Ekonomi &amp; Ekspor UMKM Brebes/Nasional</em>, <em>Application Security &amp; SAST Notes</em>, serta <em>Hukum Digital (UU PDP &amp; UU ITE)</em>. Jangkauan pembaca lintas kawasan Asia Tenggara &amp; diaspora Indonesia.
-                  </div>
-                  <div class="tag-row">
-                    <span class="tech-tag">Curated Media</span>
-                    <span class="tech-tag">UMKM &amp; Tech Insights</span>
-                    <span class="tech-tag">Editorial Clarity</span>
-                  </div>
+                  <p class="project-desc">Media digital yang menyajikan informasi terkurasi, analisis isu terkini, edukasi teknologi dan pengembangan UMKM, serta perspektif jernih bagi pembaca modern.</p>
+                  <div class="export-strip"><strong>Rubrik & Newsroom Aktif:</strong> <em>Ekonomi & Ekspor UMKM Brebes/Nasional</em>, <em>Application Security & SAST Notes</em>, serta <em>Hukum Digital (UU PDP & UU ITE)</em>.</div>
+                  <div class="tag-row"><span class="tech-tag">Curated Media</span><span class="tech-tag">UMKM & Tech Insights</span><span class="tech-tag">Editorial Clarity</span></div>
                   <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                    <a href="https://kompas.phanear.my.id" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:10px 18px;font-size:11px;" onclick="event.stopPropagation();">Kunjungi Subdomain &nearr;</a>
+                    <a href="https://kompas.phanear.my.id" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:10px 18px;font-size:11px;" onclick="event.stopPropagation();">Kunjungi Subdomain ↗</a>
                     <button type="button" class="btn-secondary" style="padding:10px 18px;font-size:11px;">Detail Unit 3D</button>
                   </div>
                 </div>
@@ -2059,28 +1968,15 @@
                 </div>
               </article>
 
-              <!-- Unit 04: PHANEAR TopUp -->
               <article class="project-card" data-project="3" data-proj-cat="Digital Goods">
                 <div>
-                  <div class="project-meta">
-                    <span>04 / DIGITAL GOODS</span>
-                    <span>&bull;</span>
-                    <span>topup.phanear.my.id</span>
-                  </div>
+                  <div class="project-meta"><span>04 / DIGITAL GOODS</span><span>•</span><span>topup.phanear.my.id</span></div>
                   <h3 class="project-title">PHANEAR TopUp</h3>
-                  <p class="project-desc">
-                    Platform layanan top up voucher game dan produk digital dengan alur transaksi cepat, informasi harga transparan, dan pemrosesan yang terotomatisasi.
-                  </p>
-                  <div class="export-strip">
-                    <strong>Layanan &amp; Wilayah Server:</strong> Voucher game, top-up saldo digital, dan kode akses lintas regional untuk server <strong>Indonesia, Malaysia, Singapura, Filipina, Jepang, dan Korea Selatan</strong>.
-                  </div>
-                  <div class="tag-row">
-                    <span class="tech-tag">Digital Goods</span>
-                    <span class="tech-tag">Voucher &amp; Top-Up</span>
-                    <span class="tech-tag">Transparent Flow</span>
-                  </div>
+                  <p class="project-desc">Platform layanan top up voucher game dan produk digital dengan alur transaksi cepat, informasi harga transparan, dan pemrosesan yang terotomatisasi.</p>
+                  <div class="export-strip"><strong>Layanan & Wilayah Server:</strong> Voucher game, top-up saldo digital, dan kode akses lintas regional untuk server <strong>Indonesia, Malaysia, Singapura, Filipina, Jepang, dan Korea Selatan</strong>.</div>
+                  <div class="tag-row"><span class="tech-tag">Digital Goods</span><span class="tech-tag">Voucher & Top-Up</span><span class="tech-tag">Transparent Flow</span></div>
                   <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                    <a href="https://topup.phanear.my.id" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:10px 18px;font-size:11px;" onclick="event.stopPropagation();">Kunjungi Subdomain &nearr;</a>
+                    <a href="https://topup.phanear.my.id" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:10px 18px;font-size:11px;" onclick="event.stopPropagation();">Kunjungi Subdomain ↗</a>
                     <button type="button" class="btn-secondary" style="padding:10px 18px;font-size:11px;">Detail Unit 3D</button>
                   </div>
                 </div>
@@ -2093,75 +1989,48 @@
           </div>
         </section>
 
-        <!-- ==========================================================================
-             9. ROADMAP & FAQ ACCORDION
-             ========================================================================== -->
-        <section id="faq" class="section-block">
+        <!-- 9. FAQ -->
+        <section id="faq" class="section-block reveal-on-scroll">
           <div class="container">
             <div class="section-header">
               <div>
-                <p class="section-kicker">WHAT'S NEXT // ROADMAP &amp; FAQ</p>
-                <h2 class="section-title">ROADMAP &amp; TANYA JAWAB</h2>
+                <p class="section-kicker">WHAT'S NEXT // ROADMAP & FAQ</p>
+                <h2 class="section-title">ROADMAP & TANYA JAWAB</h2>
               </div>
-              <p class="section-kicker">FASE 1–4 &bull; TRANSPARAN &amp; TERDOKUMENTASI</p>
+              <p class="section-kicker">FASE 1–4 • TRANSPARAN & TERDOKUMENTASI</p>
             </div>
 
             <div class="faq-list">
               <div class="faq-item">
-                <div class="faq-q-row">
-                  <span>Roadmap Fase 1 &amp; 2: Fondasi Ekosistem &amp; Validasi Unit + Riset</span>
-                  <span class="service-plus">+</span>
-                </div>
-                <p class="faq-answer">
-                  <strong>Fase 1 (Selesai):</strong> Peluncuran portal utama phanear.my.id, pemetaan arsitektur subdomain, dan penerapan standar keamanan dasar. <strong>Fase 2 (Berjalan):</strong> Operasional aktif unit bisnis digital serta publikasi portofolio riset SAST dan kajian hukum siber.
-                </p>
+                <div class="faq-q-row"><span>Roadmap Fase 1 & 2: Fondasi Ekosistem & Validasi Unit + Riset</span><span class="service-plus">+</span></div>
+                <p class="faq-answer"><strong>Fase 1 (Selesai):</strong> Peluncuran portal utama phanear.my.id, pemetaan arsitektur subdomain, dan penerapan standar keamanan dasar. <strong>Fase 2 (Berjalan):</strong> Operasional aktif unit bisnis digital serta publikasi portofolio riset SAST dan kajian hukum siber.</p>
               </div>
-
               <div class="faq-item">
-                <div class="faq-q-row">
-                  <span>Roadmap Fase 3 &amp; 4: PHANEAR Studio/Legal Lab &amp; Ekspansi Global</span>
-                  <span class="service-plus">+</span>
-                </div>
-                <p class="faq-answer">
-                  <strong>Fase 3 (Mendatang):</strong> Sentralisasi produksi kreatif, konsultasi digitalisasi UMKM, dan dokumentasi tata kelola digital. <strong>Fase 4 (Mendatang):</strong> Perluasan jaringan ekspor komoditas Charnesia dan kolaborasi lintas batas untuk PHANEAR Clothing.
-                </p>
+                <div class="faq-q-row"><span>Roadmap Fase 3 & 4: PHANEAR Studio/Legal Lab & Ekspansi Global</span><span class="service-plus">+</span></div>
+                <p class="faq-answer"><strong>Fase 3 (Mendatang):</strong> Sentralisasi produksi kreatif, konsultasi digitalisasi UMKM, dan dokumentasi tata kelola digital. <strong>Fase 4 (Mendatang):</strong> Perluasan jaringan ekspor komoditas Charnesia dan kolaborasi lintas batas untuk PHANEAR Clothing.</p>
               </div>
-
               <div class="faq-item is-open">
-                <div class="faq-q-row">
-                  <span>Apa itu PHANEAR dan bagaimana pembagian unit usahanya?</span>
-                  <span class="service-plus">+</span>
-                </div>
-                <p class="faq-answer">
-                  PHANEAR adalah ekosistem digital dan portofolio multidisiplin milik Hanif Maulana Ibrohim yang menaungi 4 unit utama—PHANEAR Clothing (apparel), Charnesia (briket &amp; energi ekspor), Kompas PHANEAR (media digital), dan PHANEAR TopUp (produk digital)—serta fokus keahlian Law &times; AppSec.
-                </p>
+                <div class="faq-q-row"><span>Apa itu PHANEAR dan bagaimana pembagian unit usahanya?</span><span class="service-plus">+</span></div>
+                <p class="faq-answer">PHANEAR adalah ekosistem digital dan portofolio multidisiplin milik Hanif Maulana Ibrohim yang menaungi 4 unit utama—PHANEAR Clothing, Charnesia, Kompas PHANEAR, dan PHANEAR TopUp—serta fokus keahlian Law × AppSec.</p>
               </div>
-
               <div class="faq-item">
-                <div class="faq-q-row">
-                  <span>Bagaimana prosedur pelaporan kerentanan keamanan (Responsible Disclosure / VDP)?</span>
-                  <span class="service-plus">+</span>
-                </div>
-                <p class="faq-answer">
-                  PHANEAR membuka jalur Vulnerability Disclosure Policy (VDP) secara bertanggung jawab. Peneliti keamanan dapat merujuk pada dokumen SECURITY.md di repository GitHub resmi kami dan mengirimkan laporan terstruktur disertai bukti konsep yang terukur ke squerd8@gmail.com tanpa merusak data atau mengganggu layanan.
-                </p>
+                <div class="faq-q-row"><span>Bagaimana prosedur pelaporan kerentanan keamanan (Responsible Disclosure / VDP)?</span><span class="service-plus">+</span></div>
+                <p class="faq-answer">PHANEAR membuka jalur Vulnerability Disclosure Policy (VDP) secara bertanggung jawab. Kirimkan laporan terstruktur disertai bukti konsep yang terukur ke squerd8@gmail.com tanpa merusak data atau mengganggu layanan.</p>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ==========================================================================
-             10. COMPLETE CONTACT & VDP INQUIRY SECTION
-             ========================================================================== -->
-        <section id="contact" class="section-block">
+        <!-- 10. CONTACT -->
+        <section id="contact" class="section-block reveal-on-scroll">
           <div class="container">
             <div class="services-box">
               <div class="section-header">
                 <div>
-                  <p class="section-kicker">DIRECT CHANNEL // KOLABORASI &amp; VDP</p>
+                  <p class="section-kicker">DIRECT CHANNEL // KOLABORASI & VDP</p>
                   <h2 class="section-title">READY TO CONNECT?</h2>
                 </div>
-                <a href="#top" class="btn-secondary">ATAS &uarr;</a>
+                <a href="#top" class="btn-secondary">ATAS ↑</a>
               </div>
 
               <div class="contact-grid">
@@ -2169,21 +2038,14 @@
                   <p style="color: var(--text-secondary); font-size: 0.96rem; margin-bottom: 18px;">
                     Terbuka untuk diskusi kolaborasi bisnis, pengembangan web UMKM, riset keamanan aplikasi, maupun pelaporan kerentanan keamanan secara bertanggung jawab (<em>Responsible Disclosure</em>).
                   </p>
-
                   <div class="email-copy-box">
                     <span id="email-address">squerd8@gmail.com</span>
                     <button id="copy-email-btn" type="button" class="btn-primary" style="padding: 8px 14px; font-size: 11px;">SALIN EMAIL</button>
                   </div>
-
                   <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
-                    <a href="mailto:squerd8@gmail.com?subject=Kolaborasi%20%2F%20Inkuiri%20PHANEAR" class="btn-primary" style="padding: 11px 18px; font-size: 11px;">
-                      KIRIM EMAIL &rarr;
-                    </a>
-                    <a href="https://github.com/phanearxd/phanear_web/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding: 11px 18px; font-size: 11px;">
-                      SECURITY POLICY (VDP) &nearr;
-                    </a>
+                    <a href="mailto:squerd8@gmail.com?subject=Kolaborasi%20%2F%20Inkuiri%20PHANEAR" class="btn-primary" style="padding: 11px 18px; font-size: 11px;">KIRIM EMAIL →</a>
+                    <a href="https://github.com/phanearxd/phanear_web/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding: 11px 18px; font-size: 11px;">SECURITY POLICY (VDP) ↗</a>
                   </div>
-
                   <div style="padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: var(--bg-elevated); font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary);">
                     <div>FOUNDER: HANIF MAULANA IBROHIM (BREBES, JAWA TENGAH)</div>
                     <div style="margin-top: 4px;">PRINCIPLE: START SMALL. BUILD WITH PURPOSE.</div>
@@ -2195,13 +2057,12 @@
                     <input id="sender-name" type="text" class="form-field" placeholder="Nama / Instansi Anda" required />
                     <input id="sender-email" type="email" class="form-field" placeholder="Alamat Email Anda" required />
                   </div>
-
                   <div class="form-grid-2">
                     <select id="sender-service" class="form-field" aria-label="Pilih Topik atau Layanan">
-                      <option value="01 — Landing Page & Company Profile UMKM">01 — Landing Page &amp; Company Profile UMKM</option>
-                      <option value="02 — Katalog Digital & Pemesanan" selected>02 — Katalog Digital &amp; Pemesanan</option>
-                      <option value="03 — Maintenance, Domain, DNS & Deployment">03 — Maintenance, Domain, DNS &amp; Deployment</option>
-                      <option value="04 — Digital Audit UMKM & AppSec Review">04 — Digital Audit UMKM &amp; AppSec Review</option>
+                      <option value="01 — Landing Page & Company Profile UMKM">01 — Landing Page & Company Profile UMKM</option>
+                      <option value="02 — Katalog Digital & Pemesanan" selected>02 — Katalog Digital & Pemesanan</option>
+                      <option value="03 — Maintenance, Domain, DNS & Deployment">03 — Maintenance, Domain, DNS & Deployment</option>
+                      <option value="04 — Digital Audit UMKM & AppSec Review">04 — Digital Audit UMKM & AppSec Review</option>
                       <option value="Responsible Disclosure / VDP Report">Responsible Disclosure / VDP Report</option>
                     </select>
                     <select id="sender-budget" class="form-field" aria-label="Tahap Diskusi">
@@ -2211,9 +2072,8 @@
                       <option value="Rencana Proyek Terjadwal">Rencana Proyek Terjadwal</option>
                     </select>
                   </div>
-
                   <textarea id="sender-msg" rows="4" class="form-field" placeholder="Jelaskan kebutuhan usaha, ide kolaborasi, atau ringkasan laporan Anda..." required></textarea>
-                  <button type="submit" class="btn-primary" style="width: 100%;">SIAPKAN RINGKASAN INKUIRI &nearr;</button>
+                  <button type="submit" class="btn-primary" style="width: 100%;">SIAPKAN RINGKASAN INKUIRI ↗</button>
                   <div id="contact-toast" class="toast-banner" role="status" aria-live="polite"></div>
                 </form>
               </div>
@@ -2222,27 +2082,23 @@
         </section>
       </main>
 
-      <!-- ==========================================================================
-           11. FOOTER
-           ========================================================================== -->
+      <!-- 11. FOOTER -->
       <footer class="site-footer">
         <div class="container">
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary);">
-            <span>PHANEAR &bull; Building Ideas. Securing Systems. Creating Value.</span>
-            <span>“We're not chasing trends. We're building legacy.” &bull; Founded &amp; Owned by Hanif Maulana Ibrohim &copy; 2026 PHANEAR</span>
+            <span>PHANEAR • Building Ideas. Securing Systems. Creating Value.</span>
+            <span>“We're not chasing trends. We're building legacy.” • Founded & Owned by Hanif Maulana Ibrohim © 2026 PHANEAR</span>
           </div>
         </div>
       </footer>
     </div>
 
-    <!-- ==========================================================================
-         12. CASE STUDY & 3D PRODUCT MODAL
-         ========================================================================== -->
+    <!-- 12. MODAL -->
     <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pm-title">
       <div class="modal-panel">
         <div class="modal-head">
           <span id="pm-index" class="section-kicker" style="margin:0;">01 / UNIT EKOSISTEM</span>
-          <button id="pm-close" type="button" class="modal-close" aria-label="Tutup modal proyek">&times;</button>
+          <button id="pm-close" type="button" class="modal-close" aria-label="Tutup modal proyek">×</button>
         </div>
         <div class="modal-preview-box">
           <canvas id="modal-canvas"></canvas>
@@ -2250,8 +2106,8 @@
         <h3 id="pm-title" class="project-title" style="font-size: 1.6rem;">Unit Title</h3>
         <p id="pm-desc" class="project-desc" style="margin-bottom: 14px;">Unit description.</p>
         <div class="modal-detail-grid">
-          <div><strong>Kemasan &amp; Spesifikasi:</strong> <span id="pm-arch" style="color:var(--text-secondary);"></span></div>
-          <div><strong>Jangkauan &amp; Pasar:</strong> <span id="pm-outcome" style="color:var(--text-secondary);"></span></div>
+          <div><strong>Kemasan & Spesifikasi:</strong> <span id="pm-arch" style="color:var(--text-secondary);"></span></div>
+          <div><strong>Jangkauan & Pasar:</strong> <span id="pm-outcome" style="color:var(--text-secondary);"></span></div>
         </div>
         <div id="pm-tags" class="tag-row" style="margin-bottom: 20px;"></div>
         <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
@@ -2261,14 +2117,26 @@
       </div>
     </div>
 
-    <!-- ==========================================================================
-         13. 100% SELF-CONTAINED VANILLA ES6+ INTERACTIVE ENGINE
-         ========================================================================== -->
+    <!-- 13. ENGINE -->
     <script>
+      // Polyfill roundRect untuk browser/WebView lama
+      if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+        CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+          const radius = Math.min(Number(r) || 0, w / 2, h / 2);
+          this.beginPath();
+          this.moveTo(x + radius, y);
+          this.arcTo(x + w, y, x + w, y + h, radius);
+          this.arcTo(x + w, y + h, x, y + h, radius);
+          this.arcTo(x, y + h, x, y, radius);
+          this.arcTo(x, y, x + w, y, radius);
+          this.closePath();
+          return this;
+        };
+      }
+
       document.addEventListener('DOMContentLoaded', () => {
-        // ----------------------------------------------------------------------
-        // A. CENTRAL APPLICATION STATE & SAFE CANVAS SIZING
-        // ----------------------------------------------------------------------
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
         const appState = {
           isLight: false,
           introDone: false,
@@ -2277,10 +2145,35 @@
           smoothX: 0,
           smoothY: 0,
           scrollRatio: 0,
+          smoothScrollRatio: 0,
           emotionIndex: 0,
           forceCloudSit: false,
-          activeModalProject: 0
+          activeModalProject: 0,
+          isPageVisible: !document.hidden
         };
+
+        document.addEventListener('visibilitychange', () => {
+          appState.isPageVisible = !document.hidden;
+        });
+
+        // Smooth IntersectionObserver reveal
+        const revealEls = document.querySelectorAll('.reveal-on-scroll');
+        if ('IntersectionObserver' in window && !prefersReducedMotion) {
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  io.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+          );
+          revealEls.forEach((el) => io.observe(el));
+        } else {
+          revealEls.forEach((el) => el.classList.add('is-visible'));
+        }
 
         function sizeCanvasSafely(canvas, ctx) {
           if (!canvas || !ctx) return { w: 0, h: 0 };
@@ -2297,14 +2190,12 @@
             }
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             return { w, h };
-          } catch (err) {
+          } catch {
             return { w: 0, h: 0 };
           }
         }
 
-        // ----------------------------------------------------------------------
-        // B. THEME TOGGLE (DARK / LIGHT STUDIO MODE)
-        // ----------------------------------------------------------------------
+        // Theme toggle
         const themeToggleBtn = document.getElementById('theme-toggle-btn');
         if (themeToggleBtn) {
           themeToggleBtn.addEventListener('click', () => {
@@ -2314,9 +2205,7 @@
           });
         }
 
-        // ----------------------------------------------------------------------
-        // C. CINEMATIC CHROME LIGHTNING INTRO PRELOADER (0% - 100%)
-        // ----------------------------------------------------------------------
+        // Intro preloader with scroll lock
         const introOverlay = document.getElementById('intro-overlay');
         const introCanvas = document.getElementById('intro-canvas');
         const introCtx = introCanvas ? introCanvas.getContext('2d') : null;
@@ -2327,15 +2216,19 @@
 
         let introRafId = null;
         let introStartTime = 0;
-        const introDuration = 2200;
+        const introDuration = prefersReducedMotion ? 250 : 2100;
 
-        const introStars = Array.from({ length: 90 }, () => ({
+        const introStars = Array.from({ length: 80 }, () => ({
           x: Math.random(),
           y: Math.random(),
-          r: 0.6 + Math.random() * 1.6,
-          speed: 0.00025 + Math.random() * 0.0005,
+          r: 0.6 + Math.random() * 1.5,
+          speed: 0.00025 + Math.random() * 0.00045,
           phase: Math.random() * Math.PI * 2
         }));
+
+        function setIntroScrollLock(locked) {
+          document.body.classList.toggle('intro-active', locked);
+        }
 
         function drawBranchingLightning(ctx, w, h, progress) {
           ctx.save();
@@ -2350,7 +2243,6 @@
             curX += Math.sin(progress * 42 + i * 2.4) * 38;
             curY = i * stepY;
             ctx.lineTo(curX, curY);
-
             if (i % 4 === 0) {
               ctx.save();
               ctx.beginPath();
@@ -2362,11 +2254,9 @@
               ctx.restore();
             }
           }
-
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
           ctx.lineWidth = 7;
           ctx.stroke();
-
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
           ctx.lineWidth = 1.8;
           ctx.stroke();
@@ -2375,6 +2265,7 @@
 
         function finishIntro() {
           appState.introDone = true;
+          setIntroScrollLock(false);
           if (introRafId) {
             cancelAnimationFrame(introRafId);
             introRafId = null;
@@ -2393,7 +2284,7 @@
           if (introPercent) introPercent.textContent = `${pct}%`;
           if (introBar) introBar.style.width = `${pct}%`;
 
-          if (introCanvas && introCtx) {
+          if (introCanvas && introCtx && !prefersReducedMotion) {
             const { w, h } = sizeCanvasSafely(introCanvas, introCtx);
             introCtx.fillStyle = '#050506';
             introCtx.fillRect(0, 0, w, h);
@@ -2422,6 +2313,7 @@
 
         function playIntro() {
           appState.introDone = false;
+          setIntroScrollLock(true);
           introStartTime = 0;
           if (introPercent) introPercent.textContent = '0%';
           if (introBar) introBar.style.width = '0%';
@@ -2433,9 +2325,7 @@
         if (skipIntroBtn) skipIntroBtn.addEventListener('click', finishIntro);
         if (replayIntroBtn) replayIntroBtn.addEventListener('click', playIntro);
 
-        // ----------------------------------------------------------------------
-        // D. FULL-BODY CHARACTER (HEAD TO TOE): DANCING + EYE TRACKING + CLOUD SIT
-        // ----------------------------------------------------------------------
+        // Character + CS Admin Dock
         const portraitDock = document.getElementById('portrait-dock');
         const csAdminBadge = document.getElementById('cs-admin-badge');
         const csChatToggle = document.getElementById('cs-chat-toggle');
@@ -2459,7 +2349,6 @@
         let idleGlanceX = 0;
         let idleGlanceY = 0;
         let lastPointerMoveTime = 0;
-
         let wobbleAngle = 0;
         let wobbleVel = 0;
         let wobbleSquash = 0;
@@ -2483,7 +2372,6 @@
         }
 
         if (wobbleTestBtn) wobbleTestBtn.addEventListener('click', triggerDanceBoost);
-
         if (togglePoseBtn && poseModeLabel) {
           togglePoseBtn.addEventListener('click', () => {
             appState.forceCloudSit = !appState.forceCloudSit;
@@ -2494,17 +2382,15 @@
 
         function drawSoftCloud(ctx, cx, cy, scale, now) {
           ctx.save();
-          const drift = Math.sin(now * 0.0022) * 3;
+          const drift = prefersReducedMotion ? 0 : Math.sin(now * 0.0022) * 3;
           ctx.translate(cx + drift, cy);
           ctx.scale(scale, scale);
 
-          // Cloud shadow
           ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
           ctx.beginPath();
           ctx.ellipse(0, 14, 58, 12, 0, 0, Math.PI * 2);
           ctx.fill();
 
-          // Fluffy cloud puffs
           const cloudGrad = ctx.createLinearGradient(0, -24, 0, 14);
           cloudGrad.addColorStop(0, '#ffffff');
           cloudGrad.addColorStop(1, '#cbd5e1');
@@ -2520,7 +2406,6 @@
           ctx.roundRect(-44, -2, 88, 18, 9);
           ctx.fill();
           ctx.stroke();
-
           ctx.restore();
         }
 
@@ -2536,21 +2421,15 @@
           ctx.save();
           ctx.scale(w / 240, h / 290);
 
-          const beat = now * 0.0065;
+          const beat = prefersReducedMotion ? 0 : now * 0.0065;
           const bounceY = isSittingOnCloud ? Math.sin(beat * 0.55) * 2.5 : Math.abs(Math.sin(beat)) * -10;
           const swayAngle = isSittingOnCloud ? Math.sin(beat * 0.45) * 0.04 : Math.sin(beat) * 0.11;
-          const leftArmAngle = isSittingOnCloud
-            ? -0.45 + Math.sin(beat * 0.7) * 0.16
-            : -0.65 + Math.sin(beat * 1.4) * 0.55;
-          const rightArmAngle = isSittingOnCloud
-            ? 0.55 + Math.cos(beat * 0.7) * 0.22
-            : 0.65 - Math.sin(beat * 1.4) * 0.55;
+          const leftArmAngle = isSittingOnCloud ? -0.45 + Math.sin(beat * 0.7) * 0.16 : -0.65 + Math.sin(beat * 1.4) * 0.55;
+          const rightArmAngle = isSittingOnCloud ? 0.55 + Math.cos(beat * 0.7) * 0.22 : 0.65 - Math.sin(beat * 1.4) * 0.55;
 
-          // If sitting on cloud, draw cloud underneath at y = 228
           if (isSittingOnCloud) {
             drawSoftCloud(ctx, 120, 228, 1.05, now);
           } else {
-            // Musical / kinetic spark accents while dancing
             ctx.save();
             ctx.strokeStyle = 'rgba(245, 245, 247, 0.35)';
             ctx.lineWidth = 1.4;
@@ -2568,39 +2447,31 @@
           ctx.translate(120, (isSittingOnCloud ? 174 : 184) + bounceY);
           ctx.rotate(swayAngle);
 
-          // 1. LEGS & SHOES (Full body visible from head to toe)
           if (isSittingOnCloud) {
-            // Dangling legs sitting comfortably on the cloud
             const legSwingL = Math.sin(beat * 0.75) * 5;
             const legSwingR = -Math.sin(beat * 0.75) * 5;
 
-            // Left dangling leg
             ctx.fillStyle = '#18181b';
             ctx.beginPath();
             ctx.roundRect(-24, 24, 14, 34 + legSwingL * 0.4, 7);
             ctx.fill();
-            // Left shoe
             ctx.fillStyle = '#f5f5f7';
             ctx.beginPath();
             ctx.ellipse(-20 + legSwingL * 0.4, 60 + legSwingL * 0.4, 10, 6, 0.25, 0, Math.PI * 2);
             ctx.fill();
 
-            // Right dangling leg
             ctx.fillStyle = '#18181b';
             ctx.beginPath();
             ctx.roundRect(10, 24, 14, 34 + legSwingR * 0.4, 7);
             ctx.fill();
-            // Right shoe
             ctx.fillStyle = '#f5f5f7';
             ctx.beginPath();
             ctx.ellipse(14 + legSwingR * 0.4, 60 + legSwingR * 0.4, 10, 6, -0.25, 0, Math.PI * 2);
             ctx.fill();
           } else {
-            // Dancing legs stepping side to side
             const stepL = Math.sin(beat) * 9;
             const stepR = -Math.sin(beat) * 9;
 
-            // Left leg + shoe
             ctx.fillStyle = '#18181b';
             ctx.beginPath();
             ctx.roundRect(-22, 26, 13, 46, 6);
@@ -2613,7 +2484,6 @@
             ctx.fill();
             ctx.stroke();
 
-            // Right leg + shoe
             ctx.fillStyle = '#18181b';
             ctx.beginPath();
             ctx.roundRect(9, 26, 13, 46, 6);
@@ -2625,8 +2495,6 @@
             ctx.stroke();
           }
 
-          // 2. ARMS & HANDS (Dancing / Waving from Cloud)
-          // Left arm
           ctx.save();
           ctx.translate(-26, -6);
           ctx.rotate(leftArmAngle);
@@ -2640,7 +2508,6 @@
           ctx.fill();
           ctx.restore();
 
-          // Right arm
           ctx.save();
           ctx.translate(26, -6);
           ctx.rotate(rightArmAngle);
@@ -2654,7 +2521,6 @@
           ctx.fill();
           ctx.restore();
 
-          // 3. TORSO (Cute Chibi Monochrome Suit & Tie)
           const torsoGrad = ctx.createLinearGradient(-30, -18, 30, 32);
           torsoGrad.addColorStop(0, '#27272a');
           torsoGrad.addColorStop(1, '#09090b');
@@ -2666,7 +2532,6 @@
           ctx.fill();
           ctx.stroke();
 
-          // White shirt V & mini tie
           ctx.fillStyle = '#f5f5f7';
           ctx.beginPath();
           ctx.moveTo(-9, -15);
@@ -2685,18 +2550,15 @@
           ctx.closePath();
           ctx.fill();
 
-          // 4. HEAD & MOUSE-TRACKING EYES
           ctx.save();
           ctx.translate(lookX * 4.5, -56 + lookY * 3.5);
 
-          // Cute ears
           ctx.fillStyle = '#d4d4d8';
           ctx.beginPath();
           ctx.arc(-36, 2, 7.5, 0, Math.PI * 2);
           ctx.arc(36, 2, 7.5, 0, Math.PI * 2);
           ctx.fill();
 
-          // Head
           const headGrad = ctx.createLinearGradient(0, -36, 0, 36);
           headGrad.addColorStop(0, '#f4f4f6');
           headGrad.addColorStop(1, '#a1a1aa');
@@ -2705,7 +2567,6 @@
           ctx.arc(0, 0, 35, 0, Math.PI * 2);
           ctx.fill();
 
-          // Hair cap
           ctx.fillStyle = '#09090b';
           ctx.beginPath();
           ctx.arc(0, -5, 36, Math.PI * 0.95, Math.PI * 2.05);
@@ -2715,7 +2576,6 @@
           ctx.closePath();
           ctx.fill();
 
-          // Eyes tracking mouse/pointer
           const pupilX = lookX * 4.2;
           const pupilY = lookY * 2.8;
           const eyeRy = 7.4 * blinkFactor;
@@ -2731,7 +2591,6 @@
               ctx.beginPath();
               ctx.arc(ex + pupilX, 3 + pupilY, 4.4, 0, Math.PI * 2);
               ctx.fill();
-
               ctx.fillStyle = '#ffffff';
               ctx.beginPath();
               ctx.arc(ex + pupilX + 1.6, 3 + pupilY - 1.6, 1.6, 0, Math.PI * 2);
@@ -2739,7 +2598,6 @@
             }
           });
 
-          // Cheerful smile
           ctx.strokeStyle = '#18181b';
           ctx.lineWidth = 2.4;
           ctx.lineCap = 'round';
@@ -2764,14 +2622,10 @@
 
         setInterval(() => {
           blinkFactor = 0.08;
-          setTimeout(() => {
-            blinkFactor = 1;
-          }, 135);
+          setTimeout(() => { blinkFactor = 1; }, 135);
         }, 3100);
 
-        // ----------------------------------------------------------------------
-        // E. CS ADMIN LIVE CHAT DRAWER INTERACTIONS
-        // ----------------------------------------------------------------------
+        // CS Admin chat
         const csKnowledgeBase = {
           'Ekspor Charnesia': 'Charnesia menyiapkan kemasan Master Carton Box 10 kg, Inner Box 1 kg, dan briket tempurung kelapa 25×25×25 mm untuk kebutuhan suplai & ekspor kawasan Asia dan Timur Tengah (Jepang, Korea Selatan, Arab Saudi, UEA, Turki, Qatar, Malaysia, Singapura).',
           'Audit Keamanan Web': 'Mencakup SAST code review, peninjauan HTTP security headers & CSP, pemetaan risiko OWASP Top 10, serta pengerasan server Linux Ubuntu & TLS.',
@@ -2809,26 +2663,12 @@
               ? csKnowledgeBase[matchedKey]
               : 'Terima kasih atas pesannya! Untuk diskusi mendalam, permintaan katalog ekspor, atau laporan VDP, silakan kirim langsung ke squerd8@gmail.com atau isi form di bagian Contact.';
             appendCsBubble(reply, 'admin');
-          }, 500);
+          }, 450);
         }
 
-        if (csAdminBadge) {
-          csAdminBadge.addEventListener('click', () => {
-            triggerDanceBoost();
-            if (csQuickCard) csQuickCard.classList.toggle('is-open');
-          });
-        }
-
-        if (csChatToggle) {
-          csChatToggle.addEventListener('click', () => {
-            triggerDanceBoost();
-            if (csQuickCard) csQuickCard.classList.toggle('is-open');
-          });
-        }
-
-        if (csQuickClose && csQuickCard) {
-          csQuickClose.addEventListener('click', () => csQuickCard.classList.remove('is-open'));
-        }
+        if (csAdminBadge) csAdminBadge.addEventListener('click', () => { triggerDanceBoost(); csQuickCard?.classList.toggle('is-open'); });
+        if (csChatToggle) csChatToggle.addEventListener('click', () => { triggerDanceBoost(); csQuickCard?.classList.toggle('is-open'); });
+        if (csQuickClose) csQuickClose.addEventListener('click', () => csQuickCard?.classList.remove('is-open'));
 
         csChipBtns.forEach((chip) => {
           chip.addEventListener('click', () => {
@@ -2847,9 +2687,7 @@
           });
         }
 
-        // ----------------------------------------------------------------------
-        // F. CONTINUOUS LIQUID-CHROME CANVAS, 3D PRODUCT ROTATION & SCROLL CS DOCKING
-        // ----------------------------------------------------------------------
+        // Pointer & Scroll
         const ambientCanvas = document.getElementById('ambient-chrome-canvas');
         const ambientCtx = ambientCanvas ? ambientCanvas.getContext('2d') : null;
         const modalCanvas = document.getElementById('modal-canvas');
@@ -2865,9 +2703,7 @@
 
         window.addEventListener('pointermove', (e) => updatePointerNormalized(e.clientX, e.clientY), { passive: true });
         window.addEventListener('touchmove', (e) => {
-          if (e.touches && e.touches.length > 0) {
-            updatePointerNormalized(e.touches[0].clientX, e.touches[0].clientY);
-          }
+          if (e.touches && e.touches.length > 0) updatePointerNormalized(e.touches[0].clientX, e.touches[0].clientY);
         }, { passive: true });
 
         window.addEventListener('scroll', () => {
@@ -2877,13 +2713,11 @@
           if (portraitDock) {
             const shouldDock = window.scrollY > 260;
             portraitDock.classList.toggle('is-cs-docked', shouldDock);
-            if (!shouldDock && csQuickCard) {
-              csQuickCard.classList.remove('is-open');
-            }
+            if (!shouldDock && csQuickCard) csQuickCard.classList.remove('is-open');
           }
         }, { passive: true });
 
-        // Interactive 3D Product Canvases (Drag to Rotate + Auto-Spin)
+        // 3D Product Canvases
         const product3dItems = Array.from(document.querySelectorAll('.product-3d-canvas')).map((canvas) => {
           const item = {
             canvas,
@@ -2925,47 +2759,33 @@
             [-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1],
             [-1, -1, 1],  [1, -1, 1],  [1, 1, 1],  [-1, 1, 1]
           ];
-          const cosY = Math.cos(yaw);
-          const sinY = Math.sin(yaw);
-          const cosP = Math.cos(pitch);
-          const sinP = Math.sin(pitch);
+          const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+          const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
 
           return corners.map(([ux, uy, uz]) => {
-            const x0 = ux * rx;
-            const y0 = uy * ry;
-            const z0 = uz * rz;
-
+            const x0 = ux * rx, y0 = uy * ry, z0 = uz * rz;
             const x1 = x0 * cosY - z0 * sinY;
             const z1 = x0 * sinY + z0 * cosY;
-
             const y2 = y0 * cosP - z1 * sinP;
             const z2 = y0 * sinP + z1 * cosP;
-
             const depthScale = 1 / (1 + z2 * 0.0022);
-            return {
-              x: cx + x1 * depthScale,
-              y: cy + y2 * depthScale,
-              z: z2
-            };
+            return { x: cx + x1 * depthScale, y: cy + y2 * depthScale, z: z2 };
           });
         }
 
         function draw3DProductModel(ctx, w, h, type, yaw, pitch, now) {
           ctx.clearRect(0, 0, w, h);
-          const cx = w * 0.5;
-          const cy = h * 0.52;
+          const cx = w * 0.5, cy = h * 0.52;
 
           if (type === 'charnesia') {
-            // 3D Export Master Carton Box (10kg) + Inner Box + Briquette Cube
             const pts = project3DBox(cx - 26, cy + 6, 46, 36, 36, yaw, pitch);
             const faces = [
-              { idx: [4, 5, 6, 7], fill: '#d6b37c', label: 'CHARNESIA 10KG' },
-              { idx: [1, 0, 3, 2], fill: '#9e7c48', label: 'EXPORT ASIA/ME' },
-              { idx: [0, 4, 7, 3], fill: '#b9945c', label: 'BRIQUETTE' },
-              { idx: [5, 1, 2, 6], fill: '#866739', label: '25x25x25MM' },
-              { idx: [0, 1, 5, 4], fill: '#e8cb9b', label: 'TOP SEAL' }
+              { idx: [4, 5, 6, 7], fill: '#d6b37c' },
+              { idx: [1, 0, 3, 2], fill: '#9e7c48' },
+              { idx: [0, 4, 7, 3], fill: '#b9945c' },
+              { idx: [5, 1, 2, 6], fill: '#866739' },
+              { idx: [0, 1, 5, 4], fill: '#e8cb9b' }
             ];
-
             faces.forEach((f) => {
               const avgZ = (pts[f.idx[0]].z + pts[f.idx[1]].z + pts[f.idx[2]].z + pts[f.idx[3]].z) * 0.25;
               if (avgZ > -22) {
@@ -2981,15 +2801,11 @@
               }
             });
 
-            // Mini 3D Charcoal Briquette Cube rotating beside carton
             const bPts = project3DBox(cx + 58, cy + 16, 18, 18, 18, -yaw * 1.3, pitch + 0.2);
-            const bFaces = [[4, 5, 6, 7], [0, 4, 7, 3], [5, 1, 2, 6]];
-            bFaces.forEach((idx, i) => {
+            [[4, 5, 6, 7], [0, 4, 7, 3], [5, 1, 2, 6]].forEach((idx, i) => {
               ctx.beginPath();
               ctx.moveTo(bPts[idx[0]].x, bPts[idx[0]].y);
-              ctx.lineTo(bPts[idx[1]].x, bPts[idx[1]].y);
-              ctx.lineTo(bPts[idx[2]].x, bPts[idx[2]].y);
-              ctx.lineTo(bPts[idx[3]].x, bPts[idx[3]].y);
+              for (let k = 1; k < idx.length; k++) ctx.lineTo(bPts[idx[k]].x, bPts[idx[k]].y);
               ctx.closePath();
               ctx.fillStyle = i === 0 ? '#27272a' : (i === 1 ? '#18181b' : '#09090b');
               ctx.fill();
@@ -2998,14 +2814,11 @@
               ctx.stroke();
             });
           } else if (type === 'clothing') {
-            // 3D Monochrome Apparel Pouch & Woven Hangtag
             const pts = project3DBox(cx, cy, 48, 56, 18, yaw, pitch);
             const front = [pts[4], pts[5], pts[6], pts[7]];
             ctx.beginPath();
             ctx.moveTo(front[0].x, front[0].y);
-            ctx.lineTo(front[1].x, front[1].y);
-            ctx.lineTo(front[2].x, front[2].y);
-            ctx.lineTo(front[3].x, front[3].y);
+            for (let i = 1; i < front.length; i++) ctx.lineTo(front[i].x, front[i].y);
             ctx.closePath();
             ctx.fillStyle = '#18181b';
             ctx.fill();
@@ -3021,7 +2834,6 @@
             ctx.fillStyle = '#a1a1aa';
             ctx.fillText('GEN-Z MONO', (front[0].x + front[2].x) * 0.5, (front[0].y + front[2].y) * 0.5 + 10);
           } else if (type === 'kompas') {
-            // 3D Editorial News Broadsheet / Tablet
             const pts = project3DBox(cx, cy, 56, 42, 10, yaw * 0.85, pitch);
             ctx.beginPath();
             ctx.moveTo(pts[4].x, pts[4].y);
@@ -3043,7 +2855,6 @@
             ctx.fillStyle = '#52525b';
             ctx.fillText('UMKM • LAW • APPSEC', (pts[4].x + pts[6].x) * 0.5, (pts[4].y + pts[6].y) * 0.5 + 6);
           } else {
-            // 3D Digital Voucher Card
             const pts = project3DBox(cx, cy, 54, 34, 8, yaw, pitch + Math.sin(now * 0.002) * 0.08);
             ctx.beginPath();
             ctx.moveTo(pts[4].x, pts[4].y);
@@ -3073,19 +2884,15 @@
           const isLight = appState.isLight;
           const cx = w * 0.52 + appState.smoothX * 68;
           const cy = h * 0.44 + appState.smoothY * 48;
-          const spread = Math.min(w, h) * (0.2 + appState.scrollRatio * 0.16);
+          const spread = Math.min(w, h) * (0.2 + appState.smoothScrollRatio * 0.16);
 
           for (let i = 0; i < 4; i++) {
-            const angle = t * 0.00075 + i * 1.57 + appState.scrollRatio * 2.1;
+            const angle = (prefersReducedMotion ? 0 : t * 0.00075) + i * 1.57 + appState.smoothScrollRatio * 2.1;
             const bx = cx + Math.cos(angle) * spread;
             const by = cy + Math.sin(angle * 1.18) * (spread * 0.65);
             const rad = Math.min(w, h) * (0.28 - i * 0.03);
 
-            const grad = ambientCtx.createRadialGradient(
-              bx - rad * 0.25, by - rad * 0.25, rad * 0.04,
-              bx, by, rad
-            );
-
+            const grad = ambientCtx.createRadialGradient(bx - rad * 0.25, by - rad * 0.25, rad * 0.04, bx, by, rad);
             if (isLight) {
               grad.addColorStop(0, 'rgba(10, 10, 12, 0.085)');
               grad.addColorStop(0.5, 'rgba(82, 82, 91, 0.04)');
@@ -3095,7 +2902,6 @@
               grad.addColorStop(0.45, 'rgba(161, 161, 170, 0.045)');
               grad.addColorStop(1, 'rgba(5, 5, 6, 0)');
             }
-
             ambientCtx.fillStyle = grad;
             ambientCtx.beginPath();
             ambientCtx.arc(bx, by, rad, 0, Math.PI * 2);
@@ -3103,46 +2909,34 @@
           }
         }
 
-        // ----------------------------------------------------------------------
-        // G. SKILL FILTER & ECOSYSTEM FILTER PILLS
-        // ----------------------------------------------------------------------
+        // Filters
         const skillFilterBtns = document.querySelectorAll('[data-skill-filter]');
         const skillBadges = document.querySelectorAll('[data-skill-cat]');
-
         skillFilterBtns.forEach((btn) => {
           btn.addEventListener('click', () => {
             const filter = btn.getAttribute('data-skill-filter');
             skillFilterBtns.forEach((b) => b.classList.remove('is-active'));
             btn.classList.add('is-active');
-
             skillBadges.forEach((badge) => {
-              const cat = badge.getAttribute('data-skill-cat');
-              const show = filter === 'all' || cat === filter;
-              badge.classList.toggle('is-hidden', !show);
+              badge.classList.toggle('is-hidden', !(filter === 'all' || badge.getAttribute('data-skill-cat') === filter));
             });
           });
         });
 
         const projFilterBtns = document.querySelectorAll('[data-proj-filter]');
         const projectCards = document.querySelectorAll('.project-card');
-
         projFilterBtns.forEach((btn) => {
           btn.addEventListener('click', () => {
             const filter = btn.getAttribute('data-proj-filter');
             projFilterBtns.forEach((b) => b.classList.remove('is-active'));
             btn.classList.add('is-active');
-
             projectCards.forEach((card) => {
-              const cat = card.getAttribute('data-proj-cat');
-              const show = filter === 'all' || cat === filter;
-              card.classList.toggle('is-hidden', !show);
+              card.classList.toggle('is-hidden', !(filter === 'all' || card.getAttribute('data-proj-cat') === filter));
             });
           });
         });
 
-        // ----------------------------------------------------------------------
-        // H. PHANEAR LABS (INTERACTIVE COMMAND TERMINAL)
-        // ----------------------------------------------------------------------
+        // Terminal
         const terminalOutput = document.getElementById('terminal-output');
         const terminalForm = document.getElementById('terminal-form');
         const terminalInput = document.getElementById('terminal-input');
@@ -3173,22 +2967,18 @@
           const clean = rawCmd.trim().toLowerCase();
           if (!clean) return;
           printTerminalLine('hanif@phanear.my.id:~#', rawCmd.trim());
-
           if (clean === 'clear') {
             if (terminalOutput) terminalOutput.innerHTML = '';
             return;
           }
-
           const out = terminalResponses[clean] || `Perintah '${clean}' tidak dikenali. Ketik 'help' untuk melihat daftar perintah.`;
           printTerminalLine('[OUT]', out);
         }
 
-        cmdChips.forEach((chip) => {
-          chip.addEventListener('click', () => {
-            const cmd = chip.getAttribute('data-cmd');
-            if (cmd) executeTerminalCommand(cmd);
-          });
-        });
+        cmdChips.forEach((chip) => chip.addEventListener('click', () => {
+          const cmd = chip.getAttribute('data-cmd');
+          if (cmd) executeTerminalCommand(cmd);
+        }));
 
         if (terminalForm && terminalInput) {
           terminalForm.addEventListener('submit', (e) => {
@@ -3199,9 +2989,7 @@
           });
         }
 
-        // ----------------------------------------------------------------------
-        // I. SERVICES ACCORDION + "AJUKAN DISKUSI LAYANAN" PRE-FILL
-        // ----------------------------------------------------------------------
+        // Services accordion
         const serviceItems = document.querySelectorAll('.service-item');
         const selectServiceBtns = document.querySelectorAll('.select-service-btn');
         const senderServiceSelect = document.getElementById('sender-service');
@@ -3218,262 +3006,11 @@
         selectServiceBtns.forEach((btn) => {
           btn.addEventListener('click', () => {
             const serviceName = btn.getAttribute('data-select-service');
-            if (senderServiceSelect && serviceName) {
-              senderServiceSelect.value = serviceName;
-            }
-            const contactEl = document.getElementById('contact');
-            if (contactEl) contactEl.scrollIntoView({ behavior: 'smooth' });
+            if (senderServiceSelect && serviceName) senderServiceSelect.value = serviceName;
+            document.getElementById('contact')?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
           });
         });
 
-        // ----------------------------------------------------------------------
-        // J. ECOSYSTEM & 3D CASE STUDY MODAL
-        // ----------------------------------------------------------------------
+        // Modal + keyboard support
         const projectData = [
-          {
-            index: '01 / APPAREL',
-            model: 'clothing',
-            title: 'PHANEAR Clothing',
-            desc: 'Fashion bukan sekadar pakaian, melainkan identitas visual dengan potongan modern bergaya Gen Z, palet monokrom hitam dan abu-abu, material pilihan, serta karakter kuat.',
-            arch: 'Matte Apparel Pouch, Woven Neck Label, Hangtag ber-barcode & potongan presisi',
-            outcome: 'Domestik & ekspor ritel ke Malaysia, Singapura, Jepang, Korea Selatan, dan Thailand.',
-            tags: ['Apparel', 'Modern Monochrome', 'Visual Identity']
-          },
-          {
-            index: '02 / EXPORT & ENERGY',
-            model: 'charnesia',
-            title: 'Charnesia',
-            desc: 'Menghubungkan potensi sumber daya lokal dengan permintaan pasar global melalui komoditas arang briket dan energi berkelanjutan yang terstandarisasi.',
-            arch: 'Master Carton Box 10 kg + Inner Box 1 kg + Kubus Briket Kelapa 25×25×25 mm',
-            outcome: 'Tujuan ekspor Asia & Timur Tengah: Jepang, Korea Selatan, Arab Saudi, UEA, Turki, Qatar, Oman, Malaysia, Singapura, dan Vietnam.',
-            tags: ['Briquette & Biomass', 'Export Readiness', 'Sustainable Energy']
-          },
-          {
-            index: '03 / DIGITAL MEDIA',
-            model: 'kompas',
-            title: 'Kompas PHANEAR',
-            desc: 'Media digital yang menyajikan informasi terkurasi, analisis isu terkini, edukasi teknologi dan pengembangan UMKM, serta perspektif jernih bagi pembaca modern.',
-            arch: 'Rubrik Terkurasi UMKM, Kajian Regulasi Digital & Catatan SAST / AppSec',
-            outcome: 'Pembaca Indonesia, Malaysia, Singapura, dan jaringan diaspora Asia.',
-            tags: ['Curated Media', 'UMKM & Tech Insights', 'Editorial Clarity']
-          },
-          {
-            index: '04 / DIGITAL GOODS',
-            model: 'topup',
-            title: 'PHANEAR TopUp',
-            desc: 'Platform layanan top up voucher game dan produk digital dengan alur transaksi cepat, informasi harga transparan, dan pemrosesan yang terotomatisasi.',
-            arch: 'Alur Transaksi Terstruktur, Katalog Digital & Validasi Pesanan',
-            outcome: 'Dukungan voucher/produk digital untuk server Indonesia, Malaysia, Singapura, Filipina, Jepang, dan Korea Selatan.',
-            tags: ['Digital Goods', 'Voucher & Top-Up', 'Transparent Flow']
-          }
-        ];
-
-        const projectModal = document.getElementById('project-modal');
-        const pmIndex = document.getElementById('pm-index');
-        const pmTitle = document.getElementById('pm-title');
-        const pmDesc = document.getElementById('pm-desc');
-        const pmArch = document.getElementById('pm-arch');
-        const pmOutcome = document.getElementById('pm-outcome');
-        const pmTags = document.getElementById('pm-tags');
-        const pmClose = document.getElementById('pm-close');
-        const pmDoneBtn = document.getElementById('pm-done-btn');
-        const pmInquireBtn = document.getElementById('pm-inquire-btn');
-
-        let modalYaw = 0.5;
-        let modalPitch = 0.25;
-        let modalDragging = false;
-        let modalLastX = 0;
-        let modalLastY = 0;
-
-        if (modalCanvas) {
-          modalCanvas.addEventListener('pointerdown', (e) => {
-            modalDragging = true;
-            modalLastX = e.clientX;
-            modalLastY = e.clientY;
-            modalCanvas.setPointerCapture(e.pointerId);
-          });
-          modalCanvas.addEventListener('pointermove', (e) => {
-            if (!modalDragging) return;
-            modalYaw += (e.clientX - modalLastX) * 0.015;
-            modalPitch = Math.max(-0.85, Math.min(0.85, modalPitch + (e.clientY - modalLastY) * 0.012));
-            modalLastX = e.clientX;
-            modalLastY = e.clientY;
-          });
-          const endModalDrag = () => { modalDragging = false; };
-          modalCanvas.addEventListener('pointerup', endModalDrag);
-          modalCanvas.addEventListener('pointercancel', endModalDrag);
-        }
-
-        function openProjectModal(idx) {
-          const data = projectData[idx] || projectData[0];
-          appState.activeModalProject = idx;
-          if (pmIndex) pmIndex.textContent = data.index;
-          if (pmTitle) pmTitle.textContent = data.title;
-          if (pmDesc) pmDesc.textContent = data.desc;
-          if (pmArch) pmArch.textContent = data.arch;
-          if (pmOutcome) pmOutcome.textContent = data.outcome;
-          if (pmTags) {
-            pmTags.innerHTML = '';
-            data.tags.forEach((tag) => {
-              const span = document.createElement('span');
-              span.className = 'tech-tag';
-              span.textContent = tag;
-              pmTags.appendChild(span);
-            });
-          }
-          if (projectModal) projectModal.classList.add('is-open');
-        }
-
-        function closeProjectModal() {
-          if (projectModal) projectModal.classList.remove('is-open');
-        }
-
-        projectCards.forEach((card) => {
-          card.addEventListener('click', () => {
-            const idx = Number(card.getAttribute('data-project')) || 0;
-            openProjectModal(idx);
-          });
-        });
-
-        if (pmClose) pmClose.addEventListener('click', closeProjectModal);
-        if (pmDoneBtn) pmDoneBtn.addEventListener('click', closeProjectModal);
-        if (pmInquireBtn) pmInquireBtn.addEventListener('click', closeProjectModal);
-        if (projectModal) {
-          projectModal.addEventListener('click', (e) => {
-            if (e.target === projectModal) closeProjectModal();
-          });
-        }
-
-        function renderModalPreview(t) {
-          if (!projectModal || !projectModal.classList.contains('is-open') || !modalCanvas || !modalCtx) return;
-          const { w, h } = sizeCanvasSafely(modalCanvas, modalCtx);
-          if (w <= 1 || h <= 1) return;
-
-          modalCtx.fillStyle = appState.isLight ? '#ecece8' : '#0e0e10';
-          modalCtx.fillRect(0, 0, w, h);
-
-          const data = projectData[appState.activeModalProject] || projectData[0];
-          if (!modalDragging) {
-            modalYaw += 0.008;
-          }
-          draw3DProductModel(modalCtx, w, h, data.model, modalYaw, modalPitch, t);
-        }
-
-        // ----------------------------------------------------------------------
-        // K. FAQ ACCORDION & CONTACT SECTION (COPY EMAIL + INQUIRY BRIEF FORM)
-        // ----------------------------------------------------------------------
-        const faqItems = document.querySelectorAll('.faq-item');
-        faqItems.forEach((item) => {
-          item.addEventListener('click', () => {
-            const alreadyOpen = item.classList.contains('is-open');
-            faqItems.forEach((el) => el.classList.remove('is-open'));
-            if (!alreadyOpen) item.classList.add('is-open');
-          });
-        });
-
-        const copyEmailBtn = document.getElementById('copy-email-btn');
-        const emailAddress = document.getElementById('email-address');
-        const contactForm = document.getElementById('contact-form');
-        const contactToast = document.getElementById('contact-toast');
-
-        function showToast(msg) {
-          if (!contactToast) return;
-          contactToast.textContent = msg;
-          contactToast.classList.add('is-visible');
-          setTimeout(() => contactToast.classList.remove('is-visible'), 3600);
-        }
-
-        if (copyEmailBtn && emailAddress) {
-          copyEmailBtn.addEventListener('click', () => {
-            const text = emailAddress.textContent || 'squerd8@gmail.com';
-            const tempInput = document.createElement('textarea');
-            tempInput.value = text;
-            tempInput.style.position = 'fixed';
-            tempInput.style.opacity = '0';
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            try {
-              document.execCommand('copy');
-              showToast('EMAIL DISALIN KE CLIPBOARD: ' + text);
-            } catch (err) {
-              showToast('EMAIL: ' + text);
-            }
-            document.body.removeChild(tempInput);
-          });
-        }
-
-        if (contactForm) {
-          contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const nameInput = document.getElementById('sender-name');
-            const serviceInput = document.getElementById('sender-service');
-            const sender = nameInput && nameInput.value.trim() ? nameInput.value.trim() : 'Partner';
-            const service = serviceInput ? serviceInput.value : 'Inquiry';
-            showToast(`RINGKASAN INKUIRI DARI ${sender.toUpperCase()} (${service}) SIAP DIKIRIM KE SQUERD8@GMAIL.COM`);
-            contactForm.reset();
-          });
-        }
-
-        window.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') {
-            closeProjectModal();
-            if (csQuickCard) csQuickCard.classList.remove('is-open');
-          }
-        });
-
-        // ----------------------------------------------------------------------
-        // L. MAIN 60FPS ANIMATION LOOP
-        // ----------------------------------------------------------------------
-        let mainRafId = null;
-
-        function mainAnimationLoop(now) {
-          const targetX = Math.max(-1.2, Math.min(1.2, appState.pointerX + idleGlanceX));
-          const targetY = Math.max(-1.2, Math.min(1.2, appState.pointerY + idleGlanceY));
-
-          appState.smoothX += (targetX - appState.smoothX) * 0.13;
-          appState.smoothY += (targetY - appState.smoothY) * 0.13;
-
-          wobbleVel += -wobbleAngle * 0.18;
-          wobbleVel *= 0.82;
-          wobbleAngle += wobbleVel;
-
-          wobbleSquashVel += -wobbleSquash * 0.22;
-          wobbleSquashVel *= 0.78;
-          wobbleSquash += wobbleSquashVel;
-
-          if (avatarTrigger) {
-            const sx = (1 + wobbleSquash * 0.34).toFixed(3);
-            const sy = (1 - wobbleSquash * 0.34).toFixed(3);
-            const rot = wobbleAngle.toFixed(2);
-            avatarTrigger.style.transform = `rotate(${rot}deg) scale(${sx}, ${sy})`;
-          }
-
-          drawFullBodyCharacter(appState.smoothX, appState.smoothY, now);
-
-          product3dItems.forEach((item) => {
-            if (!item.ctx) return;
-            const { w, h } = sizeCanvasSafely(item.canvas, item.ctx);
-            if (w <= 1 || h <= 1) return;
-            if (!item.dragging) {
-              item.rotY += 0.008;
-            }
-            draw3DProductModel(item.ctx, w, h, item.type, item.rotY, item.rotX, now);
-          });
-
-          renderAmbientLiquidChrome(now);
-          renderModalPreview(now);
-          mainRafId = requestAnimationFrame(mainAnimationLoop);
-        }
-
-        window.addEventListener('resize', () => {
-          if (ambientCanvas && ambientCtx) sizeCanvasSafely(ambientCanvas, ambientCtx);
-        }, { passive: true });
-
-        playIntro();
-        if (!mainRafId) {
-          mainRafId = requestAnimationFrame(mainAnimationLoop);
-        }
-      });
-    </script>
-  </body>
-</html>
+          { index: '01 / APPAREL', model: 'clothing', title: 'PHANEAR Clothing', desc: 'Fashion bukan sekadar pakaian, melainkan identitas visual dengan potongan modern bergaya Gen Z, palet mon
