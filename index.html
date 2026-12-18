@@ -1,0 +1,4109 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      name="description"
+      content="PHANEAR — Ekosistem bisnis, inovasi digital, dan riset keamanan sistem (Law & AppSec) oleh Hanif Maulana Ibrohim."
+    />
+    <title>PHANEAR — Built Different. Built to Last. | Hanif Maulana Ibrohim</title>
+    <style>
+      /* ==========================================================================
+         1. DESIGN TOKENS & MONOCHROME STUDIO PALETTE (DARK / LIGHT)
+         ========================================================================== */
+      :root {
+        --bg-primary: #050506;
+        --bg-secondary: #0c0c0e;
+        --bg-elevated: #141417;
+        --bg-glass: rgba(12, 12, 14, 0.84);
+        --text-primary: #f5f5f7;
+        --text-secondary: #a1a1aa;
+        --text-muted: #71717a;
+        --border-color: rgba(255, 255, 255, 0.13);
+        --border-strong: rgba(255, 255, 255, 0.28);
+        --accent-solid: #ffffff;
+        --accent-contrast: #050506;
+        --shadow-elevated: 0 24px 60px rgba(0, 0, 0, 0.68);
+        --radius-xl: 28px;
+        --radius-lg: 20px;
+        --radius-md: 14px;
+        --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      }
+
+      body.light-theme {
+        --bg-primary: #f6f6f4;
+        --bg-secondary: #ecece8;
+        --bg-elevated: #ffffff;
+        --bg-glass: rgba(255, 255, 255, 0.86);
+        --text-primary: #0a0a0c;
+        --text-secondary: #52525b;
+        --text-muted: #71717a;
+        --border-color: rgba(10, 10, 12, 0.12);
+        --border-strong: rgba(10, 10, 12, 0.26);
+        --accent-solid: #0a0a0c;
+        --accent-contrast: #f6f6f4;
+        --shadow-elevated: 0 24px 60px rgba(10, 10, 12, 0.11);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+        background-color: var(--bg-primary);
+      }
+
+      body {
+        font-family: var(--font-sans);
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        overflow-x: hidden;
+        line-height: 1.58;
+        transition: background-color 0.35s ease, color 0.35s ease;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      html.intro-active,
+      body.intro-active,
+      html.modal-open,
+      body.modal-open {
+        overflow: hidden;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font-family: inherit;
+        border: none;
+        background: none;
+        color: inherit;
+        cursor: pointer;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent-solid);
+        outline-offset: 2px;
+      }
+
+      /* ==========================================================================
+         2. CONTINUOUS 3D-STYLE LIQUID-CHROME BACKGROUND CANVAS
+         ========================================================================== */
+      #ambient-chrome-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+        display: block;
+      }
+
+      .page-content-layer {
+        position: relative;
+        z-index: 1;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* ==========================================================================
+         3. CHROME INTRO OVERLAY (AUTO-SKIPPED ON LOAD, REPLAYABLE VIA NAVBAR)
+         ========================================================================== */
+      #intro-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background-color: #050506;
+        color: #f5f5f7;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
+      }
+
+      #intro-overlay.is-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      #intro-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .intro-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 24px;
+        max-width: 600px;
+        width: 100%;
+      }
+
+      .intro-kicker {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: #a1a1aa;
+        margin-bottom: 12px;
+      }
+
+      .intro-title {
+        font-size: clamp(2.1rem, 6.2vw, 3.4rem);
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        line-height: 1.06;
+        text-transform: uppercase;
+        background: linear-gradient(180deg, #ffffff 0%, #9ca3af 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 28px;
+      }
+
+      .intro-progress-wrap {
+        width: 100%;
+        max-width: 340px;
+        margin: 0 auto 24px;
+      }
+
+      .intro-progress-meta {
+        display: flex;
+        justify-content: space-between;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #d4d4d8;
+        margin-bottom: 8px;
+      }
+
+      .intro-bar-track {
+        width: 100%;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.16);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .intro-bar-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #71717a, #ffffff);
+        border-radius: 999px;
+        box-shadow: 0 0 14px rgba(255, 255, 255, 0.8);
+      }
+
+      .skip-intro-btn {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        padding: 10px 22px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: rgba(255, 255, 255, 0.07);
+        color: #f5f5f7;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        transition: background 0.2s ease, transform 0.2s ease;
+      }
+
+      .skip-intro-btn:hover {
+        background: rgba(255, 255, 255, 0.18);
+        transform: translateY(-1px);
+      }
+
+      /* ==========================================================================
+         4. FLOATING PILL NAVBAR
+         ========================================================================== */
+      .navbar-shell {
+        position: fixed;
+        top: 16px;
+        left: 0;
+        right: 0;
+        z-index: 120;
+        display: flex;
+        justify-content: center;
+        padding: 0 12px;
+        pointer-events: none;
+      }
+
+      .nav-pill {
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        padding: 6px 8px;
+        border-radius: 999px;
+        background: var(--bg-glass);
+        border: 1px solid var(--border-color);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.24);
+        max-width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .nav-pill::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-brand {
+        font-family: var(--font-mono);
+        font-weight: 800;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        padding: 6px 11px;
+        border-radius: 999px;
+        background: var(--accent-solid);
+        color: var(--accent-contrast);
+        margin-right: 2px;
+        flex-shrink: 0;
+      }
+
+      .nav-link,
+      .nav-action {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        padding: 7px 9px;
+        border-radius: 999px;
+        color: var(--text-secondary);
+        transition: color 0.2s ease, background-color 0.2s ease;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .nav-link:hover,
+      .nav-action:hover {
+        color: var(--text-primary);
+        background-color: rgba(128, 128, 136, 0.16);
+      }
+
+      .nav-divider {
+        width: 1px;
+        height: 16px;
+        background-color: var(--border-color);
+        margin: 0 2px;
+        flex-shrink: 0;
+      }
+
+      /* ==========================================================================
+         5. HERO SECTION & DANCING / CLOUD-SITTING MASCOT (DOCKS TO CS ADMIN)
+         ========================================================================== */
+      .hero-section {
+        padding-top: 108px;
+        padding-bottom: 52px;
+        min-height: 92vh;
+        display: flex;
+        align-items: center;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 36px;
+        align-items: center;
+      }
+
+      @media (min-width: 920px) {
+        .hero-grid {
+          grid-template-columns: 1.18fr 0.82fr;
+          gap: 44px;
+        }
+      }
+
+      .eyebrow-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border-color);
+        background-color: var(--bg-glass);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        margin-bottom: 18px;
+      }
+
+      .pulse-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background-color: #22c55e;
+        box-shadow: 0 0 8px #22c55e;
+        animation: pulseGlow 2s infinite;
+      }
+
+      @keyframes pulseGlow {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.45;
+          transform: scale(0.82);
+        }
+      }
+
+      .hero-heading {
+        font-size: clamp(2.45rem, 7.6vw, 4.9rem);
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        line-height: 0.96;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+
+      .hero-sub {
+        font-size: clamp(0.95rem, 2.1vw, 1.12rem);
+        color: var(--text-secondary);
+        max-width: 530px;
+        margin-bottom: 26px;
+      }
+
+      .hero-cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 30px;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 14px 26px;
+        border-radius: 999px;
+        background-color: var(--accent-solid);
+        color: var(--accent-contrast);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(128, 128, 136, 0.28);
+      }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 14px 24px;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background-color: var(--bg-glass);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        color: var(--text-primary);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        transition: background-color 0.2s ease;
+      }
+
+      .btn-secondary:hover {
+        background-color: var(--bg-elevated);
+      }
+
+      .hero-metrics {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        max-width: 480px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border-color);
+      }
+
+      .metric-val {
+        font-size: clamp(1.35rem, 3vw, 1.85rem);
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+      }
+
+      .metric-label {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        margin-top: 4px;
+      }
+
+      /* Full-Body Character Slot & Docked Cloud CS Admin Widget */
+      .hero-avatar-slot {
+        min-height: 390px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        background: transparent;
+      }
+
+      .portrait-dock {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: transparent;
+        z-index: 40;
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .portrait-dock.is-cs-docked {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        z-index: 320;
+        align-items: flex-end;
+        animation: csDockPop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      @keyframes csDockPop {
+        0% {
+          opacity: 0;
+          transform: translateY(24px) scale(0.84);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .portrait-figure-btn {
+        position: relative;
+        width: 260px;
+        height: 314px;
+        background: transparent;
+        border: none;
+        padding: 0;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        cursor: pointer;
+        touch-action: manipulation;
+        filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.62));
+        transform-origin: bottom center;
+        will-change: transform;
+      }
+
+      body.light-theme .portrait-figure-btn {
+        filter: drop-shadow(0 18px 26px rgba(10, 10, 12, 0.24));
+      }
+
+      .portrait-dock.is-cs-docked .portrait-figure-btn {
+        width: 120px;
+        height: 145px;
+        filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.72));
+      }
+
+      .portrait-visual-layer {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        background: transparent;
+        pointer-events: none;
+      }
+
+      #default-portrait-canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        background: transparent;
+      }
+
+      /* CS Admin Floating Pill & Live Chat Drawer */
+      .cs-admin-controls {
+        display: none;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 6px;
+      }
+
+      .portrait-dock.is-cs-docked .cs-admin-controls {
+        display: flex;
+      }
+
+      .cs-admin-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: var(--bg-glass);
+        border: 1px solid var(--border-strong);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-primary);
+      }
+
+      .cs-chat-toggle {
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: var(--accent-solid);
+        color: var(--accent-contrast);
+        font-family: var(--font-mono);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.3);
+      }
+
+      .cs-online-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: #22c55e;
+        box-shadow: 0 0 8px #22c55e;
+        flex-shrink: 0;
+      }
+
+      .cs-quick-card {
+        display: none;
+        width: min(320px, calc(100vw - 24px));
+        max-height: calc(100vh - 190px);
+        max-height: calc(100dvh - 190px);
+        overflow-y: auto;
+        padding: 14px;
+        border-radius: 20px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-strong);
+        box-shadow: 0 24px 55px rgba(0, 0, 0, 0.72);
+        margin-bottom: 10px;
+        font-size: 12px;
+      }
+
+      .portrait-dock.is-cs-docked .cs-quick-card.is-open {
+        display: block;
+      }
+
+      .cs-quick-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border-color);
+        margin-bottom: 10px;
+      }
+
+      .cs-quick-head button {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        font-size: 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .cs-quick-head button:hover {
+        background-color: var(--border-color);
+      }
+
+      .cs-chat-log {
+        max-height: 175px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 10px;
+        padding-right: 4px;
+      }
+
+      .cs-bubble {
+        padding: 9px 11px;
+        border-radius: 13px;
+        line-height: 1.42;
+        font-size: 12px;
+        max-width: 90%;
+        word-break: break-word;
+      }
+
+      .cs-bubble.admin {
+        align-self: flex-start;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        color: var(--text-primary);
+      }
+
+      .cs-bubble.user {
+        align-self: flex-end;
+        background: var(--accent-solid);
+        color: var(--accent-contrast);
+        font-weight: 500;
+      }
+
+      .cs-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-bottom: 10px;
+      }
+
+      .cs-chip-btn {
+        padding: 5px 9px;
+        border-radius: 999px;
+        border: 1px solid var(--border-color);
+        background: var(--bg-secondary);
+        font-family: var(--font-mono);
+        font-size: 9.5px;
+        color: var(--text-primary);
+        transition: background-color 0.2s ease;
+      }
+
+      .cs-chip-btn:hover {
+        background: var(--accent-solid);
+        color: var(--accent-contrast);
+      }
+
+      .cs-input-row {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 6px;
+      }
+
+      .cs-text-input {
+        flex: 1;
+        min-width: 0;
+        padding: 8px 10px;
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+        background: var(--bg-secondary);
+        color: var(--text-primary);
+        font-size: 12px;
+        outline: none;
+      }
+
+      .cs-send-btn {
+        padding: 8px 12px;
+        border-radius: 10px;
+        background: var(--accent-solid);
+        color: var(--accent-contrast);
+        font-family: var(--font-mono);
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .cs-mailto-link {
+        display: block;
+        text-align: center;
+        font-family: var(--font-mono);
+        font-size: 9.5px;
+        color: var(--text-secondary);
+        text-decoration: underline;
+        margin-top: 4px;
+      }
+
+      .portrait-controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 10px;
+        z-index: 5;
+      }
+
+      .portrait-dock.is-cs-docked .portrait-controls {
+        display: none !important;
+      }
+
+      .portrait-pill-btn {
+        padding: 8px 13px;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background: var(--bg-glass);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-primary);
+        transition: transform 0.2s ease, background-color 0.2s ease;
+      }
+
+      .portrait-pill-btn:hover {
+        transform: translateY(-1px);
+        background-color: var(--accent-solid);
+        color: var(--accent-contrast);
+      }
+
+      @media (max-width: 640px) {
+        .portrait-dock.is-cs-docked {
+          right: 12px;
+          bottom: 12px;
+        }
+
+        .portrait-dock.is-cs-docked .portrait-figure-btn {
+          width: 96px;
+          height: 116px;
+        }
+
+        .cs-admin-badge {
+          padding: 6px 10px;
+          font-size: 9px;
+        }
+
+        .cs-chat-toggle {
+          padding: 6px 10px;
+          font-size: 9px;
+        }
+      }
+
+      /* ==========================================================================
+         6. DUAL-ROW INFINITE MARQUEE SHOWCASE
+         ========================================================================== */
+      .marquee-section {
+        padding: 14px 0 68px;
+        overflow: hidden;
+      }
+
+      .marquee-row {
+        display: flex;
+        width: max-content;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+
+      .marquee-row.left {
+        animation: scrollLeft 34s linear infinite;
+      }
+
+      .marquee-row.right {
+        animation: scrollRight 38s linear infinite;
+      }
+
+      .marquee-section:hover .marquee-row,
+      .marquee-section:active .marquee-row {
+        animation-play-state: paused;
+      }
+
+      @keyframes scrollLeft {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      @keyframes scrollRight {
+        0% {
+          transform: translateX(-50%);
+        }
+        100% {
+          transform: translateX(0);
+        }
+      }
+
+      .marquee-card {
+        width: 265px;
+        height: 144px;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-color);
+        background-color: var(--bg-elevated);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        flex-shrink: 0;
+      }
+
+      .marquee-card.inverted {
+        background-color: var(--accent-solid);
+        color: var(--accent-contrast);
+        border-color: var(--accent-solid);
+      }
+
+      .marquee-card-tag {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        opacity: 0.72;
+      }
+
+      .marquee-card-title {
+        font-size: 1.38rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.12;
+      }
+
+      /* ==========================================================================
+         7. SHARED SECTION HEADERS & ABOUT + DUAL-FOCUS TIMELINE
+         ========================================================================== */
+      .section-block {
+        padding: 24px 0 76px;
+      }
+
+      .section-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 16px;
+        margin-bottom: 30px;
+      }
+
+      .section-kicker {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        margin-bottom: 8px;
+      }
+
+      .section-title {
+        font-size: clamp(1.9rem, 5vw, 3.1rem);
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+        line-height: 1;
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      @media (min-width: 860px) {
+        .about-grid {
+          grid-template-columns: 1.05fr 0.95fr;
+          gap: 32px;
+        }
+      }
+
+      .editorial-card {
+        background-color: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-xl);
+        padding: 28px;
+        box-shadow: var(--shadow-elevated);
+      }
+
+      .skill-filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 20px 0 16px;
+      }
+
+      .filter-pill {
+        padding: 7px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border-color);
+        background-color: var(--bg-elevated);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        transition: all 0.2s ease;
+      }
+
+      .filter-pill.is-active,
+      .filter-pill:hover {
+        background-color: var(--accent-solid);
+        color: var(--accent-contrast);
+        border-color: var(--accent-solid);
+      }
+
+      .skills-cloud {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .skill-badge {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        padding: 7px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+        background-color: var(--bg-elevated);
+        color: var(--text-primary);
+      }
+
+      .skill-badge.is-hidden {
+        display: none;
+      }
+
+      .timeline-list {
+        position: relative;
+        padding-left: 22px;
+        border-left: 1px solid var(--border-strong);
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      .timeline-item {
+        position: relative;
+      }
+
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: -27px;
+        top: 5px;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background-color: var(--accent-solid);
+        border: 2px solid var(--bg-secondary);
+      }
+
+      .timeline-year {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+      }
+
+      .timeline-role {
+        font-size: 1.08rem;
+        font-weight: 800;
+        margin: 2px 0 4px;
+      }
+
+      .timeline-desc {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+      }
+
+      /* ==========================================================================
+         8. PHANEAR LABS (INTERACTIVE COMMAND TERMINAL)
+         ========================================================================== */
+      .terminal-shell {
+        border-radius: var(--radius-xl);
+        border: 1px solid var(--border-strong);
+        background-color: #09090b;
+        color: #f4f4f6;
+        overflow: hidden;
+        box-shadow: var(--shadow-elevated);
+      }
+
+      .terminal-topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 14px 20px;
+        background-color: #121215;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .terminal-dots {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .t-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.25);
+      }
+
+      .t-dot.solid {
+        background-color: #ffffff;
+      }
+
+      .terminal-cmd-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 12px 20px;
+        background-color: #0e0e11;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .cmd-chip {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #e4e4e7;
+        background: rgba(255, 255, 255, 0.04);
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+
+      .cmd-chip:hover {
+        background: #ffffff;
+        color: #050506;
+      }
+
+      .terminal-output {
+        padding: 18px 20px;
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        line-height: 1.65;
+        height: 240px;
+        overflow-y: auto;
+        color: #d4d4d8;
+      }
+
+      .t-line {
+        margin-bottom: 8px;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .t-prompt {
+        color: #ffffff;
+        font-weight: 700;
+      }
+
+      .terminal-input-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        background-color: #0d0d10;
+      }
+
+      .terminal-input {
+        flex: 1;
+        min-width: 0;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: #ffffff;
+        font-family: var(--font-mono);
+        font-size: 13px;
+      }
+
+      /* ==========================================================================
+         9. NUMBERED SERVICES SECTION (01 - 04)
+         ========================================================================== */
+      .services-box {
+        background-color: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: 28px;
+        padding: 32px 22px;
+        box-shadow: var(--shadow-elevated);
+      }
+
+      @media (min-width: 768px) {
+        .services-box {
+          padding: 46px 42px;
+        }
+      }
+
+      .service-item {
+        border-top: 1px solid var(--border-color);
+        padding: 22px 12px;
+        border-radius: 16px;
+        transition: background-color 0.25s ease;
+        cursor: pointer;
+      }
+
+      .service-item:last-child {
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .service-item:hover,
+      .service-item.is-open {
+        background-color: var(--bg-elevated);
+      }
+
+      .service-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .service-left {
+        display: flex;
+        align-items: baseline;
+        gap: 18px;
+      }
+
+      .service-num {
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text-secondary);
+      }
+
+      .service-name {
+        font-size: clamp(1.12rem, 2.9vw, 1.65rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .service-plus {
+        font-family: var(--font-mono);
+        font-size: 18px;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+      }
+
+      .service-item.is-open .service-plus,
+      .faq-item.is-open .service-plus {
+        transform: rotate(45deg);
+        background-color: var(--accent-solid);
+        color: var(--accent-contrast);
+      }
+
+      .service-detail {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease, margin-top 0.35s ease;
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        padding-left: 36px;
+      }
+
+      .service-item.is-open .service-detail {
+        max-height: 460px;
+        margin-top: 14px;
+      }
+
+      @media (max-width: 520px) {
+        .service-detail {
+          padding-left: 0;
+        }
+      }
+
+      .select-service-btn {
+        margin-top: 14px;
+        padding: 9px 16px;
+        border-radius: 999px;
+        background-color: var(--accent-solid);
+        color: var(--accent-contrast);
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      /* ==========================================================================
+         10. FILTERABLE STACKED BENTO ECOSYSTEM & 3D PRODUCT SHOWCASE
+         ========================================================================== */
+      .projects-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .project-card {
+        background-color: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-xl);
+        padding: 24px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        align-items: center;
+        cursor: pointer;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+        box-shadow: var(--shadow-elevated);
+      }
+
+      .project-card.is-hidden {
+        display: none;
+      }
+
+      @media (min-width: 820px) {
+        .project-card {
+          grid-template-columns: 1.08fr 0.92fr;
+          padding: 36px;
+        }
+      }
+
+      .project-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--border-strong);
+      }
+
+      .project-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        margin-bottom: 12px;
+      }
+
+      .project-title {
+        font-size: clamp(1.45rem, 3.5vw, 2.2rem);
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        margin-bottom: 12px;
+      }
+
+      .project-desc {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        margin-bottom: 16px;
+      }
+
+      .export-strip {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        padding: 10px 12px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-color);
+        background-color: var(--bg-elevated);
+        color: var(--text-secondary);
+        margin-bottom: 16px;
+      }
+
+      .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+
+      .tech-tag {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--border-color);
+        background-color: var(--bg-elevated);
+        color: var(--text-secondary);
+      }
+
+      .bento-visual {
+        height: 235px;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-color);
+        background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-primary) 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+        padding: 12px;
+      }
+
+      .product-3d-canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        cursor: grab;
+        touch-action: none;
+      }
+
+      .product-3d-canvas:active {
+        cursor: grabbing;
+      }
+
+      .spin-hint {
+        position: absolute;
+        bottom: 10px;
+        right: 12px;
+        font-family: var(--font-mono);
+        font-size: 9.5px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 4px 9px;
+        border-radius: 999px;
+        background: var(--bg-glass);
+        border: 1px solid var(--border-color);
+        color: var(--text-secondary);
+        pointer-events: none;
+      }
+
+      /* ==========================================================================
+         11. FAQ ACCORDION & COMPLETE CONTACT SECTION
+         ========================================================================== */
+      .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .faq-item {
+        background-color: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-lg);
+        padding: 20px 22px;
+        cursor: pointer;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+      }
+
+      .faq-item:hover,
+      .faq-item.is-open {
+        background-color: var(--bg-elevated);
+        border-color: var(--border-strong);
+      }
+
+      .faq-q-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        font-weight: 800;
+        font-size: 1.02rem;
+      }
+
+      .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease, margin-top 0.35s ease;
+        color: var(--text-secondary);
+        font-size: 0.93rem;
+      }
+
+      .faq-item.is-open .faq-answer {
+        max-height: 420px;
+        margin-top: 12px;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      @media (min-width: 860px) {
+        .contact-grid {
+          grid-template-columns: 0.92fr 1.08fr;
+          gap: 36px;
+        }
+      }
+
+      .email-copy-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 13px 16px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-color);
+        background-color: var(--bg-elevated);
+        margin-bottom: 14px;
+        font-family: var(--font-mono);
+        font-size: 13px;
+      }
+
+      .form-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      @media (min-width: 560px) {
+        .form-grid-2 {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .form-field {
+        width: 100%;
+        padding: 13px 15px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-color);
+        background-color: var(--bg-elevated);
+        color: var(--text-primary);
+        font-family: inherit;
+        font-size: 14px;
+        margin-bottom: 12px;
+        outline: none;
+      }
+
+      .form-field:focus {
+        border-color: var(--border-strong);
+      }
+
+      .inquiry-draft-box {
+        display: none;
+        margin-top: 14px;
+        padding: 14px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-strong);
+        background-color: var(--bg-elevated);
+      }
+
+      .inquiry-draft-box.is-visible {
+        display: block;
+      }
+
+      .inquiry-preview-text {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        line-height: 1.5;
+        white-space: pre-wrap;
+        word-break: break-word;
+        color: var(--text-secondary);
+        margin-bottom: 12px;
+        max-height: 150px;
+        overflow-y: auto;
+      }
+
+      .inquiry-draft-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .toast-banner {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 11px 14px;
+        border-radius: var(--radius-md);
+        background-color: var(--accent-solid);
+        color: var(--accent-contrast);
+        margin-top: 12px;
+        display: none;
+        text-align: center;
+      }
+
+      .toast-banner.is-visible {
+        display: block;
+      }
+
+      .site-footer {
+        border-top: 1px solid var(--border-color);
+        padding: 36px 0 110px;
+        background-color: var(--bg-secondary);
+      }
+
+      @media (max-width: 640px) {
+        .site-footer {
+          padding-bottom: 165px;
+        }
+      }
+
+      /* ==========================================================================
+         12. CASE STUDY MODAL
+         ========================================================================== */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 600;
+        background-color: rgba(5, 5, 6, 0.82);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+
+      .modal-backdrop.is-open {
+        display: flex;
+      }
+
+      .modal-panel {
+        width: 100%;
+        max-width: 560px;
+        max-height: 90vh;
+        max-height: 90dvh;
+        overflow-y: auto;
+        background-color: var(--bg-elevated);
+        color: var(--text-primary);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-xl);
+        padding: 26px;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.78);
+        animation: modalPop 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      @keyframes modalPop {
+        from {
+          opacity: 0;
+          transform: scale(0.95) translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      .modal-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 14px;
+        margin-bottom: 18px;
+      }
+
+      .modal-close {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-mono);
+        font-size: 16px;
+      }
+
+      .modal-close:hover {
+        background-color: var(--accent-solid);
+        color: var(--accent-contrast);
+      }
+
+      .modal-preview-box {
+        height: 185px;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-color);
+        background-color: var(--bg-secondary);
+        margin-bottom: 18px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      #modal-canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        cursor: grab;
+        touch-action: none;
+      }
+
+      #modal-canvas:active {
+        cursor: grabbing;
+      }
+
+      .modal-detail-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 18px;
+        padding: 14px;
+        border-radius: var(--radius-md);
+        background-color: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        font-size: 0.9rem;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .marquee-row.left,
+        .marquee-row.right,
+        .pulse-dot {
+          animation: none !important;
+        }
+        .portrait-dock,
+        .modal-panel,
+        .service-detail,
+        .faq-answer {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Continuous 3D-Style Liquid-Chrome Canvas Background -->
+    <canvas id="ambient-chrome-canvas" aria-hidden="true"></canvas>
+
+    <!-- ==========================================================================
+         1. CHROME INTRO PRELOADER (AUTO-SKIPPED ON LOAD, REPLAYABLE VIA NAVBAR)
+         ========================================================================== -->
+    <div id="intro-overlay" class="is-hidden" role="dialog" aria-modal="true" aria-label="Intro Animasi Portfolio">
+      <canvas id="intro-canvas" aria-hidden="true"></canvas>
+      <div class="intro-content">
+        <p class="intro-kicker">Welcome To My Portfolio Website</p>
+        <div class="intro-title">PHN</div>
+        <div class="intro-progress-wrap">
+          <div class="intro-progress-meta">
+            <span>Initializing Chrome Engine</span>
+            <span id="intro-percent">100%</span>
+          </div>
+          <div class="intro-bar-track">
+            <div id="intro-bar" class="intro-bar-fill" style="width: 100%;"></div>
+          </div>
+        </div>
+        <button id="skip-intro-btn" type="button" class="skip-intro-btn">Skip Intro &rarr;</button>
+      </div>
+    </div>
+
+    <div class="page-content-layer">
+      <!-- ==========================================================================
+           2. FLOATING PILL NAVBAR
+           ========================================================================== -->
+      <header class="navbar-shell">
+        <nav class="nav-pill" aria-label="Navigasi Utama">
+          <a href="#top" class="nav-brand">PHN</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#labs" class="nav-link">Labs</a>
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#projects" class="nav-link">Ecosystem</a>
+          <a href="#faq" class="nav-link">FAQ</a>
+          <a href="#contact" class="nav-link">Contact</a>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <button id="replay-intro-btn" type="button" class="nav-action" title="Putar Ulang Intro">Intro &#8635;</button>
+          <button id="theme-toggle-btn" type="button" class="nav-action" title="Ganti Tema Dark/Light">Light</button>
+        </nav>
+      </header>
+
+      <main id="top">
+        <!-- ==========================================================================
+             3. HERO EDITORIAL SECTION & DANCING / CLOUD-SITTING CHARACTER
+             ========================================================================== -->
+        <section class="hero-section">
+          <div class="container">
+            <div class="hero-grid">
+              <div>
+                <div class="eyebrow-pill">
+                  <span class="pulse-dot" aria-hidden="true"></span>
+                  <span>ECOSYSTEM &bull; LAW &amp; APPSEC &bull; EST. 2024</span>
+                </div>
+                <h1 class="hero-heading">BUILT DIFFERENT. BUILT TO LAST.</h1>
+                <p class="hero-sub">
+                  PHANEAR adalah ekosistem bisnis, inovasi digital, dan riset keamanan sistem yang dibangun oleh <strong>Hanif Maulana Ibrohim</strong> (Mahasiswa S1 Ilmu Hukum Universitas Terbuka &amp; Application Security Researcher)—memadukan ketelitian hukum, rekayasa keamanan aplikasi, dan unit usaha nyata.
+                </p>
+                <div class="hero-cta-row">
+                  <a href="#projects" class="btn-primary">
+                    <span>JELAJAHI EKOSISTEM</span>
+                    <span aria-hidden="true">&nearr;</span>
+                  </a>
+                  <a href="#contact" class="btn-secondary">LET'S TALK</a>
+                </div>
+
+                <div class="hero-metrics">
+                  <div>
+                    <div class="metric-val">04</div>
+                    <div class="metric-label">Business Ventures</div>
+                  </div>
+                  <div>
+                    <div class="metric-val">02</div>
+                    <div class="metric-label">Core Disciplines</div>
+                  </div>
+                  <div>
+                    <div class="metric-val">&infin;</div>
+                    <div class="metric-label">Long-Term Vision</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Full-Body Dancing Character -> Sits on Cloud at CS Admin Position on Scroll -->
+              <div id="hero-avatar-slot" class="hero-avatar-slot">
+                <div id="portrait-dock" class="portrait-dock">
+                  <!-- CS Admin Live Chat Drawer (Opens when docked & toggled) -->
+                  <div id="cs-quick-card" class="cs-quick-card" role="region" aria-label="CS Admin Live Chat">
+                    <div class="cs-quick-head">
+                      <span>CS ADMIN // HANIF ONLINE</span>
+                      <button id="cs-quick-close" type="button" aria-label="Tutup Chat">&times;</button>
+                    </div>
+                    <div id="cs-chat-log" class="cs-chat-log" role="log" aria-live="polite">
+                      <div class="cs-bubble admin">
+                        Halo! Saya <strong>Hanif (PHANEAR)</strong>. Sedang duduk santai di atas awan—silakan tanyakan seputar unit ekosistem, ekspor Charnesia, AppSec, maupun kepatuhan legal-tech.
+                      </div>
+                    </div>
+                    <div class="cs-chips">
+                      <button type="button" class="cs-chip-btn" data-topic="Ekspor Charnesia">Ekspor Charnesia</button>
+                      <button type="button" class="cs-chip-btn" data-topic="Audit Keamanan Web">Audit Keamanan Web</button>
+                      <button type="button" class="cs-chip-btn" data-topic="Konsultasi Legal-Tech">Konsultasi Legal-Tech</button>
+                      <button type="button" class="cs-chip-btn" data-topic="Kontak Langsung">Kontak Langsung</button>
+                    </div>
+                    <form id="cs-chat-form" class="cs-input-row">
+                      <input id="cs-chat-input" type="text" class="cs-text-input" placeholder="Tulis pesan..." autocomplete="off" aria-label="Pesan untuk CS Admin" />
+                      <button type="submit" class="cs-send-btn">Kirim</button>
+                    </form>
+                    <a href="mailto:squerd8@gmail.com?subject=Konsultasi%20Proyek%20PHANEAR" class="cs-mailto-link">
+                      Teruskan langsung ke squerd8@gmail.com &nearr;
+                    </a>
+                  </div>
+
+                  <!-- Floating CS Admin Status Pill + Chat Admin Button (Visible when scrolled down) -->
+                  <div class="cs-admin-controls">
+                    <button id="cs-admin-badge" type="button" class="cs-admin-badge" aria-expanded="false" aria-controls="cs-quick-card" title="Klik untuk membuka CS Admin Chat">
+                      <span class="cs-online-dot" aria-hidden="true"></span>
+                      <span>CS Admin &bull; Awan Online</span>
+                    </button>
+                    <button id="cs-chat-toggle" type="button" class="cs-chat-toggle" aria-expanded="false" aria-controls="cs-quick-card">Chat Admin</button>
+                  </div>
+
+                  <!-- Interactive Full-Body Character Button (Head to Toe + Eye Tracking + Dance / Cloud Sit) -->
+                  <button id="avatar-trigger" type="button" class="portrait-figure-btn" aria-label="Karakter PHANEAR: Menari mengikuti kursor dan duduk di awan saat di-scroll">
+                    <div class="portrait-visual-layer">
+                      <canvas id="default-portrait-canvas"></canvas>
+                    </div>
+                  </button>
+
+                  <!-- Discreet Character Dance & Pose Controls -->
+                  <div class="portrait-controls">
+                    <button id="wobble-test-btn" type="button" class="portrait-pill-btn">Menari &bull; <span id="avatar-status">Groove Dance</span></button>
+                    <button id="toggle-pose-btn" type="button" class="portrait-pill-btn">Mode: <span id="pose-mode-label">Auto Scroll</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================================================
+             4. DUAL-ROW INFINITE MARQUEE SHOWCASE
+             ========================================================================== -->
+        <section class="marquee-section" aria-label="Galeri Showcase Berjalan">
+          <div class="marquee-row left">
+            <div class="marquee-card">
+              <span class="marquee-card-tag">01 // MOTTO</span>
+              <div class="marquee-card-title">Built Different. Built to Last.</div>
+            </div>
+            <div class="marquee-card inverted">
+              <span class="marquee-card-tag">02 // ARCHITECTURE</span>
+              <div class="marquee-card-title">One Brand. Multiple Ventures.</div>
+            </div>
+            <div class="marquee-card">
+              <span class="marquee-card-tag">03 // DISCIPLINE</span>
+              <div class="marquee-card-title">Where Law Meets AppSec</div>
+            </div>
+            <div class="marquee-card">
+              <span class="marquee-card-tag">04 // ORIGIN STORY</span>
+              <div class="marquee-card-title">Memulai Dari Nol, Berakhir Di Puncak</div>
+            </div>
+            <div class="marquee-card inverted">
+              <span class="marquee-card-tag">05 // LEGACY</span>
+              <div class="marquee-card-title">We're not chasing trends.</div>
+            </div>
+            <!-- Duplicate set for seamless infinite loop -->
+            <div class="marquee-card" aria-hidden="true">
+              <span class="marquee-card-tag">01 // MOTTO</span>
+              <div class="marquee-card-title">Built Different. Built to Last.</div>
+            </div>
+            <div class="marquee-card inverted" aria-hidden="true">
+              <span class="marquee-card-tag">02 // ARCHITECTURE</span>
+              <div class="marquee-card-title">One Brand. Multiple Ventures.</div>
+            </div>
+            <div class="marquee-card" aria-hidden="true">
+              <span class="marquee-card-tag">03 // DISCIPLINE</span>
+              <div class="marquee-card-title">Where Law Meets AppSec</div>
+            </div>
+            <div class="marquee-card" aria-hidden="true">
+              <span class="marquee-card-tag">04 // ORIGIN STORY</span>
+              <div class="marquee-card-title">Memulai Dari Nol, Berakhir Di Puncak</div>
+            </div>
+            <div class="marquee-card inverted" aria-hidden="true">
+              <span class="marquee-card-tag">05 // LEGACY</span>
+              <div class="marquee-card-title">We're not chasing trends.</div>
+            </div>
+          </div>
+
+          <div class="marquee-row right">
+            <div class="marquee-card inverted">
+              <span class="marquee-card-tag">06 // APPAREL</span>
+              <div class="marquee-card-title">PHANEAR Clothing</div>
+            </div>
+            <div class="marquee-card">
+              <span class="marquee-card-tag">07 // EXPORT &amp; ENERGY</span>
+              <div class="marquee-card-title">Charnesia Briquette</div>
+            </div>
+            <div class="marquee-card">
+              <span class="marquee-card-tag">08 // DIGITAL MEDIA</span>
+              <div class="marquee-card-title">Kompas PHANEAR</div>
+            </div>
+            <div class="marquee-card inverted">
+              <span class="marquee-card-tag">09 // DIGITAL GOODS</span>
+              <div class="marquee-card-title">PHANEAR TopUp</div>
+            </div>
+            <div class="marquee-card">
+              <span class="marquee-card-tag">10 // PHILOSOPHY</span>
+              <div class="marquee-card-title">Building Ideas. Securing Systems.</div>
+            </div>
+            <!-- Duplicate set for seamless infinite loop -->
+            <div class="marquee-card inverted" aria-hidden="true">
+              <span class="marquee-card-tag">06 // APPAREL</span>
+              <div class="marquee-card-title">PHANEAR Clothing</div>
+            </div>
+            <div class="marquee-card" aria-hidden="true">
+              <span class="marquee-card-tag">07 // EXPORT &amp; ENERGY</span>
+              <div class="marquee-card-title">Charnesia Briquette</div>
+            </div>
+            <div class="marquee-card" aria-hidden="true">
+              <span class="marquee-card-tag">08 // DIGITAL MEDIA</span>
+              <div class="marquee-card-title">Kompas PHANEAR</div>
+            </div>
+            <div class="marquee-card inverted" aria-hidden="true">
+              <span class="marquee-card-tag">09 // DIGITAL GOODS</span>
+              <div class="marquee-card-title">PHANEAR TopUp</div>
+            </div>
+            <div class="marquee-card" aria-hidden="true">
+              <span class="marquee-card-tag">10 // PHILOSOPHY</span>
+              <div class="marquee-card-title">Building Ideas. Securing Systems.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================================================
+             5. ABOUT & DUAL-FOCUS TIMELINE (LAW + CYBERSECURITY / WEB)
+             ========================================================================== -->
+        <section id="about" class="section-block">
+          <div class="container">
+            <div class="section-header">
+              <div>
+                <p class="section-kicker">TENTANG KAMI &amp; FOUNDER // BREBES, JAWA TENGAH</p>
+                <h2 class="section-title">MORE THAN JUST A WEBSITE</h2>
+              </div>
+              <p class="section-kicker">WHERE LAW MEETS APPSEC</p>
+            </div>
+
+            <div class="about-grid">
+              <div class="editorial-card">
+                <p class="section-kicker">HANIF MAULANA IBROHIM — FOUNDER PHANEAR</p>
+                <h3 style="font-size: 1.55rem; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 14px;">
+                  Memulai Dari Nol, Berakhir Di Puncak — Membangun Aset Jangka Panjang.
+                </h3>
+                <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 12px;">
+                  PHANEAR lahir dari keyakinan bahwa ide kecil dapat berkembang menjadi aset jangka panjang ketika dibangun dengan struktur yang jelas dan eksekusi yang konsisten. Berangkat dari kedisiplinan kerja lapangan hingga mempelajari pengembangan web, infrastruktur server Linux, dan studi S1 Ilmu Hukum di Universitas Terbuka, PHANEAR menjadi pusat kendali unit bisnis digital maupun fisik.
+                </p>
+                <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 14px;">
+                  Filosofi kerja kami sederhana: <em>&ldquo;Bukan hanya menjual teknologi, tetapi membantu pelanggan menyelesaikan masalah.&rdquo;</em>
+                </p>
+
+                <!-- Interactive Skill Filter Pills -->
+                <div class="skill-filter-bar" role="tablist" aria-label="Filter Keahlian">
+                  <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-skill-filter="all">Semua Pilar</button>
+                  <button type="button" class="filter-pill" role="tab" aria-selected="false" data-skill-filter="sec">AppSec &amp; SAST</button>
+                  <button type="button" class="filter-pill" role="tab" aria-selected="false" data-skill-filter="law">Cyber Law &amp; Tata Kelola</button>
+                  <button type="button" class="filter-pill" role="tab" aria-selected="false" data-skill-filter="web">Why PHANEAR</button>
+                </div>
+
+                <div class="skills-cloud" id="skills-cloud">
+                  <span class="skill-badge" data-skill-cat="sec">SAST Code Review (Source-to-Sink)</span>
+                  <span class="skill-badge" data-skill-cat="sec">HTTP Security Headers &amp; OWASP Top 10</span>
+                  <span class="skill-badge" data-skill-cat="sec">Responsible Disclosure (VDP Standard)</span>
+                  <span class="skill-badge" data-skill-cat="law">UU ITE &amp; UU PDP Compliance</span>
+                  <span class="skill-badge" data-skill-cat="law">Legal Compliance &amp; Contract Logic</span>
+                  <span class="skill-badge" data-skill-cat="law">S1 Ilmu Hukum — Universitas Terbuka</span>
+                  <span class="skill-badge" data-skill-cat="web">Jangka Panjang &amp; Struktur Terukur</span>
+                  <span class="skill-badge" data-skill-cat="web">Presisi, Kolaborasi &amp; Adaptif</span>
+                </div>
+              </div>
+
+              <div class="editorial-card">
+                <p class="section-kicker" style="margin-bottom: 18px;">KOMPETENSI INTI // WHERE LAW MEETS APPSEC</p>
+                <div class="timeline-list">
+                  <div class="timeline-item">
+                    <div class="timeline-year">01 // APPLICATION SECURITY &amp; SAST</div>
+                    <div class="timeline-role">Pengujian Keamanan Kode &amp; Konfigurasi Web</div>
+                    <p class="timeline-desc">Pengujian keamanan kode sumber secara statis (source-to-sink tracking), peninjauan konfigurasi HTTP security headers, serta pemetaan risiko kerentanan aplikasi web modern (OWASP Top 10).</p>
+                  </div>
+                  <div class="timeline-item">
+                    <div class="timeline-year">02 // CYBER LAW &amp; GOVERNANCE</div>
+                    <div class="timeline-role">S1 Ilmu Hukum — Universitas Terbuka</div>
+                    <p class="timeline-desc">Analisis regulasi transaksi elektronik (UU ITE), pelindungan data pribadi (UU PDP), penyusunan ruang lingkup kontrak layanan, serta kepatuhan operasional bisnis digital.</p>
+                  </div>
+                  <div class="timeline-item">
+                    <div class="timeline-year">03 // RESPONSIBLE DISCLOSURE (VDP)</div>
+                    <div class="timeline-role">Pelaporan Kerentanan Terstruktur &amp; Etis</div>
+                    <p class="timeline-desc">Penyusunan laporan temuan kerentanan dengan bukti konsep terukur, penilaian dampak berbasis risiko, serta rekomendasi mitigasi yang jelas bagi pengelola sistem.</p>
+                  </div>
+                </div>
+                <div class="export-strip" style="margin-top: 18px; margin-bottom: 0;">
+                  <strong>PHANEAR Web Security Baseline (www.phanear.my.id):</strong> CSP: ENFORCED &bull; REFERRER: STRICT &bull; TABNABBING: MITIGATED &bull; VDP: OPEN
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================================================
+             6. PHANEAR LABS (INTERACTIVE COMMAND TERMINAL)
+             ========================================================================== -->
+        <section id="labs" class="section-block">
+          <div class="container">
+            <div class="section-header">
+              <div>
+                <p class="section-kicker">INTERACTIVE SANDBOX // CLI</p>
+                <h2 class="section-title">PHANEAR LABS</h2>
+              </div>
+              <p class="section-kicker">KLIK CHIP PERINTAH ATAU KETIK LANGSUNG</p>
+            </div>
+
+            <div class="terminal-shell">
+              <div class="terminal-topbar">
+                <div class="terminal-dots">
+                  <span class="t-dot solid" aria-hidden="true"></span>
+                  <span class="t-dot" aria-hidden="true"></span>
+                  <span class="t-dot" aria-hidden="true"></span>
+                  <span style="font-family: var(--font-mono); font-size: 11px; margin-left: 8px; color: #a1a1aa;">hanif@phanear.my.id:~#</span>
+                </div>
+                <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; color: #71717a;">ECOSYSTEM &amp; APPSEC SHELL</span>
+              </div>
+
+              <div class="terminal-cmd-chips" aria-label="Pintasan Perintah Terminal">
+                <button type="button" class="cmd-chip" data-cmd="help">help</button>
+                <button type="button" class="cmd-chip" data-cmd="whoami">whoami</button>
+                <button type="button" class="cmd-chip" data-cmd="ecosystem">ecosystem</button>
+                <button type="button" class="cmd-chip" data-cmd="law-appsec">law-appsec</button>
+                <button type="button" class="cmd-chip" data-cmd="baseline">baseline</button>
+                <button type="button" class="cmd-chip" data-cmd="clear">clear</button>
+              </div>
+
+              <div id="terminal-output" class="terminal-output" role="log" aria-live="polite">
+                <div class="t-line"><span class="t-prompt">[SYSTEM]</span> PHANEAR Interactive Shell siap. Ketik <strong>help</strong> atau klik chip perintah di atas untuk menelusuri profil Hanif, 4 unit ekosistem, dan standar Law &times; AppSec.</div>
+              </div>
+
+              <form id="terminal-form" class="terminal-input-bar">
+                <span class="t-prompt" style="font-family: var(--font-mono); font-size: 13px;" aria-hidden="true">&gt;</span>
+                <input id="terminal-input" type="text" class="terminal-input" placeholder="Ketik perintah (help, whoami, ecosystem, law-appsec, baseline, clear)..." autocomplete="off" aria-label="Input perintah terminal" />
+                <button type="submit" class="cmd-chip">RUN</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================================================
+             7. NUMBERED SERVICES SECTION (01 - 04)
+             ========================================================================== -->
+        <section id="services" class="section-block">
+          <div class="container">
+            <div class="services-box">
+              <div class="section-header">
+                <div>
+                  <p class="section-kicker">SOLUSI DIGITAL &amp; UMKM // 01—04</p>
+                  <h2 class="section-title">LAYANAN UTAMA</h2>
+                </div>
+                <p class="section-kicker">TERUKUR, TRANSPARAN &amp; SESUAI KEBUTUHAN</p>
+              </div>
+
+              <div id="services-list">
+                <div class="service-item" role="button" tabindex="0" aria-expanded="false">
+                  <div class="service-row">
+                    <div class="service-left">
+                      <span class="service-num">01</span>
+                      <h3 class="service-name">Landing Page &amp; Website Company Profile UMKM</h3>
+                    </div>
+                    <span class="service-plus" aria-hidden="true">+</span>
+                  </div>
+                  <div class="service-detail">
+                    <p>
+                      Halaman profil usaha, keunggulan produk, lokasi, serta kontak terpusat agar calon pelanggan dapat mengenal brand dan menghubungi Anda dengan cepat.
+                    </p>
+                    <button type="button" class="select-service-btn" data-select-service="01 — Landing Page &amp; Company Profile UMKM">Ajukan Diskusi Layanan &rarr;</button>
+                  </div>
+                </div>
+
+                <div class="service-item is-open" role="button" tabindex="0" aria-expanded="true">
+                  <div class="service-row">
+                    <div class="service-left">
+                      <span class="service-num">02</span>
+                      <h3 class="service-name">Katalog Digital &amp; Sistem Pemesanan Sederhana</h3>
+                    </div>
+                    <span class="service-plus" aria-hidden="true">+</span>
+                  </div>
+                  <div class="service-detail">
+                    <p>
+                      Penataan kategori produk, foto, deskripsi, dan alur tanya/pesan yang terstruktur agar calon pembeli mudah melihat daftar produk tanpa pemilik usaha harus menjawab pertanyaan yang sama berulang kali.
+                    </p>
+                    <button type="button" class="select-service-btn" data-select-service="02 — Katalog Digital &amp; Pemesanan">Ajukan Diskusi Layanan &rarr;</button>
+                  </div>
+                </div>
+
+                <div class="service-item" role="button" tabindex="0" aria-expanded="false">
+                  <div class="service-row">
+                    <div class="service-left">
+                      <span class="service-num">03</span>
+                      <h3 class="service-name">Website Maintenance, Domain, DNS &amp; Deployment</h3>
+                    </div>
+                    <span class="service-plus" aria-hidden="true">+</span>
+                  </div>
+                  <div class="service-detail">
+                    <p>
+                      Pengelolaan DNS, sertifikat HTTPS, pencadangan rutin, pembaruan konten/fitur berkala, serta pemantauan ketersediaan situs agar tetap stabil.
+                    </p>
+                    <button type="button" class="select-service-btn" data-select-service="03 — Maintenance, Domain, DNS &amp; Deployment">Ajukan Diskusi Layanan &rarr;</button>
+                  </div>
+                </div>
+
+                <div class="service-item" role="button" tabindex="0" aria-expanded="false">
+                  <div class="service-row">
+                    <div class="service-left">
+                      <span class="service-num">04</span>
+                      <h3 class="service-name">Digital Audit UMKM &amp; AppSec Baseline Review</h3>
+                    </div>
+                    <span class="service-plus" aria-hidden="true">+</span>
+                  </div>
+                  <div class="service-detail">
+                    <p>
+                      Evaluasi pengalaman pengguna mobile, kejelasan informasi kontak/katalog, serta peninjauan dasar keamanan web dan kepatuhan informasi digital.
+                    </p>
+                    <button type="button" class="select-service-btn" data-select-service="04 — Digital Audit UMKM &amp; AppSec Review">Ajukan Diskusi Layanan &rarr;</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================================================
+             8. FILTERABLE ECOSYSTEM & INTERACTIVE 3D PRODUCT CARDS (01 - 04)
+             ========================================================================== -->
+        <section id="projects" class="section-block">
+          <div class="container">
+            <div class="section-header">
+              <div>
+                <p class="section-kicker">EKOSISTEM // ONE BRAND. MULTIPLE VENTURES.</p>
+                <h2 class="section-title">PHANEAR VENTURES</h2>
+              </div>
+              <div class="skill-filter-bar" style="margin: 0;" role="tablist" aria-label="Filter Unit Ekosistem">
+                <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-proj-filter="all">Semua Unit (04)</button>
+                <button type="button" class="filter-pill" role="tab" aria-selected="false" data-proj-filter="Apparel">Apparel</button>
+                <button type="button" class="filter-pill" role="tab" aria-selected="false" data-proj-filter="Export &amp; Energy">Export &amp; Energy</button>
+                <button type="button" class="filter-pill" role="tab" aria-selected="false" data-proj-filter="Digital Media">Digital Media</button>
+                <button type="button" class="filter-pill" role="tab" aria-selected="false" data-proj-filter="Digital Goods">Digital Goods</button>
+              </div>
+            </div>
+
+            <div class="projects-stack">
+              <!-- Unit 01: PHANEAR Clothing -->
+              <article class="project-card" role="button" tabindex="0" data-project="0" data-proj-cat="Apparel" aria-label="Lihat detail 3D PHANEAR Clothing">
+                <div>
+                  <div class="project-meta">
+                    <span>01 / APPAREL</span>
+                    <span aria-hidden="true">&bull;</span>
+                    <span>clothing.phanear.my.id</span>
+                  </div>
+                  <h3 class="project-title">PHANEAR Clothing</h3>
+                  <p class="project-desc">
+                    Fashion bukan sekadar pakaian, melainkan identitas visual dengan potongan modern bergaya Gen Z, palet monokrom hitam dan abu-abu, material pilihan, serta karakter kuat.
+                  </p>
+                  <div class="export-strip">
+                    <strong>Kemasan &amp; Jangkauan:</strong> Custom Matte Apparel Pouch, Woven Neck Label &amp; Hangtag berseri. Pengiriman domestik &amp; ekspor ritel ke <strong>Malaysia, Singapura, Jepang, Korea Selatan, dan Thailand</strong>.
+                  </div>
+                  <div class="tag-row">
+                    <span class="tech-tag">Apparel</span>
+                    <span class="tech-tag">Modern Monochrome</span>
+                    <span class="tech-tag">Visual Identity</span>
+                  </div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    <a href="https://clothing.phanear.my.id" target="_blank" rel="noopener noreferrer" class="btn-secondary project-external-link" style="padding: 10px 18px; font-size: 11px;">Kunjungi Subdomain &nearr;</a>
+                    <button type="button" class="btn-secondary open-modal-btn" style="padding: 10px 18px; font-size: 11px;">Detail Unit 3D</button>
+                  </div>
+                </div>
+                <div class="bento-visual">
+                  <canvas class="product-3d-canvas" data-model-type="clothing" aria-label="Model 3D PHANEAR Clothing — geser untuk memutar"></canvas>
+                  <span class="spin-hint">Geser Putar 3D</span>
+                </div>
+              </article>
+
+              <!-- Unit 02: Charnesia -->
+              <article class="project-card" role="button" tabindex="0" data-project="1" data-proj-cat="Export &amp; Energy" aria-label="Lihat detail 3D Charnesia">
+                <div>
+                  <div class="project-meta">
+                    <span>02 / EXPORT &amp; ENERGY</span>
+                    <span aria-hidden="true">&bull;</span>
+                    <span>charnesia.phanear.my.id</span>
+                  </div>
+                  <h3 class="project-title">Charnesia</h3>
+                  <p class="project-desc">
+                    Menghubungkan potensi sumber daya lokal dengan permintaan pasar global melalui komoditas arang briket dan energi berkelanjutan yang terstandarisasi.
+                  </p>
+                  <div class="export-strip">
+                    <strong>Kemasan &amp; Ekspor Asia-Timur Tengah:</strong> <strong>Master Carton Box 10 kg</strong> (double-wall kraft + inner moisture-barrier liner), <strong>Inner Box 1 kg / 500 g</strong>, dan kubus briket tempurung kelapa 25&times;25&times;25 mm (kalori tinggi, abu rendah, tanpa asap berlebih). Siap suplai ekspor ke <strong>Jepang, Korea Selatan, Arab Saudi, Uni Emirat Arab (UEA), Turki, Qatar, Oman, Malaysia, Singapura, dan Vietnam</strong>.
+                  </div>
+                  <div class="tag-row">
+                    <span class="tech-tag">Briquette &amp; Biomass</span>
+                    <span class="tech-tag">Export Readiness</span>
+                    <span class="tech-tag">Sustainable Energy</span>
+                  </div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    <a href="https://charnesia.phanear.my.id" target="_blank" rel="noopener noreferrer" class="btn-secondary project-external-link" style="padding: 10px 18px; font-size: 11px;">Kunjungi Subdomain &nearr;</a>
+                    <button type="button" class="btn-secondary open-modal-btn" style="padding: 10px 18px; font-size: 11px;">Detail Unit 3D</button>
+                  </div>
+                </div>
+                <div class="bento-visual">
+                  <canvas class="product-3d-canvas" data-model-type="charnesia" aria-label="Model 3D Kemasan dan Briket Charnesia — geser untuk memutar"></canvas>
+                  <span class="spin-hint">Geser Putar 3D</span>
+                </div>
+              </article>
+
+              <!-- Unit 03: Kompas PHANEAR -->
+              <article class="project-card" role="button" tabindex="0" data-project="2" data-proj-cat="Digital Media" aria-label="Lihat detail 3D Kompas PHANEAR">
+                <div>
+                  <div class="project-meta">
+                    <span>03 / DIGITAL MEDIA</span>
+                    <span aria-hidden="true">&bull;</span>
+                    <span>kompas.phanear.my.id</span>
+                  </div>
+                  <h3 class="project-title">Kompas PHANEAR</h3>
+                  <p class="project-desc">
+                    Media digital yang menyajikan informasi terkurasi, analisis isu terkini, edukasi teknologi dan pengembangan UMKM, serta perspektif jernih bagi pembaca modern.
+                  </p>
+                  <div class="export-strip">
+                    <strong>Rubrik &amp; Newsroom Aktif:</strong> <em>Ekonomi &amp; Ekspor UMKM Brebes/Nasional</em>, <em>Application Security &amp; SAST Notes</em>, serta <em>Hukum Digital (UU PDP &amp; UU ITE)</em>. Jangkauan pembaca lintas kawasan Asia Tenggara &amp; diaspora Indonesia.
+                  </div>
+                  <div class="tag-row">
+                    <span class="tech-tag">Curated Media</span>
+                    <span class="tech-tag">UMKM &amp; Tech Insights</span>
+                    <span class="tech-tag">Editorial Clarity</span>
+                  </div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    <a href="https://kompas.phanear.my.id" target="_blank" rel="noopener noreferrer" class="btn-secondary project-external-link" style="padding: 10px 18px; font-size: 11px;">Kunjungi Subdomain &nearr;</a>
+                    <button type="button" class="btn-secondary open-modal-btn" style="padding: 10px 18px; font-size: 11px;">Detail Unit 3D</button>
+                  </div>
+                </div>
+                <div class="bento-visual">
+                  <canvas class="product-3d-canvas" data-model-type="kompas" aria-label="Model 3D Edisi Berita Kompas PHANEAR — geser untuk memutar"></canvas>
+                  <span class="spin-hint">Geser Putar 3D</span>
+                </div>
+              </article>
+
+              <!-- Unit 04: PHANEAR TopUp -->
+              <article class="project-card" role="button" tabindex="0" data-project="3" data-proj-cat="Digital Goods" aria-label="Lihat detail 3D PHANEAR TopUp">
+                <div>
+                  <div class="project-meta">
+                    <span>04 / DIGITAL GOODS</span>
+                    <span aria-hidden="true">&bull;</span>
+                    <span>topup.phanear.my.id</span>
+                  </div>
+                  <h3 class="project-title">PHANEAR TopUp</h3>
+                  <p class="project-desc">
+                    Platform layanan top up voucher game dan produk digital dengan alur transaksi cepat, informasi harga transparan, dan pemrosesan yang terotomatisasi.
+                  </p>
+                  <div class="export-strip">
+                    <strong>Layanan &amp; Wilayah Server:</strong> Voucher game, top-up saldo digital, dan kode akses lintas regional untuk server <strong>Indonesia, Malaysia, Singapura, Filipina, Jepang, dan Korea Selatan</strong>.
+                  </div>
+                  <div class="tag-row">
+                    <span class="tech-tag">Digital Goods</span>
+                    <span class="tech-tag">Voucher &amp; Top-Up</span>
+                    <span class="tech-tag">Transparent Flow</span>
+                  </div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    <a href="https://topup.phanear.my.id" target="_blank" rel="noopener noreferrer" class="btn-secondary project-external-link" style="padding: 10px 18px; font-size: 11px;">Kunjungi Subdomain &nearr;</a>
+                    <button type="button" class="btn-secondary open-modal-btn" style="padding: 10px 18px; font-size: 11px;">Detail Unit 3D</button>
+                  </div>
+                </div>
+                <div class="bento-visual">
+                  <canvas class="product-3d-canvas" data-model-type="topup" aria-label="Model 3D Kartu Voucher PHANEAR TopUp — geser untuk memutar"></canvas>
+                  <span class="spin-hint">Geser Putar 3D</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================================================
+             9. ROADMAP & FAQ ACCORDION
+             ========================================================================== -->
+        <section id="faq" class="section-block">
+          <div class="container">
+            <div class="section-header">
+              <div>
+                <p class="section-kicker">WHAT'S NEXT // ROADMAP &amp; FAQ</p>
+                <h2 class="section-title">ROADMAP &amp; TANYA JAWAB</h2>
+              </div>
+              <p class="section-kicker">FASE 1–4 &bull; TRANSPARAN &amp; TERDOKUMENTASI</p>
+            </div>
+
+            <div class="faq-list">
+              <div class="faq-item" role="button" tabindex="0" aria-expanded="false">
+                <div class="faq-q-row">
+                  <span>Roadmap Fase 1 &amp; 2: Fondasi Ekosistem &amp; Validasi Unit + Riset</span>
+                  <span class="service-plus" aria-hidden="true">+</span>
+                </div>
+                <p class="faq-answer">
+                  <strong>Fase 1 (Selesai):</strong> Peluncuran portal utama phanear.my.id, pemetaan arsitektur subdomain, dan penerapan standar keamanan dasar. <strong>Fase 2 (Berjalan):</strong> Operasional aktif unit bisnis digital serta publikasi portofolio riset SAST dan kajian hukum siber.
+                </p>
+              </div>
+
+              <div class="faq-item" role="button" tabindex="0" aria-expanded="false">
+                <div class="faq-q-row">
+                  <span>Roadmap Fase 3 &amp; 4: PHANEAR Studio/Legal Lab &amp; Ekspansi Global</span>
+                  <span class="service-plus" aria-hidden="true">+</span>
+                </div>
+                <p class="faq-answer">
+                  <strong>Fase 3 (Mendatang):</strong> Sentralisasi produksi kreatif, konsultasi digitalisasi UMKM, dan dokumentasi tata kelola digital. <strong>Fase 4 (Mendatang):</strong> Perluasan jaringan ekspor komoditas Charnesia dan kolaborasi lintas batas untuk PHANEAR Clothing.
+                </p>
+              </div>
+
+              <div class="faq-item is-open" role="button" tabindex="0" aria-expanded="true">
+                <div class="faq-q-row">
+                  <span>Apa itu PHANEAR dan bagaimana pembagian unit usahanya?</span>
+                  <span class="service-plus" aria-hidden="true">+</span>
+                </div>
+                <p class="faq-answer">
+                  PHANEAR adalah ekosistem digital dan portofolio multidisiplin milik Hanif Maulana Ibrohim yang menaungi 4 unit utama—PHANEAR Clothing (apparel), Charnesia (briket &amp; energi ekspor), Kompas PHANEAR (media digital), dan PHANEAR TopUp (produk digital)—serta fokus keahlian Law &times; AppSec.
+                </p>
+              </div>
+
+              <div class="faq-item" role="button" tabindex="0" aria-expanded="false">
+                <div class="faq-q-row">
+                  <span>Bagaimana prosedur pelaporan kerentanan keamanan (Responsible Disclosure / VDP)?</span>
+                  <span class="service-plus" aria-hidden="true">+</span>
+                </div>
+                <p class="faq-answer">
+                  PHANEAR membuka jalur Vulnerability Disclosure Policy (VDP) secara bertanggung jawab. Peneliti keamanan dapat merujuk pada dokumen SECURITY.md di repository GitHub resmi kami dan mengirimkan laporan terstruktur disertai bukti konsep yang terukur ke squerd8@gmail.com tanpa merusak data atau mengganggu layanan.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================================================
+             10. COMPLETE CONTACT & VDP INQUIRY SECTION
+             ========================================================================== -->
+        <section id="contact" class="section-block">
+          <div class="container">
+            <div class="services-box">
+              <div class="section-header">
+                <div>
+                  <p class="section-kicker">DIRECT CHANNEL // KOLABORASI &amp; VDP</p>
+                  <h2 class="section-title">READY TO CONNECT?</h2>
+                </div>
+                <a href="#top" class="btn-secondary">ATAS &uarr;</a>
+              </div>
+
+              <div class="contact-grid">
+                <div>
+                  <p style="color: var(--text-secondary); font-size: 0.96rem; margin-bottom: 18px;">
+                    Terbuka untuk diskusi kolaborasi bisnis, pengembangan web UMKM, riset keamanan aplikasi, maupun pelaporan kerentanan keamanan secara bertanggung jawab (<em>Responsible Disclosure</em>).
+                  </p>
+
+                  <div class="email-copy-box">
+                    <span id="email-address">squerd8@gmail.com</span>
+                    <button id="copy-email-btn" type="button" class="btn-primary" style="padding: 8px 14px; font-size: 11px;">SALIN EMAIL</button>
+                  </div>
+
+                  <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
+                    <a href="mailto:squerd8@gmail.com?subject=Kolaborasi%20%2F%20Inkuiri%20PHANEAR" class="btn-primary" style="padding: 11px 18px; font-size: 11px;">
+                      KIRIM EMAIL &rarr;
+                    </a>
+                    <a href="https://github.com/phanearxd/phanear_web/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding: 11px 18px; font-size: 11px;">
+                      SECURITY POLICY (VDP) &nearr;
+                    </a>
+                  </div>
+
+                  <div style="padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: var(--bg-elevated); font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary);">
+                    <div>FOUNDER: HANIF MAULANA IBROHIM (BREBES, JAWA TENGAH)</div>
+                    <div style="margin-top: 4px;">PRINCIPLE: START SMALL. BUILD WITH PURPOSE.</div>
+                  </div>
+                </div>
+
+                <form id="contact-form">
+                  <div class="form-grid-2">
+                    <input id="sender-name" type="text" class="form-field" placeholder="Nama / Instansi Anda" aria-label="Nama atau Instansi Anda" required />
+                    <input id="sender-email" type="email" class="form-field" placeholder="Alamat Email Anda" aria-label="Alamat Email Anda" required />
+                  </div>
+
+                  <div class="form-grid-2">
+                    <select id="sender-service" class="form-field" aria-label="Pilih Topik atau Layanan">
+                      <option value="01 — Landing Page &amp; Company Profile UMKM">01 — Landing Page &amp; Company Profile UMKM</option>
+                      <option value="02 — Katalog Digital &amp; Pemesanan" selected>02 — Katalog Digital &amp; Pemesanan</option>
+                      <option value="03 — Maintenance, Domain, DNS &amp; Deployment">03 — Maintenance, Domain, DNS &amp; Deployment</option>
+                      <option value="04 — Digital Audit UMKM &amp; AppSec Review">04 — Digital Audit UMKM &amp; AppSec Review</option>
+                      <option value="Responsible Disclosure / VDP Report">Responsible Disclosure / VDP Report</option>
+                    </select>
+                    <select id="sender-budget" class="form-field" aria-label="Tahap Diskusi">
+                      <option value="Tahap: Diskusi / Demo Awal">Tahap: Diskusi / Demo Awal</option>
+                      <option value="Permintaan Sampel / Katalog Ekspor">Permintaan Sampel / Katalog Ekspor</option>
+                      <option value="Laporan Temuan Keamanan (VDP)">Laporan Temuan Keamanan (VDP)</option>
+                      <option value="Rencana Proyek Terjadwal">Rencana Proyek Terjadwal</option>
+                    </select>
+                  </div>
+
+                  <textarea id="sender-msg" rows="4" class="form-field" placeholder="Jelaskan kebutuhan usaha, ide kolaborasi, atau ringkasan laporan Anda..." aria-label="Pesan Anda" required></textarea>
+                  <button type="submit" class="btn-primary" style="width: 100%;">SIAPKAN RINGKASAN INKUIRI &nearr;</button>
+
+                  <div id="inquiry-draft-box" class="inquiry-draft-box" role="region" aria-label="Ringkasan Draft Email">
+                    <p class="section-kicker" style="margin-bottom: 8px;">DRAFT INKUIRI SIAP DIKIRIM</p>
+                    <pre id="inquiry-preview-text" class="inquiry-preview-text"></pre>
+                    <div class="inquiry-draft-actions">
+                      <a id="inquiry-mailto-link" href="mailto:squerd8@gmail.com" class="btn-primary" style="padding: 9px 16px; font-size: 10.5px;">Buka Draft Email &rarr;</a>
+                      <button id="inquiry-copy-btn" type="button" class="btn-secondary" style="padding: 9px 16px; font-size: 10.5px;">Salin Ringkasan</button>
+                    </div>
+                  </div>
+
+                  <div id="contact-toast" class="toast-banner" role="status" aria-live="polite"></div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- ==========================================================================
+           11. FOOTER
+           ========================================================================== -->
+      <footer class="site-footer">
+        <div class="container">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary);">
+            <span>PHANEAR &bull; Building Ideas. Securing Systems. Creating Value.</span>
+            <span>&ldquo;We're not chasing trends. We're building legacy.&rdquo; &bull; Founded &amp; Owned by Hanif Maulana Ibrohim &copy; 2026 PHANEAR</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ==========================================================================
+         12. CASE STUDY & 3D PRODUCT MODAL
+         ========================================================================== -->
+    <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+      <div class="modal-panel">
+        <div class="modal-head">
+          <span id="pm-index" class="section-kicker" style="margin: 0;">01 / UNIT EKOSISTEM</span>
+          <button id="pm-close" type="button" class="modal-close" aria-label="Tutup modal proyek">&times;</button>
+        </div>
+        <div class="modal-preview-box">
+          <canvas id="modal-canvas" aria-label="Pratinjau 3D interaktif unit ekosistem"></canvas>
+          <span class="spin-hint">Geser Putar 3D</span>
+        </div>
+        <h3 id="pm-title" class="project-title" style="font-size: 1.6rem;">Unit Title</h3>
+        <p id="pm-desc" class="project-desc" style="margin-bottom: 14px;">Unit description.</p>
+        <div class="modal-detail-grid">
+          <div><strong>Kemasan &amp; Spesifikasi:</strong> <span id="pm-arch" style="color: var(--text-secondary);"></span></div>
+          <div><strong>Jangkauan &amp; Pasar:</strong> <span id="pm-outcome" style="color: var(--text-secondary);"></span></div>
+        </div>
+        <div id="pm-tags" class="tag-row" style="margin-bottom: 20px;"></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a id="pm-visit-link" href="https://phanear.my.id" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding: 11px 16px; font-size: 11px;">Subdomain &nearr;</a>
+            <a href="#contact" id="pm-inquire-btn" class="btn-secondary" style="padding: 11px 16px; font-size: 11px;">Diskusikan</a>
+          </div>
+          <button id="pm-done-btn" type="button" class="btn-primary" style="padding: 11px 20px; font-size: 11px;">TUTUP PRATINJAU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+         13. 100% SELF-CONTAINED VANILLA ES6+ INTERACTIVE ENGINE
+         ========================================================================== -->
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        // ----------------------------------------------------------------------
+        // A. CENTRAL APPLICATION STATE, HELPERS & SAFE CANVAS SIZING
+        // ----------------------------------------------------------------------
+        const reducedMotionQuery = window.matchMedia
+          ? window.matchMedia('(prefers-reduced-motion: reduce)')
+          : null;
+
+        const appState = {
+          isLight: false,
+          introDone: true,
+          pointerX: 0,
+          pointerY: 0,
+          smoothX: 0,
+          smoothY: 0,
+          scrollRatio: 0,
+          emotionIndex: 0,
+          forceCloudSit: false,
+          activeModalProject: 0,
+          prefersReducedMotion: reducedMotionQuery ? reducedMotionQuery.matches : false,
+          lastModalTrigger: null
+        };
+
+        if (reducedMotionQuery) {
+          const handleMotionChange = (e) => {
+            appState.prefersReducedMotion = e.matches;
+          };
+          if (typeof reducedMotionQuery.addEventListener === 'function') {
+            reducedMotionQuery.addEventListener('change', handleMotionChange);
+          } else if (typeof reducedMotionQuery.addListener === 'function') {
+            reducedMotionQuery.addListener(handleMotionChange);
+          }
+        }
+
+        function setScrollLock(className, locked) {
+          document.documentElement.classList.toggle(className, locked);
+          document.body.classList.toggle(className, locked);
+        }
+
+        function drawRoundedRectPath(ctx, x, y, width, height, radius) {
+          const r = Math.max(0, Math.min(radius, Math.abs(width) * 0.5, Math.abs(height) * 0.5));
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.arcTo(x + width, y, x + width, y + height, r);
+          ctx.arcTo(x + width, y + height, x, y + height, r);
+          ctx.arcTo(x, y + height, x, y, r);
+          ctx.arcTo(x, y, x + width, y, r);
+          ctx.closePath();
+        }
+
+        function sizeCanvasSafely(canvas, ctx, useViewportFallback = false) {
+          if (!canvas || !ctx) return { w: 0, h: 0 };
+          try {
+            const rect = canvas.getBoundingClientRect();
+            const rawW = rect.width || (useViewportFallback ? window.innerWidth : 0);
+            const rawH = rect.height || (useViewportFallback ? window.innerHeight : 0);
+            if (rawW <= 0 || rawH <= 0) return { w: 0, h: 0 };
+
+            const w = Math.floor(rawW);
+            const h = Math.floor(rawH);
+            const dpr = Math.min(2, window.devicePixelRatio || 1);
+            const targetW = Math.floor(w * dpr);
+            const targetH = Math.floor(h * dpr);
+
+            if (canvas.width !== targetW || canvas.height !== targetH) {
+              canvas.width = targetW;
+              canvas.height = targetH;
+            }
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            return { w, h };
+          } catch (err) {
+            return { w: 0, h: 0 };
+          }
+        }
+
+        function copyTextSafely(text, onSuccess, onFail) {
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(onSuccess).catch(() => {
+              legacyCopyText(text, onSuccess, onFail);
+            });
+          } else {
+            legacyCopyText(text, onSuccess, onFail);
+          }
+        }
+
+        function legacyCopyText(text, onSuccess, onFail) {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = text;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          tempInput.style.pointerEvents = 'none';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            const ok = document.execCommand('copy');
+            if (ok) {
+              onSuccess();
+            } else {
+              onFail();
+            }
+          } catch (err) {
+            onFail();
+          } finally {
+            document.body.removeChild(tempInput);
+          }
+        }
+
+        // ----------------------------------------------------------------------
+        // B. THEME TOGGLE (DARK / LIGHT STUDIO MODE + SAFE STORAGE)
+        // ----------------------------------------------------------------------
+        const themeToggleBtn = document.getElementById('theme-toggle-btn');
+
+        function applyTheme(lightMode) {
+          appState.isLight = Boolean(lightMode);
+          document.body.classList.toggle('light-theme', appState.isLight);
+          if (themeToggleBtn) {
+            themeToggleBtn.textContent = appState.isLight ? 'Dark' : 'Light';
+          }
+        }
+
+        try {
+          if (window.localStorage.getItem('phanear-theme') === 'light') {
+            applyTheme(true);
+          }
+        } catch (err) {
+          // Ignore storage restrictions in sandboxed environments
+        }
+
+        if (themeToggleBtn) {
+          themeToggleBtn.addEventListener('click', () => {
+            applyTheme(!appState.isLight);
+            try {
+              window.localStorage.setItem('phanear-theme', appState.isLight ? 'light' : 'dark');
+            } catch (err) {
+              // Ignore storage restrictions
+            }
+          });
+        }
+
+        // ----------------------------------------------------------------------
+        // C. CHROME INTRO PRELOADER (AUTO-SKIPPED ON LOAD, REPLAYABLE VIA NAVBAR)
+        // ----------------------------------------------------------------------
+        const introOverlay = document.getElementById('intro-overlay');
+        const introCanvas = document.getElementById('intro-canvas');
+        const introCtx = introCanvas ? introCanvas.getContext('2d') : null;
+        const introPercent = document.getElementById('intro-percent');
+        const introBar = document.getElementById('intro-bar');
+        const skipIntroBtn = document.getElementById('skip-intro-btn');
+        const replayIntroBtn = document.getElementById('replay-intro-btn');
+
+        let introRafId = null;
+        let introStartTime = 0;
+        const introDuration = 1600;
+
+        const introStars = Array.from({ length: 90 }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: 0.6 + Math.random() * 1.6,
+          speed: 0.00025 + Math.random() * 0.0005,
+          phase: Math.random() * Math.PI * 2
+        }));
+
+        function drawBranchingLightning(ctx, w, h, progress) {
+          ctx.save();
+          let curX = w * (0.3 + Math.sin(progress * 8) * 0.08);
+          let curY = 0;
+          const segments = 14;
+          const stepY = h / segments;
+
+          ctx.beginPath();
+          ctx.moveTo(curX, curY);
+          for (let i = 1; i <= segments; i++) {
+            curX += Math.sin(progress * 42 + i * 2.4) * 38;
+            curY = i * stepY;
+            ctx.lineTo(curX, curY);
+
+            if (i % 4 === 0) {
+              ctx.save();
+              ctx.beginPath();
+              ctx.moveTo(curX, curY);
+              ctx.lineTo(curX + (i % 8 === 0 ? 55 : -55), curY + stepY * 1.5);
+              ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+              ctx.lineWidth = 1.1;
+              ctx.stroke();
+              ctx.restore();
+            }
+          }
+
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+          ctx.lineWidth = 7;
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        function finishIntro() {
+          appState.introDone = true;
+          if (introRafId) {
+            cancelAnimationFrame(introRafId);
+            introRafId = null;
+          }
+          if (introPercent) introPercent.textContent = '100%';
+          if (introBar) introBar.style.width = '100%';
+          if (introOverlay) introOverlay.classList.add('is-hidden');
+          setScrollLock('intro-active', false);
+        }
+
+        function renderIntroFrame(now) {
+          if (!introStartTime) introStartTime = now;
+          const elapsed = now - introStartTime;
+          const duration = appState.prefersReducedMotion ? 350 : introDuration;
+          const rawProgress = Math.min(1, elapsed / duration);
+          const pct = Math.floor(rawProgress * 100);
+
+          if (introPercent) introPercent.textContent = `${pct}%`;
+          if (introBar) introBar.style.width = `${pct}%`;
+
+          if (introCanvas && introCtx) {
+            const { w, h } = sizeCanvasSafely(introCanvas, introCtx, true);
+            if (w > 1 && h > 1) {
+              introCtx.fillStyle = '#050506';
+              introCtx.fillRect(0, 0, w, h);
+
+              for (let i = 0; i < introStars.length; i++) {
+                const s = introStars[i];
+                if (!appState.prefersReducedMotion) {
+                  s.y = (s.y + s.speed) % 1;
+                }
+                const alpha = 0.25 + 0.65 * Math.abs(Math.sin(now * 0.003 + s.phase));
+                introCtx.fillStyle = `rgba(244, 244, 246, ${alpha.toFixed(2)})`;
+                introCtx.beginPath();
+                introCtx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+                introCtx.fill();
+              }
+
+              if (!appState.prefersReducedMotion && Math.sin(now * 0.018) > 0.3) {
+                drawBranchingLightning(introCtx, w, h, rawProgress);
+              }
+            }
+          }
+
+          if (rawProgress < 1 && !appState.introDone) {
+            introRafId = requestAnimationFrame(renderIntroFrame);
+          } else {
+            finishIntro();
+          }
+        }
+
+        function playIntro() {
+          appState.introDone = false;
+          introStartTime = 0;
+          setScrollLock('intro-active', true);
+          if (introPercent) introPercent.textContent = '0%';
+          if (introBar) introBar.style.width = '0%';
+          if (introOverlay) introOverlay.classList.remove('is-hidden');
+          if (introRafId) cancelAnimationFrame(introRafId);
+          introRafId = requestAnimationFrame(renderIntroFrame);
+        }
+
+        if (skipIntroBtn) skipIntroBtn.addEventListener('click', finishIntro);
+        if (replayIntroBtn) replayIntroBtn.addEventListener('click', playIntro);
+
+        // ----------------------------------------------------------------------
+        // D. FULL-BODY CHARACTER (HEAD TO TOE): DANCING + EYE TRACKING + CLOUD SIT
+        // ----------------------------------------------------------------------
+        const portraitDock = document.getElementById('portrait-dock');
+        const csAdminBadge = document.getElementById('cs-admin-badge');
+        const csChatToggle = document.getElementById('cs-chat-toggle');
+        const csQuickCard = document.getElementById('cs-quick-card');
+        const csQuickClose = document.getElementById('cs-quick-close');
+        const csChatLog = document.getElementById('cs-chat-log');
+        const csChatForm = document.getElementById('cs-chat-form');
+        const csChatInput = document.getElementById('cs-chat-input');
+        const csChipBtns = document.querySelectorAll('.cs-chip-btn');
+
+        const avatarTrigger = document.getElementById('avatar-trigger');
+        const avatarStatus = document.getElementById('avatar-status');
+        const wobbleTestBtn = document.getElementById('wobble-test-btn');
+        const togglePoseBtn = document.getElementById('toggle-pose-btn');
+        const poseModeLabel = document.getElementById('pose-mode-label');
+        const defaultPortraitCanvas = document.getElementById('default-portrait-canvas');
+        const defaultPortraitCtx = defaultPortraitCanvas ? defaultPortraitCanvas.getContext('2d') : null;
+
+        const danceModes = ['Groove Dance', 'Happy Bounce', 'Wave & Spin'];
+        let blinkFactor = 1;
+        let idleGlanceX = 0;
+        let idleGlanceY = 0;
+        let lastPointerMoveTime = 0;
+
+        let wobbleAngle = 0;
+        let wobbleVel = 0;
+        let wobbleSquash = 0;
+        let wobbleSquashVel = 0;
+
+        function setCsChatOpen(open) {
+          if (!csQuickCard) return;
+          csQuickCard.classList.toggle('is-open', open);
+          const expanded = open ? 'true' : 'false';
+          if (csAdminBadge) csAdminBadge.setAttribute('aria-expanded', expanded);
+          if (csChatToggle) csChatToggle.setAttribute('aria-expanded', expanded);
+        }
+
+        function triggerDanceBoost() {
+          if (appState.prefersReducedMotion) return;
+          const dir = Math.random() > 0.5 ? 1 : -1;
+          const isDocked = Boolean(portraitDock && portraitDock.classList.contains('is-cs-docked'));
+          wobbleVel = dir * (isDocked ? 8 : 14);
+          wobbleSquashVel = isDocked ? 0.14 : 0.22;
+          appState.emotionIndex = (appState.emotionIndex + 1) % danceModes.length;
+          if (avatarStatus) avatarStatus.textContent = danceModes[appState.emotionIndex];
+        }
+
+        if (avatarTrigger) {
+          avatarTrigger.addEventListener('click', () => {
+            triggerDanceBoost();
+            if (portraitDock && portraitDock.classList.contains('is-cs-docked') && csQuickCard) {
+              setCsChatOpen(!csQuickCard.classList.contains('is-open'));
+            }
+          });
+        }
+
+        if (wobbleTestBtn) wobbleTestBtn.addEventListener('click', triggerDanceBoost);
+
+        if (togglePoseBtn && poseModeLabel) {
+          togglePoseBtn.addEventListener('click', () => {
+            appState.forceCloudSit = !appState.forceCloudSit;
+            poseModeLabel.textContent = appState.forceCloudSit ? 'Duduk di Awan' : 'Auto Scroll';
+            triggerDanceBoost();
+          });
+        }
+
+        function drawSoftCloud(ctx, cx, cy, scale, now) {
+          ctx.save();
+          const drift = appState.prefersReducedMotion ? 0 : Math.sin(now * 0.0022) * 3;
+          ctx.translate(cx + drift, cy);
+          ctx.scale(scale, scale);
+
+          ctx.fillStyle = appState.isLight ? 'rgba(10, 10, 12, 0.16)' : 'rgba(0, 0, 0, 0.34)';
+          ctx.beginPath();
+          ctx.ellipse(0, 14, 58, 12, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          const cloudGrad = ctx.createLinearGradient(0, -24, 0, 14);
+          cloudGrad.addColorStop(0, '#ffffff');
+          cloudGrad.addColorStop(1, '#cbd5e1');
+          ctx.fillStyle = cloudGrad;
+          ctx.strokeStyle = '#94a3b8';
+          ctx.lineWidth = 1.2;
+
+          ctx.beginPath();
+          ctx.arc(-34, 2, 16, 0, Math.PI * 2);
+          ctx.arc(-14, -6, 21, 0, Math.PI * 2);
+          ctx.arc(10, -8, 22, 0, Math.PI * 2);
+          ctx.arc(32, 0, 17, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          drawRoundedRectPath(ctx, -44, -2, 88, 18, 9);
+          ctx.fill();
+
+          ctx.restore();
+        }
+
+        function drawFullBodyCharacter(lookX, lookY, now) {
+          if (!defaultPortraitCanvas || !defaultPortraitCtx) return;
+          const { w, h } = sizeCanvasSafely(defaultPortraitCanvas, defaultPortraitCtx, false);
+          if (w <= 1 || h <= 1) return;
+
+          const isDocked = Boolean(portraitDock && portraitDock.classList.contains('is-cs-docked'));
+          const isSittingOnCloud = appState.forceCloudSit || isDocked;
+          const ctx = defaultPortraitCtx;
+          ctx.clearRect(0, 0, w, h);
+
+          const scale = Math.min(w / 240, h / 290);
+          const offsetX = (w - 240 * scale) * 0.5;
+          const offsetY = (h - 290 * scale) * 0.5;
+
+          ctx.save();
+          ctx.translate(offsetX, offsetY);
+          ctx.scale(scale, scale);
+
+          const beat = appState.prefersReducedMotion ? 0 : now * 0.0065;
+          const bounceY = isSittingOnCloud
+            ? Math.sin(beat * 0.55) * 2.5
+            : Math.abs(Math.sin(beat)) * -9;
+          const swayAngle = isSittingOnCloud
+            ? Math.sin(beat * 0.45) * 0.04
+            : Math.sin(beat) * 0.1;
+          const leftArmAngle = isSittingOnCloud
+            ? -0.45 + Math.sin(beat * 0.7) * 0.16
+            : -0.65 + Math.sin(beat * 1.4) * 0.52;
+          const rightArmAngle = isSittingOnCloud
+            ? 0.55 + Math.cos(beat * 0.7) * 0.22
+            : 0.65 - Math.sin(beat * 1.4) * 0.52;
+
+          if (isSittingOnCloud) {
+            drawSoftCloud(ctx, 120, 228, 1.05, now);
+          } else {
+            ctx.save();
+            ctx.strokeStyle = appState.isLight
+              ? 'rgba(10, 10, 12, 0.36)'
+              : 'rgba(245, 245, 247, 0.38)';
+            ctx.lineWidth = 1.6;
+            ctx.lineCap = 'round';
+            const noteY = 66 + Math.sin(beat * 1.2) * 8;
+            ctx.beginPath();
+            ctx.arc(36, noteY, 4.5, 0, Math.PI * 2);
+            ctx.moveTo(40.5, noteY);
+            ctx.lineTo(40.5, noteY - 14);
+            ctx.lineTo(48, noteY - 11);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          ctx.save();
+          ctx.translate(120, (isSittingOnCloud ? 174 : 184) + bounceY);
+          ctx.rotate(swayAngle);
+
+          // 1. LEGS & SHOES
+          if (isSittingOnCloud) {
+            const legSwingL = Math.sin(beat * 0.75) * 5;
+            const legSwingR = -Math.sin(beat * 0.75) * 5;
+
+            ctx.fillStyle = '#18181b';
+            drawRoundedRectPath(ctx, -24, 24, 14, 34 + legSwingL * 0.4, 7);
+            ctx.fill();
+            ctx.fillStyle = '#f5f5f7';
+            ctx.strokeStyle = '#09090b';
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.ellipse(-20 + legSwingL * 0.4, 60 + legSwingL * 0.4, 10, 6, 0.25, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#18181b';
+            drawRoundedRectPath(ctx, 10, 24, 14, 34 + legSwingR * 0.4, 7);
+            ctx.fill();
+            ctx.fillStyle = '#f5f5f7';
+            ctx.beginPath();
+            ctx.ellipse(14 + legSwingR * 0.4, 60 + legSwingR * 0.4, 10, 6, -0.25, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          } else {
+            const stepL = Math.sin(beat) * 9;
+            const stepR = -Math.sin(beat) * 9;
+
+            ctx.fillStyle = '#18181b';
+            drawRoundedRectPath(ctx, -22, 26, 13, 46, 6);
+            ctx.fill();
+            ctx.fillStyle = '#f5f5f7';
+            ctx.strokeStyle = '#09090b';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.ellipse(-16 + stepL * 0.4, 74, 11, 6.5, stepL * 0.02, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#18181b';
+            drawRoundedRectPath(ctx, 9, 26, 13, 46, 6);
+            ctx.fill();
+            ctx.fillStyle = '#f5f5f7';
+            ctx.beginPath();
+            ctx.ellipse(16 + stepR * 0.4, 74, 11, 6.5, stepR * 0.02, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
+
+          // 2. ARMS & HANDS
+          ctx.save();
+          ctx.translate(-26, -6);
+          ctx.rotate(leftArmAngle);
+          ctx.fillStyle = '#18181b';
+          drawRoundedRectPath(ctx, -6, 0, 11, 28, 5.5);
+          ctx.fill();
+          ctx.fillStyle = '#e4e4e7';
+          ctx.beginPath();
+          ctx.arc(-0.5, 31, 6.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          ctx.save();
+          ctx.translate(26, -6);
+          ctx.rotate(rightArmAngle);
+          ctx.fillStyle = '#18181b';
+          drawRoundedRectPath(ctx, -5, 0, 11, 28, 5.5);
+          ctx.fill();
+          ctx.fillStyle = '#e4e4e7';
+          ctx.beginPath();
+          ctx.arc(0.5, 31, 6.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          // 3. TORSO
+          const torsoGrad = ctx.createLinearGradient(-30, -18, 30, 32);
+          torsoGrad.addColorStop(0, '#27272a');
+          torsoGrad.addColorStop(1, '#09090b');
+          ctx.fillStyle = torsoGrad;
+          ctx.strokeStyle = '#52525b';
+          ctx.lineWidth = 1.2;
+          drawRoundedRectPath(ctx, -28, -16, 56, 46, 16);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#f5f5f7';
+          ctx.beginPath();
+          ctx.moveTo(-9, -15);
+          ctx.lineTo(9, -15);
+          ctx.lineTo(0, 14);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#09090b';
+          ctx.beginPath();
+          ctx.moveTo(-2.5, -10);
+          ctx.lineTo(2.5, -10);
+          ctx.lineTo(4, 12);
+          ctx.lineTo(0, 16);
+          ctx.lineTo(-4, 12);
+          ctx.closePath();
+          ctx.fill();
+
+          // 4. HEAD & CLAMPED MOUSE-TRACKING EYES
+          ctx.save();
+          ctx.translate(lookX * 4, -56 + lookY * 3);
+
+          ctx.fillStyle = '#d4d4d8';
+          ctx.beginPath();
+          ctx.arc(-36, 2, 7.5, 0, Math.PI * 2);
+          ctx.arc(36, 2, 7.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          const headGrad = ctx.createLinearGradient(0, -36, 0, 36);
+          headGrad.addColorStop(0, '#f4f4f6');
+          headGrad.addColorStop(1, '#a1a1aa');
+          ctx.fillStyle = headGrad;
+          ctx.beginPath();
+          ctx.arc(0, 0, 35, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#09090b';
+          ctx.beginPath();
+          ctx.arc(0, -5, 36, Math.PI * 0.95, Math.PI * 2.05);
+          ctx.quadraticCurveTo(18, -12, 6, -22);
+          ctx.quadraticCurveTo(-4, -10, -18, -22);
+          ctx.quadraticCurveTo(-28, -12, -35.5, -3);
+          ctx.closePath();
+          ctx.fill();
+
+          const pupilX = Math.max(-3.1, Math.min(3.1, lookX * 2.9));
+          const pupilY = Math.max(-2.1, Math.min(2.1, lookY * 2.0));
+          const eyeRy = 7.4 * blinkFactor;
+
+          [-13, 13].forEach((ex) => {
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.ellipse(ex, 3, 8.2, eyeRy, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (blinkFactor > 0.25) {
+              ctx.fillStyle = '#09090b';
+              ctx.beginPath();
+              ctx.arc(ex + pupilX, 3 + pupilY, 4.2, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.fillStyle = '#ffffff';
+              ctx.beginPath();
+              ctx.arc(ex + pupilX + 1.5, 3 + pupilY - 1.5, 1.5, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          });
+
+          ctx.strokeStyle = '#18181b';
+          ctx.lineWidth = 2.4;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(0, 12, 7.5, 0.15 * Math.PI, 0.85 * Math.PI);
+          ctx.stroke();
+
+          ctx.restore();
+          ctx.restore();
+          ctx.restore();
+        }
+
+        setInterval(() => {
+          if (appState.prefersReducedMotion) {
+            idleGlanceX = 0;
+            idleGlanceY = 0;
+            return;
+          }
+          if (performance.now() - lastPointerMoveTime > 1500) {
+            idleGlanceX = (Math.random() - 0.5) * 1.1;
+            idleGlanceY = (Math.random() - 0.5) * 0.75;
+          } else {
+            idleGlanceX = 0;
+            idleGlanceY = 0;
+          }
+        }, 1900);
+
+        setInterval(() => {
+          if (appState.prefersReducedMotion) return;
+          blinkFactor = 0.08;
+          setTimeout(() => {
+            blinkFactor = 1;
+          }, 135);
+        }, 3100);
+
+        // ----------------------------------------------------------------------
+        // E. CS ADMIN LIVE CHAT DRAWER INTERACTIONS (KEYWORD MATCHING)
+        // ----------------------------------------------------------------------
+        const csTopicRules = [
+          {
+            keywords: ['ekspor charnesia', 'charnesia', 'briket', 'briquette', 'ekspor', 'arang'],
+            reply:
+              'Charnesia menyiapkan kemasan Master Carton Box 10 kg, Inner Box 1 kg / 500 g, dan briket tempurung kelapa 25×25×25 mm untuk kebutuhan suplai & ekspor kawasan Asia dan Timur Tengah (Jepang, Korea Selatan, Arab Saudi, UEA, Turki, Qatar, Oman, Malaysia, Singapura, dan Vietnam).'
+          },
+          {
+            keywords: ['audit keamanan web', 'appsec', 'sast', 'owasp', 'keamanan', 'audit', 'header'],
+            reply:
+              'Mencakup SAST code review (source-to-sink), peninjauan HTTP security headers & CSP, pemetaan risiko OWASP Top 10, serta pengerasan server Linux Ubuntu & TLS.'
+          },
+          {
+            keywords: ['konsultasi legal-tech', 'legal', 'hukum', 'uu ite', 'uu pdp', 'kontak hukum', 'kontrak'],
+            reply:
+              'Berbasis studi S1 Ilmu Hukum (Universitas Terbuka), membantu analisis kepatuhan UU ITE & UU PDP, ruang lingkup kontrak layanan, serta tata kelola digital.'
+          },
+          {
+            keywords: ['clothing', 'apparel', 'baju', 'pakaian'],
+            reply:
+              'PHANEAR Clothing menghadirkan lini apparel modern monokrom hitam & abu-abu dengan kemasan matte pouch dan woven neck label di clothing.phanear.my.id.'
+          },
+          {
+            keywords: ['kompas', 'berita', 'media', 'artikel'],
+            reply:
+              'Kompas PHANEAR menyajikan analisis UMKM, catatan riset AppSec/SAST, dan edukasi hukum digital di kompas.phanear.my.id.'
+          },
+          {
+            keywords: ['topup', 'top up', 'voucher', 'game'],
+            reply:
+              'PHANEAR TopUp melayani voucher game dan produk digital lintas server Asia secara transparan di topup.phanear.my.id.'
+          },
+          {
+            keywords: ['vdp', 'bug', 'kerentanan', 'vulnerability', 'disclosure'],
+            reply:
+              'Laporan kerentanan dapat dikirim secara bertanggung jawab (VDP) merujuk SECURITY.md di GitHub phanearxd/phanear_web ke email squerd8@gmail.com.'
+          },
+          {
+            keywords: ['kontak langsung', 'kontak', 'email', 'hubungi', 'contact'],
+            reply:
+              'Silakan hubungi email langsung di squerd8@gmail.com atau gunakan formulir di bagian Contact.'
+          }
+        ];
+
+        function appendCsBubble(text, sender) {
+          if (!csChatLog) return;
+          const div = document.createElement('div');
+          div.className = `cs-bubble ${sender}`;
+          div.textContent = text;
+          csChatLog.appendChild(div);
+          csChatLog.scrollTop = csChatLog.scrollHeight;
+        }
+
+        function handleCsReply(questionText) {
+          appendCsBubble(questionText, 'user');
+          triggerDanceBoost();
+
+          const typingDiv = document.createElement('div');
+          typingDiv.className = 'cs-bubble admin';
+          typingDiv.textContent = '•••';
+          if (csChatLog) {
+            csChatLog.appendChild(typingDiv);
+            csChatLog.scrollTop = csChatLog.scrollHeight;
+          }
+
+          setTimeout(() => {
+            if (typingDiv.parentNode) typingDiv.parentNode.removeChild(typingDiv);
+            const normalized = questionText.toLowerCase();
+            const match = csTopicRules.find((rule) =>
+              rule.keywords.some((kw) => normalized.includes(kw))
+            );
+            const reply = match
+              ? match.reply
+              : 'Terima kasih atas pesannya! Untuk diskusi mendalam, permintaan katalog ekspor, atau laporan VDP, silakan kirim langsung ke squerd8@gmail.com atau isi form di bagian Contact.';
+            appendCsBubble(reply, 'admin');
+          }, 420);
+        }
+
+        if (csAdminBadge) {
+          csAdminBadge.addEventListener('click', () => {
+            triggerDanceBoost();
+            setCsChatOpen(!csQuickCard.classList.contains('is-open'));
+          });
+        }
+
+        if (csChatToggle) {
+          csChatToggle.addEventListener('click', () => {
+            triggerDanceBoost();
+            setCsChatOpen(!csQuickCard.classList.contains('is-open'));
+          });
+        }
+
+        if (csQuickClose) {
+          csQuickClose.addEventListener('click', () => setCsChatOpen(false));
+        }
+
+        csChipBtns.forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const topic = chip.getAttribute('data-topic');
+            if (topic) handleCsReply(topic);
+          });
+        });
+
+        if (csChatForm && csChatInput) {
+          csChatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = csChatInput.value.trim();
+            if (!val) return;
+            csChatInput.value = '';
+            handleCsReply(val);
+          });
+        }
+
+        // ----------------------------------------------------------------------
+        // F. CONTINUOUS LIQUID-CHROME CANVAS, 3D ENGINE & SCROLL CS DOCKING
+        // ----------------------------------------------------------------------
+        const ambientCanvas = document.getElementById('ambient-chrome-canvas');
+        const ambientCtx = ambientCanvas ? ambientCanvas.getContext('2d') : null;
+        const modalCanvas = document.getElementById('modal-canvas');
+        const modalCtx = modalCanvas ? modalCanvas.getContext('2d') : null;
+
+        function updatePointerNormalized(clientX, clientY) {
+          const vw = Math.max(1, window.innerWidth);
+          const vh = Math.max(1, window.innerHeight);
+          appState.pointerX = (clientX / vw - 0.5) * 2;
+          appState.pointerY = (clientY / vh - 0.5) * 2;
+          lastPointerMoveTime = performance.now();
+        }
+
+        window.addEventListener(
+          'pointermove',
+          (e) => updatePointerNormalized(e.clientX, e.clientY),
+          { passive: true }
+        );
+        window.addEventListener(
+          'touchmove',
+          (e) => {
+            if (e.touches && e.touches.length > 0) {
+              updatePointerNormalized(e.touches[0].clientX, e.touches[0].clientY);
+            }
+          },
+          { passive: true }
+        );
+
+        function updateScrollState() {
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          appState.scrollRatio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+
+          if (portraitDock) {
+            const shouldDock = window.scrollY > 260;
+            portraitDock.classList.toggle('is-cs-docked', shouldDock);
+            if (!shouldDock) {
+              setCsChatOpen(false);
+            }
+          }
+        }
+
+        window.addEventListener('scroll', updateScrollState, { passive: true });
+        updateScrollState();
+
+        document.querySelectorAll('.project-external-link').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            e.stopPropagation();
+          });
+        });
+
+        const product3dItems = Array.from(document.querySelectorAll('.product-3d-canvas')).map(
+          (canvas) => {
+            const item = {
+              canvas,
+              ctx: canvas.getContext('2d'),
+              type: canvas.getAttribute('data-model-type') || 'charnesia',
+              rotY: 0.48,
+              rotX: 0.24,
+              dragging: false,
+              wasDragged: false,
+              lastX: 0,
+              lastY: 0,
+              startX: 0,
+              startY: 0
+            };
+
+            canvas.addEventListener('pointerdown', (e) => {
+              e.stopPropagation();
+              item.dragging = true;
+              item.wasDragged = false;
+              item.lastX = e.clientX;
+              item.lastY = e.clientY;
+              item.startX = e.clientX;
+              item.startY = e.clientY;
+              try {
+                canvas.setPointerCapture(e.pointerId);
+              } catch (err) {
+                // Safe ignore
+              }
+            });
+
+            canvas.addEventListener('pointermove', (e) => {
+              if (!item.dragging) return;
+              const dx = e.clientX - item.lastX;
+              const dy = e.clientY - item.lastY;
+              if (Math.hypot(e.clientX - item.startX, e.clientY - item.startY) > 5) {
+                item.wasDragged = true;
+              }
+              item.lastX = e.clientX;
+              item.lastY = e.clientY;
+              item.rotY += dx * 0.015;
+              item.rotX = Math.max(-0.85, Math.min(0.85, item.rotX + dy * 0.012));
+            });
+
+            const stopDrag = (e) => {
+              item.dragging = false;
+              if (canvas.hasPointerCapture && e.pointerId !== undefined) {
+                try {
+                  if (canvas.hasPointerCapture(e.pointerId)) {
+                    canvas.releasePointerCapture(e.pointerId);
+                  }
+                } catch (err) {
+                  // Safe ignore
+                }
+              }
+            };
+
+            canvas.addEventListener('pointerup', stopDrag);
+            canvas.addEventListener('pointercancel', stopDrag);
+            canvas.addEventListener('click', (e) => {
+              if (item.wasDragged) {
+                e.stopPropagation();
+                item.wasDragged = false;
+              }
+            });
+
+            return item;
+          }
+        );
+
+        function project3DBox(cx, cy, rx, ry, rz, yaw, pitch) {
+          const corners = [
+            [-1, -1, -1],
+            [1, -1, -1],
+            [1, 1, -1],
+            [-1, 1, -1],
+            [-1, -1, 1],
+            [1, -1, 1],
+            [1, 1, 1],
+            [-1, 1, 1]
+          ];
+          const cosY = Math.cos(yaw);
+          const sinY = Math.sin(yaw);
+          const cosP = Math.cos(pitch);
+          const sinP = Math.sin(pitch);
+
+          return corners.map(([ux, uy, uz]) => {
+            const x0 = ux * rx;
+            const y0 = uy * ry;
+            const z0 = uz * rz;
+
+            const x1 = x0 * cosY - z0 * sinY;
+            const z1 = x0 * sinY + z0 * cosY;
+
+            const y2 = y0 * cosP - z1 * sinP;
+            const z2 = y0 * sinP + z1 * cosP;
+
+            const depthScale = 1 / Math.max(0.45, 1 + z2 * 0.0022);
+            return {
+              x: cx + x1 * depthScale,
+              y: cy + y2 * depthScale,
+              z: z2
+            };
+          });
+        }
+
+        function drawSorted3DBox(ctx, pts, faceDefs, strokeColor, lineWidth) {
+          const sortedFaces = faceDefs
+            .map((face) => {
+              const p0 = pts[face.idx[0]];
+              const p1 = pts[face.idx[1]];
+              const p2 = pts[face.idx[2]];
+              const p3 = pts[face.idx[3]];
+              const avgZ = (p0.z + p1.z + p2.z + p3.z) * 0.25;
+              const signedArea =
+                (p1.x - p0.x) * (p2.y - p0.y) - (p1.y - p0.y) * (p2.x - p0.x);
+              return { face, quad: [p0, p1, p2, p3], avgZ, signedArea };
+            })
+            .filter((entry) => entry.signedArea > 0)
+            .sort((a, b) => b.avgZ - a.avgZ);
+
+          sortedFaces.forEach(({ face, quad }) => {
+            ctx.beginPath();
+            ctx.moveTo(quad[0].x, quad[0].y);
+            ctx.lineTo(quad[1].x, quad[1].y);
+            ctx.lineTo(quad[2].x, quad[2].y);
+            ctx.lineTo(quad[3].x, quad[3].y);
+            ctx.closePath();
+            ctx.fillStyle = face.fill;
+            ctx.fill();
+            ctx.strokeStyle = strokeColor;
+            ctx.lineWidth = lineWidth;
+            ctx.stroke();
+
+            if (face.drawLabel) {
+              const fx = (quad[0].x + quad[1].x + quad[2].x + quad[3].x) * 0.25;
+              const fy = (quad[0].y + quad[1].y + quad[2].y + quad[3].y) * 0.25;
+              ctx.save();
+              face.drawLabel(ctx, fx, fy);
+              ctx.restore();
+            }
+          });
+        }
+
+        function draw3DProductModel(ctx, w, h, type, yaw, pitch, now) {
+          ctx.clearRect(0, 0, w, h);
+          const cx = w * 0.5;
+          const cy = h * 0.51;
+          const s = Math.min(w, h) / 215;
+
+          if (type === 'charnesia') {
+            const cartonPts = project3DBox(cx - 24 * s, cy + 4 * s, 44 * s, 35 * s, 34 * s, yaw, pitch);
+            const cartonFaces = [
+              {
+                idx: [0, 1, 2, 3],
+                fill: '#d6b37c',
+                drawLabel: (c, fx, fy) => {
+                  c.fillStyle = '#18181b';
+                  c.font = `bold ${Math.max(8, Math.round(9.5 * s))}px monospace`;
+                  c.textAlign = 'center';
+                  c.fillText('CHARNESIA', fx, fy - 4 * s);
+                  c.font = `${Math.max(7, Math.round(7.5 * s))}px monospace`;
+                  c.fillText('10 KG EXPORT', fx, fy + 8 * s);
+                }
+              },
+              {
+                idx: [5, 4, 7, 6],
+                fill: '#b9945c',
+                drawLabel: (c, fx, fy) => {
+                  c.fillStyle = '#27272a';
+                  c.font = `bold ${Math.max(7, Math.round(8 * s))}px monospace`;
+                  c.textAlign = 'center';
+                  c.fillText('25x25x25 MM', fx, fy + 3 * s);
+                }
+              },
+              { idx: [4, 0, 3, 7], fill: '#c8a369' },
+              { idx: [1, 5, 6, 2], fill: '#9c7b47' },
+              { idx: [4, 5, 1, 0], fill: '#e8cb9b' },
+              { idx: [3, 2, 6, 7], fill: '#826539' }
+            ];
+            drawSorted3DBox(ctx, cartonPts, cartonFaces, '#18181b', 1.3);
+
+            const cubePts = project3DBox(cx + 58 * s, cy + 14 * s, 18 * s, 18 * s, 18 * s, -yaw * 1.25, pitch + 0.18);
+            const cubeFaces = [
+              { idx: [0, 1, 2, 3], fill: '#27272a' },
+              { idx: [5, 4, 7, 6], fill: '#1f1f23' },
+              { idx: [4, 0, 3, 7], fill: '#18181b' },
+              { idx: [1, 5, 6, 2], fill: '#111113' },
+              { idx: [4, 5, 1, 0], fill: '#3f3f46' },
+              { idx: [3, 2, 6, 7], fill: '#09090b' }
+            ];
+            drawSorted3DBox(ctx, cubePts, cubeFaces, '#a1a1aa', 1.0);
+          } else if (type === 'clothing') {
+            const pts = project3DBox(cx, cy, 46 * s, 54 * s, 15 * s, yaw, pitch);
+            const faces = [
+              {
+                idx: [0, 1, 2, 3],
+                fill: '#18181b',
+                drawLabel: (c, fx, fy) => {
+                  c.fillStyle = '#f5f5f7';
+                  c.font = `bold ${Math.max(8, Math.round(10.5 * s))}px monospace`;
+                  c.textAlign = 'center';
+                  c.fillText('PHANEAR', fx, fy - 4 * s);
+                  c.font = `${Math.max(7, Math.round(8 * s))}px monospace`;
+                  c.fillStyle = '#a1a1aa';
+                  c.fillText('GEN-Z MONO', fx, fy + 10 * s);
+                }
+              },
+              {
+                idx: [5, 4, 7, 6],
+                fill: '#27272a',
+                drawLabel: (c, fx, fy) => {
+                  c.fillStyle = '#e4e4e7';
+                  c.font = `${Math.max(7, Math.round(8 * s))}px monospace`;
+                  c.textAlign = 'center';
+                  c.fillText('EST. 2024', fx, fy + 3 * s);
+                }
+              },
+              { idx: [4, 0, 3, 7], fill: '#101012' },
+              { idx: [1, 5, 6, 2], fill: '#09090b' },
+              { idx: [4, 5, 1, 0], fill: '#3f3f46' },
+              { idx: [3, 2, 6, 7], fill: '#050506' }
+            ];
+            drawSorted3DBox(ctx, pts, faces, appState.isLight ? '#0a0a0c' : '#e4e4e7', 1.3);
+          } else if (type === 'kompas') {
+            const pts = project3DBox(cx, cy, 56 * s, 40 * s, 9 * s, yaw * 0.9, pitch);
+            const faces = [
+              {
+                idx: [0, 1, 2, 3],
+                fill: '#f5f5f7',
+                drawLabel: (c, fx, fy) => {
+                  c.fillStyle = '#09090b';
+                  c.font = `bold ${Math.max(7, Math.round(9.5 * s))}px monospace`;
+                  c.textAlign = 'center';
+                  c.fillText('KOMPAS PHANEAR', fx, fy - 10 * s);
+                  c.font = `${Math.max(6.5, Math.round(7.5 * s))}px monospace`;
+                  c.fillStyle = '#52525b';
+                  c.fillText('UMKM • LAW • APPSEC', fx, fy + 5 * s);
+                  c.fillStyle = '#d4d4d8';
+                  c.fillRect(fx - 26 * s, fy + 13 * s, 52 * s, 3 * s);
+                }
+              },
+              {
+                idx: [5, 4, 7, 6],
+                fill: '#e4e4e7',
+                drawLabel: (c, fx, fy) => {
+                  c.fillStyle = '#27272a';
+                  c.font = `${Math.max(7, Math.round(8 * s))}px monospace`;
+                  c.textAlign = 'center';
+                  c.fillText('NEWSROOM', fx, fy + 3 * s);
+                }
+              },
+              { idx: [4, 0, 3, 7], fill: '#d4d4d8' },
+              { idx: [1, 5, 6, 2], fill: '#a1a1aa' },
+              { idx: [4, 5, 1, 0], fill: '#ffffff' },
+              { idx: [3, 2, 6, 7], fill: '#71717a' }
+            ];
+            drawSorted3DBox(ctx, pts, faces, '#09090b', 1.3);
+          } else {
+            const floatPitch = appState.prefersReducedMotion
+              ? pitch
+              : pitch + Math.sin(now * 0.002) * 0.08;
+            const pts = project3DBox(cx, cy, 56 * s, 34 * s, 7 * s, yaw, floatPitch);
+            const faces = [
+              {
+                idx: [0, 1, 2, 3],
+                fill: '#111113',
+                drawLabel: (c, fx, fy) => {
+                  c.fillStyle = '#d4d4d8';
+                  drawRoundedRectPath(c, fx - 38 * s, fy - 18 * s, 14 * s, 10 * s, 2 * s);
+                  c.fill();
+                  c.fillStyle = '#ffffff';
+                  c.font = `bold ${Math.max(7, Math.round(9.5 * s))}px monospace`;
+                  c.textAlign = 'center';
+                  c.fillText('TOPUP // ASIA PASS', fx, fy + 8 * s);
+                }
+              },
+              {
+                idx: [5, 4, 7, 6],
+                fill: '#18181b',
+                drawLabel: (c, fx, fy) => {
+                  c.fillStyle = '#a1a1aa';
+                  c.font = `${Math.max(7, Math.round(8 * s))}px monospace`;
+                  c.textAlign = 'center';
+                  c.fillText('PHANEAR DIGITAL', fx, fy + 3 * s);
+                }
+              },
+              { idx: [4, 0, 3, 7], fill: '#27272a' },
+              { idx: [1, 5, 6, 2], fill: '#09090b' },
+              { idx: [4, 5, 1, 0], fill: '#3f3f46' },
+              { idx: [3, 2, 6, 7], fill: '#050506' }
+            ];
+            drawSorted3DBox(ctx, pts, faces, appState.isLight ? '#0a0a0c' : '#e4e4e7', 1.3);
+          }
+        }
+
+        function renderAmbientLiquidChrome(t) {
+          if (!ambientCanvas || !ambientCtx) return;
+          const { w, h } = sizeCanvasSafely(ambientCanvas, ambientCtx, true);
+          if (w <= 1 || h <= 1) return;
+
+          ambientCtx.clearRect(0, 0, w, h);
+          const isLight = appState.isLight;
+          const timeFactor = appState.prefersReducedMotion ? 0 : t;
+          const cx = w * 0.52 + appState.smoothX * 58;
+          const cy = h * 0.44 + appState.smoothY * 42;
+          const spread = Math.min(w, h) * (0.2 + appState.scrollRatio * 0.14);
+
+          for (let i = 0; i < 4; i++) {
+            const angle = timeFactor * 0.00065 + i * 1.57 + appState.scrollRatio * 1.9;
+            const bx = cx + Math.cos(angle) * spread;
+            const by = cy + Math.sin(angle * 1.15) * (spread * 0.6);
+            const rad = Math.min(w, h) * (0.3 - i * 0.03);
+
+            const grad = ambientCtx.createRadialGradient(
+              bx - rad * 0.25,
+              by - rad * 0.25,
+              rad * 0.04,
+              bx,
+              by,
+              rad
+            );
+
+            if (isLight) {
+              grad.addColorStop(0, 'rgba(10, 10, 12, 0.08)');
+              grad.addColorStop(0.5, 'rgba(82, 82, 91, 0.035)');
+              grad.addColorStop(1, 'rgba(246, 246, 244, 0)');
+            } else {
+              grad.addColorStop(0, 'rgba(255, 255, 255, 0.1)');
+              grad.addColorStop(0.45, 'rgba(161, 161, 170, 0.045)');
+              grad.addColorStop(1, 'rgba(5, 5, 6, 0)');
+            }
+
+            ambientCtx.fillStyle = grad;
+            ambientCtx.beginPath();
+            ambientCtx.arc(bx, by, rad, 0, Math.PI * 2);
+            ambientCtx.fill();
+          }
+        }
+
+        // ----------------------------------------------------------------------
+        // G. SKILL FILTER & ECOSYSTEM FILTER PILLS
+        // ----------------------------------------------------------------------
+        const skillFilterBtns = document.querySelectorAll('[data-skill-filter]');
+        const skillBadges = document.querySelectorAll('[data-skill-cat]');
+
+        skillFilterBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const filter = btn.getAttribute('data-skill-filter');
+            skillFilterBtns.forEach((b) => {
+              b.classList.remove('is-active');
+              b.setAttribute('aria-selected', 'false');
+            });
+            btn.classList.add('is-active');
+            btn.setAttribute('aria-selected', 'true');
+
+            skillBadges.forEach((badge) => {
+              const cat = badge.getAttribute('data-skill-cat');
+              const show = filter === 'all' || cat === filter;
+              badge.classList.toggle('is-hidden', !show);
+            });
+          });
+        });
+
+        const projFilterBtns = document.querySelectorAll('[data-proj-filter]');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        projFilterBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const filter = btn.getAttribute('data-proj-filter');
+            projFilterBtns.forEach((b) => {
+              b.classList.remove('is-active');
+              b.setAttribute('aria-selected', 'false');
+            });
+            btn.classList.add('is-active');
+            btn.setAttribute('aria-selected', 'true');
+
+            projectCards.forEach((card) => {
+              const cat = card.getAttribute('data-proj-cat');
+              const show = filter === 'all' || cat === filter;
+              card.classList.toggle('is-hidden', !show);
+            });
+          });
+        });
+
+        // ----------------------------------------------------------------------
+        // H. PHANEAR LABS (INTERACTIVE COMMAND TERMINAL + HISTORY)
+        // ----------------------------------------------------------------------
+        const terminalOutput = document.getElementById('terminal-output');
+        const terminalForm = document.getElementById('terminal-form');
+        const terminalInput = document.getElementById('terminal-input');
+        const cmdChips = document.querySelectorAll('.cmd-chip[data-cmd]');
+        const commandHistory = [];
+        let historyIndex = -1;
+
+        const terminalResponses = {
+          help: 'Perintah tersedia:
+  whoami        — Profil Hanif Maulana Ibrohim & visi PHANEAR
+  ecosystem     — Daftar 4 unit usaha PHANEAR
+  law-appsec    — Kompetensi SAST, OWASP, UU ITE & UU PDP
+  baseline      — Status keamanan web www.phanear.my.id
+  clear         — Bersihkan layar terminal',
+          whoami: 'Hanif Maulana Ibrohim — Founder PHANEAR (Brebes, Jawa Tengah), Mahasiswa S1 Ilmu Hukum Universitas Terbuka & Application Security Researcher.',
+          ecosystem: '01. PHANEAR Clothing (clothing.phanear.my.id)
+02. Charnesia (charnesia.phanear.my.id — Ekspor Briket Asia & Timur Tengah)
+03. Kompas PHANEAR (kompas.phanear.my.id — Media & Analisis)
+04. PHANEAR TopUp (topup.phanear.my.id — Produk Digital)',
+          'law-appsec': '[APPSEC] SAST Source-to-Sink, HTTP Security Headers, OWASP Top 10, Responsible Disclosure (VDP)
+[LAW] S1 Ilmu Hukum UT — UU ITE, UU PDP, Contract Logic & Governance',
+          baseline: 'CSP: ENFORCED | REFERRER: STRICT | TABNABBING: MITIGATED | VDP: OPEN'
+        };
+
+        function printTerminalLine(prefix, text) {
+          if (!terminalOutput) return;
+          const line = document.createElement('div');
+          line.className = 't-line';
+          const promptSpan = document.createElement('span');
+          promptSpan.className = 't-prompt';
+          promptSpan.textContent = prefix + ' ';
+          line.appendChild(promptSpan);
+          line.appendChild(document.createTextNode(text));
+          terminalOutput.appendChild(line);
+          terminalOutput.scrollTop = terminalOutput.scrollHeight;
+        }
+
+        function executeTerminalCommand(rawCmd) {
+          const trimmed = rawCmd.trim();
+          const clean = trimmed.toLowerCase();
+          if (!clean) return;
+          commandHistory.unshift(trimmed);
+          historyIndex = -1;
+          printTerminalLine('hanif@phanear.my.id:~#', trimmed);
+
+          if (clean === 'clear') {
+            if (terminalOutput) terminalOutput.textContent = '';
+            return;
+          }
+
+          const out = terminalResponses[clean] || `Perintah '${clean}' tidak dikenali. Ketik 'help' untuk melihat daftar perintah.`;
+          printTerminalLine('[OUT]', out);
+        }
+
+        cmdChips.forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const cmd = chip.getAttribute('data-cmd');
+            if (cmd) executeTerminalCommand(cmd);
+          });
+        });
+
+        if (terminalForm && terminalInput) {
+          terminalForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = terminalInput.value;
+            terminalInput.value = '';
+            executeTerminalCommand(val);
+          });
+
+          terminalInput.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowUp' && commandHistory.length > 0) {
+              e.preventDefault();
+              historyIndex = Math.min(commandHistory.length - 1, historyIndex + 1);
+              terminalInput.value = commandHistory[historyIndex];
+            } else if (e.key === 'ArrowDown') {
+              e.preventDefault();
+              historyIndex = Math.max(-1, historyIndex - 1);
+              terminalInput.value = historyIndex === -1 ? '' : commandHistory[historyIndex];
+            }
+          });
+        }
+
+        // ----------------------------------------------------------------------
+        // I. SERVICES ACCORDION (CLICK + KEYBOARD) + PRE-FILL
+        // ----------------------------------------------------------------------
+        const serviceItems = document.querySelectorAll('.service-item');
+        const selectServiceBtns = document.querySelectorAll('.select-service-btn');
+        const senderServiceSelect = document.getElementById('sender-service');
+
+        function toggleServiceItem(item) {
+          const alreadyOpen = item.classList.contains('is-open');
+          serviceItems.forEach((el) => {
+            el.classList.remove('is-open');
+            el.setAttribute('aria-expanded', 'false');
+          });
+          if (!alreadyOpen) {
+            item.classList.add('is-open');
+            item.setAttribute('aria-expanded', 'true');
+          }
+        }
+
+        serviceItems.forEach((item) => {
+          item.addEventListener('click', (e) => {
+            if (e.target.closest('.select-service-btn')) return;
+            toggleServiceItem(item);
+          });
+          item.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              if (e.target.closest('.select-service-btn')) return;
+              e.preventDefault();
+              toggleServiceItem(item);
+            }
+          });
+        });
+
+        selectServiceBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const serviceName = btn.getAttribute('data-select-service');
+            if (senderServiceSelect && serviceName) {
+              const optionExists = Array.from(senderServiceSelect.options).some(
+                (opt) => opt.value === serviceName
+              );
+              if (optionExists) {
+                senderServiceSelect.value = serviceName;
+              }
+            }
+            const contactEl = document.getElementById('contact');
+            if (contactEl) contactEl.scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+
+        // ----------------------------------------------------------------------
+        // J. ECOSYSTEM & 3D CASE STUDY MODAL (FOCUS RESTORE + KEYBOARD)
+        // ----------------------------------------------------------------------
+        const projectData = [
+          {
+            index: '01 / APPAREL',
+            model: 'clothing',
+            url: 'https://clothing.phanear.my.id',
+            title: 'PHANEAR Clothing',
+            desc: 'Fashion bukan sekadar pakaian, melainkan identitas visual dengan potongan modern bergaya Gen Z, palet monokrom hitam dan abu-abu, material pilihan, serta karakter kuat.',
+            arch: 'Matte Apparel Pouch, Woven Neck Label, Hangtag ber-barcode & potongan presisi',
+            outcome: 'Domestik & ekspor ritel ke Malaysia, Singapura, Jepang, Korea Selatan, dan Thailand.',
+            tags: ['Apparel', 'Modern Monochrome', 'Visual Identity']
+          },
+          {
+            index: '02 / EXPORT & ENERGY',
+            model: 'charnesia',
+            url: 'https://charnesia.phanear.my.id',
+            title: 'Charnesia',
+            desc: 'Menghubungkan potensi sumber daya lokal dengan permintaan pasar global melalui komoditas arang briket dan energi berkelanjutan yang terstandarisasi.',
+            arch: 'Master Carton Box 10 kg + Inner Box 1 kg + Kubus Briket Kelapa 25×25×25 mm',
+            outcome: 'Tujuan ekspor Asia & Timur Tengah: Jepang, Korea Selatan, Arab Saudi, UEA, Turki, Qatar, Oman, Malaysia, Singapura, dan Vietnam.',
+            tags: ['Briquette & Biomass', 'Export Readiness', 'Sustainable Energy']
+          },
+          {
+            index: '03 / DIGITAL MEDIA',
+            model: 'kompas',
+            url: 'https://kompas.phanear.my.id',
+            title: 'Kompas PHANEAR',
+            desc: 'Media digital yang menyajikan informasi terkurasi, analisis isu terkini, edukasi teknologi dan pengembangan UMKM, serta perspektif jernih bagi pembaca modern.',
+            arch: 'Rubrik Terkurasi UMKM, Kajian Regulasi Digital & Catatan SAST / AppSec',
+            outcome: 'Pembaca Indonesia, Malaysia, Singapura, dan jaringan diaspora Asia.',
+            tags: ['Curated Media', 'UMKM & Tech Insights', 'Editorial Clarity']
+          },
+          {
+            index: '04 / DIGITAL GOODS',
+            model: 'topup',
+            url: 'https://topup.phanear.my.id',
+            title: 'PHANEAR TopUp',
+            desc: 'Platform layanan top up voucher game dan produk digital dengan alur transaksi cepat, informasi harga transparan, dan pemrosesan yang terotomatisasi.',
+            arch: 'Alur Transaksi Terstruktur, Katalog Digital & Validasi Pesanan',
+            outcome: 'Dukungan voucher/produk digital untuk server Indonesia, Malaysia, Singapura, Filipina, Jepang, dan Korea Selatan.',
+            tags: ['Digital Goods', 'Voucher & Top-Up', 'Transparent Flow']
+          }
+        ];
+
+        const projectModal = document.getElementById('project-modal');
+        const pmIndex = document.getElementById('pm-index');
+        const pmTitle = document.getElementById('pm-title');
+        const pmDesc = document.getElementById('pm-desc');
+        const pmArch = document.getElementById('pm-arch');
+        const pmOutcome = document.getElementById('pm-outcome');
+        const pmTags = document.getElementById('pm-tags');
+        const pmClose = document.getElementById('pm-close');
+        const pmDoneBtn = document.getElementById('pm-done-btn');
+        const pmVisitLink = document.getElementById('pm-visit-link');
+        const pmInquireBtn = document.getElementById('pm-inquire-btn');
+
+        let modalYaw = 0.5;
+        let modalPitch = 0.25;
+        let modalDragging = false;
+        let modalLastX = 0;
+        let modalLastY = 0;
+
+        if (modalCanvas) {
+          modalCanvas.addEventListener('pointerdown', (e) => {
+            modalDragging = true;
+            modalLastX = e.clientX;
+            modalLastY = e.clientY;
+            try {
+              modalCanvas.setPointerCapture(e.pointerId);
+            } catch (err) {
+              // Safe ignore
+            }
+          });
+          modalCanvas.addEventListener('pointermove', (e) => {
+            if (!modalDragging) return;
+            modalYaw += (e.clientX - modalLastX) * 0.015;
+            modalPitch = Math.max(-0.85, Math.min(0.85, modalPitch + (e.clientY - modalLastY) * 0.012));
+            modalLastX = e.clientX;
+            modalLastY = e.clientY;
+          });
+          const endModalDrag = (e) => {
+            modalDragging = false;
+            if (modalCanvas.hasPointerCapture && e.pointerId !== undefined) {
+              try {
+                if (modalCanvas.hasPointerCapture(e.pointerId)) {
+                  modalCanvas.releasePointerCapture(e.pointerId);
+                }
+              } catch (err) {
+                // Safe ignore
+              }
+            }
+          };
+          modalCanvas.addEventListener('pointerup', endModalDrag);
+          modalCanvas.addEventListener('pointercancel', endModalDrag);
+        }
+
+        function openProjectModal(idx, triggerEl = null) {
+          const data = projectData[idx] || projectData[0];
+          appState.activeModalProject = idx;
+          appState.lastModalTrigger = triggerEl;
+
+          if (pmIndex) pmIndex.textContent = data.index;
+          if (pmTitle) pmTitle.textContent = data.title;
+          if (pmDesc) pmDesc.textContent = data.desc;
+          if (pmArch) pmArch.textContent = data.arch;
+          if (pmOutcome) pmOutcome.textContent = data.outcome;
+          if (pmVisitLink) pmVisitLink.href = data.url;
+          if (pmTags) {
+            pmTags.innerHTML = '';
+            data.tags.forEach((tag) => {
+              const span = document.createElement('span');
+              span.className = 'tech-tag';
+              span.textContent = tag;
+              pmTags.appendChild(span);
+            });
+          }
+          if (projectModal) {
+            projectModal.classList.add('is-open');
+            setScrollLock('modal-open', true);
+          }
+          if (pmClose) pmClose.focus();
+        }
+
+        function closeProjectModal() {
+          if (projectModal) projectModal.classList.remove('is-open');
+          setScrollLock('modal-open', false);
+          if (appState.lastModalTrigger && typeof appState.lastModalTrigger.focus === 'function') {
+            appState.lastModalTrigger.focus();
+            appState.lastModalTrigger = null;
+          }
+        }
+
+        projectCards.forEach((card) => {
+          card.addEventListener('click', () => {
+            const idx = Number(card.getAttribute('data-project')) || 0;
+            openProjectModal(idx, card);
+          });
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              if (e.target.closest('a, button, canvas')) return;
+              e.preventDefault();
+              const idx = Number(card.getAttribute('data-project')) || 0;
+              openProjectModal(idx, card);
+            }
+          });
+
+          const openBtn = card.querySelector('.open-modal-btn');
+          if (openBtn) {
+            openBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const idx = Number(card.getAttribute('data-project')) || 0;
+              openProjectModal(idx, openBtn);
+            });
+          }
+        });
+
+        if (pmClose) pmClose.addEventListener('click', closeProjectModal);
+        if (pmDoneBtn) pmDoneBtn.addEventListener('click', closeProjectModal);
+        if (pmInquireBtn) pmInquireBtn.addEventListener('click', closeProjectModal);
+        if (projectModal) {
+          projectModal.addEventListener('click', (e) => {
+            if (e.target === projectModal) closeProjectModal();
+          });
+        }
+
+        function renderModalPreview(t, dtSec) {
+          if (!projectModal || !projectModal.classList.contains('is-open') || !modalCanvas || !modalCtx) return;
+          const { w, h } = sizeCanvasSafely(modalCanvas, modalCtx, false);
+          if (w <= 1 || h <= 1) return;
+
+          modalCtx.fillStyle = appState.isLight ? '#ecece8' : '#0e0e10';
+          modalCtx.fillRect(0, 0, w, h);
+
+          const data = projectData[appState.activeModalProject] || projectData[0];
+          if (!modalDragging && !appState.prefersReducedMotion) {
+            modalYaw += 0.48 * dtSec;
+          }
+          draw3DProductModel(modalCtx, w, h, data.model, modalYaw, modalPitch, t);
+        }
+
+        // ----------------------------------------------------------------------
+        // K. FAQ ACCORDION & CONTACT SECTION (DRAFT BUILDER + SAFE CLIPBOARD)
+        // ----------------------------------------------------------------------
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        function toggleFaqItem(item) {
+          const alreadyOpen = item.classList.contains('is-open');
+          faqItems.forEach((el) => {
+            el.classList.remove('is-open');
+            el.setAttribute('aria-expanded', 'false');
+          });
+          if (!alreadyOpen) {
+            item.classList.add('is-open');
+            item.setAttribute('aria-expanded', 'true');
+          }
+        }
+
+        faqItems.forEach((item) => {
+          item.addEventListener('click', () => toggleFaqItem(item));
+          item.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleFaqItem(item);
+            }
+          });
+        });
+
+        const copyEmailBtn = document.getElementById('copy-email-btn');
+        const emailAddress = document.getElementById('email-address');
+        const contactForm = document.getElementById('contact-form');
+        const contactToast = document.getElementById('contact-toast');
+        const inquiryDraftBox = document.getElementById('inquiry-draft-box');
+        const inquiryPreviewText = document.getElementById('inquiry-preview-text');
+        const inquiryMailtoLink = document.getElementById('inquiry-mailto-link');
+        const inquiryCopyBtn = document.getElementById('inquiry-copy-btn');
+
+        let toastTimer = null;
+
+        function showToast(msg) {
+          if (!contactToast) return;
+          contactToast.textContent = msg;
+          contactToast.classList.add('is-visible');
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => contactToast.classList.remove('is-visible'), 3600);
+        }
+
+        if (copyEmailBtn && emailAddress) {
+          copyEmailBtn.addEventListener('click', () => {
+            const text = (emailAddress.textContent || 'squerd8@gmail.com').trim();
+            copyTextSafely(
+              text,
+              () => showToast('EMAIL DISALIN KE CLIPBOARD: ' + text),
+              () => showToast('EMAIL: ' + text)
+            );
+          });
+        }
+
+        if (contactForm) {
+          contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameInput = document.getElementById('sender-name');
+            const emailInput = document.getElementById('sender-email');
+            const serviceInput = document.getElementById('sender-service');
+            const budgetInput = document.getElementById('sender-budget');
+            const msgInput = document.getElementById('sender-msg');
+
+            const senderName = nameInput ? nameInput.value.trim() : 'Partner';
+            const senderEmail = emailInput ? emailInput.value.trim() : '-';
+            const service = serviceInput ? serviceInput.value : 'Inquiry';
+            const stage = budgetInput ? budgetInput.value : 'Diskusi Awal';
+            const message = msgInput ? msgInput.value.trim() : '';
+
+            const summary = [
+              `Nama/Instansi : ${senderName}`,
+              `Email Balasan : ${senderEmail}`,
+              `Topik/Layanan : ${service}`,
+              `Tahap Diskusi : ${stage}`,
+              `Pesan         : ${message}`
+            ].join('
+');
+
+            if (inquiryPreviewText) inquiryPreviewText.textContent = summary;
+            if (inquiryMailtoLink) {
+              const subject = encodeURIComponent(`[PHANEAR] ${service} — ${senderName}`);
+              const body = encodeURIComponent(summary);
+              inquiryMailtoLink.href = `mailto:squerd8@gmail.com?subject=${subject}&body=${body}`;
+            }
+            if (inquiryDraftBox) inquiryDraftBox.classList.add('is-visible');
+            showToast('DRAFT INKUIRI SIAP — KLIK BUKA DRAFT EMAIL ATAU SALIN RINGKASAN');
+          });
+        }
+
+        if (inquiryCopyBtn && inquiryPreviewText) {
+          inquiryCopyBtn.addEventListener('click', () => {
+            const text = inquiryPreviewText.textContent || '';
+            copyTextSafely(
+              text,
+              () => showToast('RINGKASAN INKUIRI BERHASIL DISALIN'),
+              () => showToast('GAGAL MENYALIN — SALIN MANUAL DARI KOTAK DRAFT')
+            );
+          });
+        }
+
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            if (projectModal && projectModal.classList.contains('is-open')) {
+              closeProjectModal();
+            } else if (csQuickCard && csQuickCard.classList.contains('is-open')) {
+              setCsChatOpen(false);
+            } else if (introOverlay && !introOverlay.classList.contains('is-hidden')) {
+              finishIntro();
+            }
+          }
+        });
+
+        // ----------------------------------------------------------------------
+        // L. MAIN 60FPS ANIMATION LOOP (DELTA-TIME NORMALIZED)
+        // ----------------------------------------------------------------------
+        let mainRafId = null;
+        let lastFrameTime = performance.now();
+
+        function mainAnimationLoop(now) {
+          const dtSec = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) * 0.001));
+          lastFrameTime = now;
+
+          const targetX = Math.max(-1.2, Math.min(1.2, appState.pointerX + idleGlanceX));
+          const targetY = Math.max(-1.2, Math.min(1.2, appState.pointerY + idleGlanceY));
+
+          appState.smoothX += (targetX - appState.smoothX) * 0.13;
+          appState.smoothY += (targetY - appState.smoothY) * 0.13;
+
+          if (!appState.prefersReducedMotion) {
+            wobbleVel += -wobbleAngle * 0.18;
+            wobbleVel *= 0.82;
+            wobbleAngle += wobbleVel;
+
+            wobbleSquashVel += -wobbleSquash * 0.22;
+            wobbleSquashVel *= 0.78;
+            wobbleSquash += wobbleSquashVel;
+          } else {
+            wobbleAngle = 0;
+            wobbleSquash = 0;
+          }
+
+          if (avatarTrigger) {
+            const sx = (1 + wobbleSquash * 0.34).toFixed(3);
+            const sy = (1 - wobbleSquash * 0.34).toFixed(3);
+            const rot = wobbleAngle.toFixed(2);
+            avatarTrigger.style.transform = `rotate(${rot}deg) scale(${sx}, ${sy})`;
+          }
+
+          drawFullBodyCharacter(appState.smoothX, appState.smoothY, now);
+
+          product3dItems.forEach((item) => {
+            if (!item.ctx || item.canvas.offsetParent === null) return;
+            const { w, h } = sizeCanvasSafely(item.canvas, item.ctx, false);
+            if (w <= 1 || h <= 1) return;
+            if (!item.dragging && !appState.prefersReducedMotion) {
+              item.rotY += 0.48 * dtSec;
+            }
+            draw3DProductModel(item.ctx, w, h, item.type, item.rotY, item.rotX, now);
+          });
+
+          renderAmbientLiquidChrome(now);
+          renderModalPreview(now, dtSec);
+          mainRafId = requestAnimationFrame(mainAnimationLoop);
+        }
+
+        window.addEventListener(
+          'resize',
+          () => {
+            if (ambientCanvas && ambientCtx) sizeCanvasSafely(ambientCanvas, ambientCtx, true);
+            updateScrollState();
+          },
+          { passive: true }
+        );
+
+        finishIntro();
+        if (!mainRafId) {
+          mainRafId = requestAnimationFrame(mainAnimationLoop);
+        }
+      });
+    </script>
+  </body>
+</html>
