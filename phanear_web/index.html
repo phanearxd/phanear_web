@@ -291,6 +291,42 @@
       flex-shrink: 0;
     }
 
+    .nav-device-badge {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: rgba(128, 128, 136, 0.1);
+      color: var(--text-primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Penyesuaian Otomatis Khusus Mode Mobile */
+    body.is-mobile .hero-section {
+      padding-top: 96px;
+      min-height: auto;
+    }
+
+    body.is-mobile .portrait-figure-btn {
+      width: 220px;
+      height: 270px;
+    }
+
+    body.is-mobile .portrait-dock.is-cs-docked .portrait-figure-btn {
+      width: 102px;
+      height: 120px;
+    }
+
+    body.is-mobile .marquee-card {
+      width: 230px;
+      height: 128px;
+      padding: 16px;
+    }
+
     /* ==========================================================================
        5. HERO SECTION & DANCING / CLOUD-SITTING MASCOT (DOCKS TO CS ADMIN)
        ========================================================================== */
@@ -1557,6 +1593,7 @@
         <span class="nav-divider"></span>
         <button id="replay-intro-btn" type="button" class="nav-action" title="Putar Ulang Intro">Intro &#8635;</button>
         <button id="theme-toggle-btn" type="button" class="nav-action" title="Ganti Tema Dark/Light">Light</button>
+        <span id="device-mode-badge" class="nav-device-badge" title="Deteksi perangkat otomatis">AUTO</span>
       </nav>
     </header>
 
@@ -2277,6 +2314,8 @@
       const appState = {
         isLight: false,
         introDone: false,
+        isMobile: false,
+        deviceType: 'desktop',
         pointerX: 0,
         pointerY: 0,
         smoothX: 0,
@@ -2286,6 +2325,29 @@
         forceCloudSit: false,
         activeModalProject: 0
       };
+
+      const deviceModeBadge = document.getElementById('device-mode-badge');
+
+      // Deteksi Otomatis Mobile / Tablet / Desktop
+      function detectDeviceMode() {
+        const ua = navigator.userAgent || '';
+        const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+        const isSmallViewport = window.innerWidth < 768;
+        const hasCoarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+
+        appState.isMobile = isMobileUA || isSmallViewport || (hasCoarsePointer && window.innerWidth < 1024);
+        appState.deviceType = appState.isMobile ? 'mobile' : 'desktop';
+
+        document.body.classList.toggle('is-mobile', appState.isMobile);
+        document.body.classList.toggle('is-desktop', !appState.isMobile);
+
+        if (deviceModeBadge) {
+          deviceModeBadge.textContent = appState.isMobile ? 'MOBILE' : 'DESKTOP';
+          deviceModeBadge.title = `Terdeteksi otomatis: ${appState.isMobile ? 'Mobile / Touch' : 'Desktop / Pointer'} (${window.innerWidth}px)`;
+        }
+      }
+
+      detectDeviceMode();
 
       function sizeCanvasSafely(canvas, ctx) {
         if (!canvas || !ctx) return { w: 0, h: 0 };
@@ -3441,6 +3503,7 @@
       }
 
       window.addEventListener('resize', () => {
+        detectDeviceMode();
         if (ambientCanvas && ambientCtx) sizeCanvasSafely(ambientCanvas, ambientCtx);
       }, { passive: true });
 
